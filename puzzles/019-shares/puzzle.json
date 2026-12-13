@@ -1,0 +1,13 @@
+{
+  "id": 19,
+  "title": "Stake Your Claim",
+  "difficulty": "easy",
+  "bug_class": "wrong function visibility",
+  "hint": "Who can call each function?",
+  "explanation": "A leading underscore is only a naming convention; visibility is what the compiler enforces. _mint() is public, so anyone can mint themselves shares without staking and then unstake them, draining nearly all of the ETH staked by everyone else. Helper functions that change balances must be internal (or private).",
+  "file": "src/StakeShares.sol",
+  "fixed": "src/StakeSharesFixed.sol",
+  "answer_lines": [
+    21
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": 20,
+  "title": "Price of a Share",
+  "difficulty": "hard",
+  "bug_class": "share inflation (first-depositor attack)",
+  "hint": "What happens to a deposit when a single share is already worth a fortune?",
+  "explanation": "Shares are minted as msg.value * totalShares / assets, rounded down. The first depositor can buy 1 share for 1 wei, then send ETH straight to the vault to inflate the price of that single share. A victim's 10 ETH deposit then mints 10e18 * 1 / (10e18 + 1) = 0 shares, and the attacker's 1 share redeems the whole vault. Fixes: virtual shares and assets (OpenZeppelin ERC4626's decimals offset, used in the reference fix) or seeding the vault with a dead initial deposit. Merely rejecting zero-share deposits is not enough: the attacker can tune the donation so the victim mints 1 share and still lose a large cut. Accounting with address(this).balance is what makes the donation possible here.",
+  "file": "src/YieldVault.sol",
+  "fixed": "src/YieldVaultFixed.sol",
+  "answer_lines": [
+    10,
+    11,
+    17
+  ]
+}

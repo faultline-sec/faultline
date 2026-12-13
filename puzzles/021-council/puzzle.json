@@ -1,0 +1,21 @@
+{
+  "id": 21,
+  "title": "Two Out of Three",
+  "difficulty": "easy",
+  "file": "src/Council.sol",
+  "fixed": "src/CouncilFixed.sol",
+  "answer_lines": [
+    26,
+    27,
+    28
+  ],
+  "bug_class": "duplicate approvals (missing uniqueness check)",
+  "hint": "The contract counts approvals. What exactly is it counting?",
+  "explanation": "approve() checks that the caller is a member but never records who has already approved, so one member can approve twice and reach the threshold alone. Whenever a rule says \"N different people\", store who has acted (a mapping per proposal) and reject repeats. The same bug appears in multisigs that accept a list of signatures without checking that every signer is different.",
+  "fix_additions": [
+    {
+      "after_line": 14,
+      "reason": "state that remembers who approved each proposal"
+    }
+  ]
+}

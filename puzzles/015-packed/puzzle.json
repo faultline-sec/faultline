@@ -1,0 +1,15 @@
+{
+  "id": 15,
+  "title": "Sixty-Four Bits of Trust",
+  "difficulty": "medium",
+  "bug_class": "unsafe integer downcast",
+  "hint": "What does casting a uint256 larger than 2**64 down to uint64 give you?",
+  "explanation": "Explicit casts to a smaller integer type silently drop the high bits; Solidity 0.8's overflow checks don't apply to casts. withdraw() checks uint64(amount) but then transfers the full uint256 amount, so asking for 2**64 + 1 wei passes the check as if it were 1 wei and pays out about 18.4 ETH of other users' deposits. Compare the full uint256 value (or use a checked cast like OpenZeppelin's SafeCast) before doing anything with it.",
+  "file": "src/PackedVault.sol",
+  "fixed": "src/PackedVaultFixed.sol",
+  "answer_lines": [
+    14,
+    15,
+    16
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": 14,
+  "title": "Trust the DEX",
+  "difficulty": "easy",
+  "file": "src/Token.sol",
+  "fixed": "src/TokenFixed.sol",
+  "answer_lines": [
+    19,
+    20
+  ],
+  "bug_class": "allowance not decreased",
+  "hint": "After the DEX spends 100, how much allowance is left?",
+  "explanation": "transferFrom() checks the allowance but never decreases it, so an approval for 100 tokens lets the spender take 100 again and again until the balance is empty. Subtract the amount from allowance[from][msg.sender] right after the check. (The approve front-running race on line 14 is a known ERC-20 property, not this bug.)"
+}

@@ -1,0 +1,15 @@
+{
+  "id": 18,
+  "title": "The Guard Had a Gap",
+  "difficulty": "medium",
+  "bug_class": "cross-function reentrancy",
+  "hint": "The guard covers withdraw(). Does it cover everything the receiver could do mid-call?",
+  "explanation": "withdraw() sends ETH before zeroing the balance. The nonReentrant guard only blocks re-entering functions that also carry it, and give() doesn't. During the ETH callback the attacker moves its still-credited balance to an accomplice with give(), then withdraw() zeroes an already-empty balance and the accomplice withdraws the same funds again. Either fix works (both are accepted): update state before the external call (checks-effects-interactions, the reference fix), or put nonReentrant on every function that touches the shared balances. Doing both is best.",
+  "file": "src/GuardedBank.sol",
+  "fixed": "src/GuardedBankFixed.sol",
+  "answer_lines": [
+    20,
+    28,
+    30
+  ]
+}

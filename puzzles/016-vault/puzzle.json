@@ -1,0 +1,13 @@
+{
+  "id": 16,
+  "title": "Promises, Promises",
+  "difficulty": "easy",
+  "bug_class": "unchecked ERC-20 return value",
+  "hint": "Does deposit() ever confirm that tokens actually arrived?",
+  "explanation": "Some ERC-20 tokens signal failure by returning false instead of reverting (others, like USDT, return nothing at all). deposit() ignores transferFrom's return value, so a call that moved no tokens still credits the deposit, and the attacker then withdraws real tokens belonging to other users. Use OpenZeppelin's SafeERC20 (safeTransferFrom), which handles both cases, or at least require the returned value.",
+  "file": "src/TokenVault.sol",
+  "fixed": "src/TokenVaultFixed.sol",
+  "answer_lines": [
+    20
+  ]
+}

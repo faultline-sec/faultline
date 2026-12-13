@@ -1,0 +1,14 @@
+{
+  "id": 17,
+  "title": "Cashed Twice",
+  "difficulty": "hard",
+  "bug_class": "signature malleability (signature used as replay key)",
+  "hint": "Is a signature the only valid signature for its message?",
+  "explanation": "ECDSA signatures are malleable: for every valid (v, r, s) there is a second valid signature for the same message, (v', r, n - s), with v flipped between 27 and 28, and ecrecover accepts both. Because spent[] is keyed by the signature bytes instead of by the message, the 'twin' signature counts as a brand-new cheque and the same payout can be cashed twice. Fix either side: key replay protection on the signed message (the digest already includes a nonce; the reference fix does this), and/or reject high-s signatures as OpenZeppelin's ECDSA library does.",
+  "file": "src/Cheques.sol",
+  "fixed": "src/ChequesFixed.sol",
+  "answer_lines": [
+    15,
+    17
+  ]
+}

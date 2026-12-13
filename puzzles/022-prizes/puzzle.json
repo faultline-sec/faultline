@@ -1,0 +1,13 @@
+{
+  "id": 22,
+  "title": "The Wrong Alice",
+  "difficulty": "medium",
+  "file": "src/PrizeDesk.sol",
+  "fixed": "src/PrizeDeskFixed.sol",
+  "answer_lines": [
+    11
+  ],
+  "bug_class": "hash collision with abi.encodePacked",
+  "hint": "Can two different entries end up as the same entry?",
+  "explanation": "abi.encodePacked glues dynamic values together without lengths, so (\"run\", \"1alice\") and (\"run1\", \"alice\") both become \"run1alice\" and get the same id. The thief joins a different event under a different handle, gets the same id, replaces the player as its owner and claims the prize. Use abi.encode, which includes lengths, whenever you hash more than one dynamic value."
+}
