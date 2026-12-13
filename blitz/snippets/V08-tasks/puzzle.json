@@ -1,0 +1,14 @@
+{
+  "id": "V08",
+  "title": "Task Board",
+  "difficulty": "blitz",
+  "file": "src/BzTasks.sol",
+  "fixed": "src/BzTasksFixed.sol",
+  "answer_lines": [
+    19,
+    21
+  ],
+  "bug_class": "memory vs storage",
+  "hint": "",
+  "explanation": "`Task memory t` is a copy. Setting t.done on the copy changes nothing in storage, so the worker can finish the same task again and again."
+}

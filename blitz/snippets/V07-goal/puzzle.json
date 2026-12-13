@@ -1,0 +1,13 @@
+{
+  "id": "V07",
+  "title": "Fundraiser",
+  "difficulty": "blitz",
+  "file": "src/BzGoal.sol",
+  "fixed": "src/BzGoalFixed.sol",
+  "answer_lines": [
+    12
+  ],
+  "bug_class": "strict balance equality",
+  "hint": "",
+  "explanation": "The payout needs the balance to equal the goal exactly. One extra wei (donated, or forced in) makes the check fail forever and locks the money. Use >=."
+}

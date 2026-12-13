@@ -9,7 +9,7 @@ Campaign levels (campaign/levels/) are permanent, not time-released. Only tiers 
 access is "free" in campaign/tiers.json are bundled, so a future paid pack never ships
 in this public build.
 """
-import datetime as dt, hashlib, json, os, shutil, sys
+import datetime as dt, difflib, hashlib, json, os, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +62,52 @@ def campaign():
     return {"tiers": [t for t in tiers if t["tier"] in free], "levels": levels}
 
 
+def blitz():
+    """Audit Blitz snippets. Shown from the `contract` line; the /// line becomes the prompt."""
+    out = []
+    for p in sorted((ROOT / "blitz" / "snippets").glob("[VS][0-9][0-9]-*")):
+        is_safe = (p / "snippet.json").exists()
+        m = json.loads((p / ("snippet.json" if is_safe else "puzzle.json")).read_text())
+        lines = (p / m["file"]).read_text().splitlines()
+        start = next(i for i, l in enumerate(lines) if l.startswith("contract "))
+        spec = next((l[3:].strip() for l in lines[:start] if l.startswith("///")), "")
+        salt = hashlib.sha256(f"bughunt-b-{m['id']}".encode()).hexdigest()[:16]
+        keys = ["safe"] if is_safe else [n - start for n in m["answer_lines"]]
+        out.append({
+            "id": m["id"], "title": m["title"], "spec": spec, "code": "\n".join(lines[start:]), "salt": salt,
+            "answers": [hashlib.sha256(f"{salt}:{k}".encode()).hexdigest() for k in keys],
+            "tag": m["looks_like"] if is_safe else m["bug_class"], "why": m["why_safe"] if is_safe else m["explanation"],
+            "proof": f"{REPO}/tree/main/blitz/snippets/{p.name}",
+        })
+    return out
+
+
+def patches():
+    """Patch It challenges: the broken contract plus a diff for every candidate patch."""
+    norm = lambda t: [re.sub(r"^(contract\s+\w+?)Patch[A-Z]\b", r"\1", l) for l in t.splitlines() if not l.startswith("///")]
+    out = []
+    for p in sorted((ROOT / "patch" / "challenges").glob("P[0-9][0-9]-*")):
+        m = json.loads((p / "patch.json").read_text())
+        src = (p / m["file"]).read_text()
+        lines = src.splitlines()
+        start = next(i for i, l in enumerate(lines) if l.startswith("contract "))
+        salt = hashlib.sha256(f"bughunt-p-{m['id']}".encode()).hexdigest()[:16]
+        cands = []
+        for c in m["candidates"]:
+            diff = [l for l in difflib.unified_diff(norm(src), norm((p / c["file"]).read_text()), n=1, lineterm="")][2:]
+            cands.append({"key": c["key"], "label": c["label"], "verdict": c["verdict"], "why": c["why"],
+                          "diff": [[l[0], l[1:]] for l in diff]})
+        correct = next(c["key"] for c in m["candidates"] if c["verdict"] == "correct")
+        out.append({
+            "id": m["id"], "title": m["title"], "difficulty": m["difficulty"], "bug_class": m["bug_class"],
+            "spec": next((l[3:].strip() for l in lines[:start] if l.startswith("///")), ""),
+            "brief": m["brief"], "explanation": m["explanation"], "code": "\n".join(lines[start:]),
+            "salt": salt, "answer": hashlib.sha256(f"{salt}:{correct}".encode()).hexdigest(), "candidates": cands,
+            "proof": f"{REPO}/tree/main/patch/challenges/{p.name}",
+        })
+    return out
+
+
 def main():
     today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date()
     # include tomorrow's puzzle (if already in the repo); the page hides it until 00:00 UTC
@@ -71,12 +117,18 @@ def main():
     site.mkdir()
     html = (ROOT / "site" / "index.html").read_text()
     camp = campaign()
-    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp}, separators=(",", ":"))
+    bz, pt = blitz(), patches()
+    # The Field Guide only ever describes bug classes that are already public (see guide/classes.json).
+    guide = json.loads((ROOT / "guide" / "classes.json").read_text())
+    gid = lambda cls: next((g["id"] for g in guide if any(k in cls.lower() for k in g["match"])), None)
+    for g in guide:  # how many vulnerable Blitz snippets practise this class (a count, so no snippet is given away)
+        g["blitz"] = sum(1 for p in (ROOT / "blitz" / "snippets").glob("V[0-9][0-9]-*") if gid(json.loads((p / "puzzle.json").read_text())["bug_class"]) == g["id"])
+    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
     if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
         shutil.copytree(ROOT / "site" / "assets", site / "assets")
     (site / ".nojekyll").write_text("")
-    print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s)")
+    print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s), {len(bz)} blitz snippet(s), {len(pt)} patch challenge(s), {len(guide)} guide entries")
 
 
 if __name__ == "__main__":

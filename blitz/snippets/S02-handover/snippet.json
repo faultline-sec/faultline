@@ -1,0 +1,8 @@
+{
+  "id": "S02",
+  "safe": true,
+  "title": "Handover",
+  "file": "src/BzHandover.sol",
+  "looks_like": "missing access control (accept() has no owner check)",
+  "why_safe": "accept() is not owner-only on purpose: it requires msg.sender == pendingOwner, and only the owner can set that. This is the standard two-step transfer."
+}

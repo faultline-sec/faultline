@@ -1,0 +1,13 @@
+{
+  "id": "V02",
+  "title": "Pocket Money",
+  "difficulty": "blitz",
+  "file": "src/BzPocketMoney.sol",
+  "fixed": "src/BzPocketMoneyFixed.sol",
+  "answer_lines": [
+    11
+  ],
+  "bug_class": "tx.origin authentication",
+  "hint": "",
+  "explanation": "tx.origin is whoever started the transaction. If the parent calls any malicious contract, that contract can call give() and the check still passes."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "P04",
+  "title": "Late Money",
+  "difficulty": "medium",
+  "file": "src/PxStaking.sol",
+  "bug_class": "missing reward checkpoint",
+  "brief": "Rewards are stake x time since the last update, but stake() never settles. Stake 1 wei, wait a year, add 100 ETH and claim: the 100 ETH is paid as if it had been staked all year.",
+  "explanation": "Every function that changes a user's stake must first bank the rewards earned at the old stake. Order matters (settle, then change), and a cap on the payout hides the symptom without fixing the accounting.",
+  "candidates": [
+    {
+      "key": "A",
+      "file": "src/PxStakingPatchA.sol",
+      "verdict": "correct",
+      "label": "Settle rewards before adding the stake",
+      "why": "Rewards earned so far are banked at the old stake, then the clock restarts for the new one. New money earns only from the moment it arrives."
+    },
+    {
+      "key": "B",
+      "file": "src/PxStakingPatchB.sol",
+      "verdict": "breaks",
+      "label": "Restart the clock on every stake",
+      "why": "The exploit is gone, but so are honest rewards: topping up your stake silently throws away everything accrued since your last claim or unstake."
+    },
+    {
+      "key": "C",
+      "file": "src/PxStakingPatchC.sol",
+      "verdict": "exploit",
+      "label": "Settle after adding the stake",
+      "why": "The order matters. Settling after the deposit calculates the whole past period at the new, larger stake, which is exactly the exploit."
+    },
+    {
+      "key": "D",
+      "file": "src/PxStakingPatchD.sol",
+      "verdict": "exploit",
+      "label": "Cap each claim at the reward pot",
+      "why": "This only stops claim() from reverting. The attacker still takes rewards they never earned, up to the whole pot, and honest users whose claim is cut short lose the difference for good."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V06",
+  "title": "Club Setup",
+  "difficulty": "blitz",
+  "file": "src/BzClub.sol",
+  "fixed": "src/BzClubFixed.sol",
+  "answer_lines": [
+    12
+  ],
+  "bug_class": "broken initializer",
+  "hint": "",
+  "explanation": "`ready == true;` compares and throws the result away. The flag never flips, so anyone can call setup() again and become admin."
+}

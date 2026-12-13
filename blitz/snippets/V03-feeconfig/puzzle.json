@@ -1,0 +1,14 @@
+{
+  "id": "V03",
+  "title": "Fee Config",
+  "difficulty": "blitz",
+  "file": "src/BzFeeConfig.sol",
+  "fixed": "src/BzFeeConfigFixed.sol",
+  "answer_lines": [
+    16,
+    17
+  ],
+  "bug_class": "missing access control",
+  "hint": "",
+  "explanation": "setFee() checks the owner but setFeeTo() does not, so anyone can redirect the protocol's fees to themselves."
+}

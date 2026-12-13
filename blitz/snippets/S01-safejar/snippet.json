@@ -1,0 +1,8 @@
+{
+  "id": "S01",
+  "safe": true,
+  "title": "Tip Jar II",
+  "file": "src/BzGiftJar.sol",
+  "looks_like": "reentrancy (an external call to msg.sender)",
+  "why_safe": "The balance is zeroed before the call. A re-entrant collect() finds zero and gets nothing: checks, effects, then interactions."
+}

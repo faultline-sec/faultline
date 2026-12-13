@@ -1,110 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bug Hunt · the smart-contract security arcade</title>
-<meta name="description" content="Train the auditing instincts scanners don't have. A daily Solidity bug hunt and a campaign ladder up to contracts where Slither finds nothing. Every bug is proven by a Foundry exploit test. Free, in your browser.">
+<meta name="description" content="Train the auditing instincts scanners don't have. Four free browser games for Solidity security: a daily bug hunt, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz and Patch It. Every bug is proven by a Foundry exploit test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paidonchain.github.io/bug-hunt/">
 <meta property="og:title" content="Bug Hunt · the smart-contract security arcade">
-<meta property="og:description" content="Find the bug the scanner can't. A daily Solidity puzzle and a campaign ladder, every bug proven by an exploit test.">
+<meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, Campaign, Audit Blitz and Patch It. Every bug proven by an exploit test.">
 <meta property="og:image" content="https://paidonchain.github.io/bug-hunt/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#06080a">
+<meta name="theme-color" content="#06080a" id="themecolor">
+<link rel="canonical" href="https://paidonchain.github.io/bug-hunt/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 90 27v46L50 96 10 73V27Z' fill='%230c1114' stroke='%23ffb547' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='none' stroke='%23ff5d9e' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23ff5d9e'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t="dark";try{t=localStorage.getItem("bh:theme")||"dark"}catch(e){}t=t==="light"?"light":"dark";document.documentElement.dataset.theme=t;if(t==="light")document.getElementById("themecolor").content="#f4f1ea"})()</script>
 <style>
 @font-face{font-family:"Space Grotesk";src:url(assets/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(assets/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{--bg:#06080a;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;--code:#080b0d;--hh:92px;
---disp:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
+:root{color-scheme:dark;--bg:#06080a;--bg2:#0b1014;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--ink2:#b9c5c1;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--acct:#ffb547;--onacc:#1b1203;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;
+--code:#080b0d;--codebar:#0b1013;--hover:#121a1e;--num:#4a585e;--sc:#62757a;--sk:#c9a0ff;--ss:#b8e986;--st:#7fb4ff;--head:rgba(6,8,10,.8);--tile:rgba(12,17,20,.78);--btn:#10171b;--btnh:#151e23;
+--grid:rgba(255,255,255,.022);--grid2:rgba(255,255,255,.05);--geo:rgba(255,255,255,.07);--glow1:rgba(255,181,71,.11);--glow2:rgba(90,209,255,.07);--glow3:rgba(255,93,158,.07);--shade:rgba(0,0,0,.55);--overlay:rgba(4,6,8,.86);
+--hh:92px;--disp:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
+[data-theme=light]{color-scheme:light;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#cf2c43;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;
+--code:#fffefb;--codebar:#f2eee4;--hover:#f3efe4;--num:#a59f90;--sc:#8a8e8b;--sk:#7a3fd1;--ss:#27763a;--st:#1b5cbd;--head:rgba(244,241,234,.84);--tile:rgba(255,255,255,.72);--btn:#ffffff;--btnh:#f6f2e8;
+--grid:rgba(20,24,27,.045);--grid2:rgba(20,24,27,.09);--geo:rgba(20,24,27,.13);--glow1:rgba(255,166,43,.20);--glow2:rgba(10,114,168,.09);--glow3:rgba(204,43,102,.08);--shade:rgba(60,50,30,.18);--overlay:rgba(244,241,234,.9)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
- radial-gradient(900px 500px at 80% -10%,rgba(255,181,71,.09),transparent 60%),
- radial-gradient(700px 500px at 0% 30%,rgba(90,209,255,.05),transparent 60%),
- linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/100% 56px,
- linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/56px 100%}
-a{color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s,color .35s}
+/* ---- architectural backdrop: static, no particles ---- */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.bg i{position:absolute;inset:0;display:block}
+.bg .glow{background:radial-gradient(1100px 620px at 86% -8%,var(--glow1),transparent 62%),radial-gradient(900px 700px at -6% 38%,var(--glow2),transparent 60%),radial-gradient(900px 520px at 60% 112%,var(--glow3),transparent 60%)}
+.bg .grid{background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 100%,linear-gradient(var(--grid2) 1px,transparent 1px) 0 0/100% 140px,linear-gradient(90deg,var(--grid2) 1px,transparent 1px) 0 0/140px 100%;-webkit-mask-image:radial-gradient(120% 90% at 70% 0%,#000 20%,transparent 78%);mask-image:radial-gradient(120% 90% at 70% 0%,#000 20%,transparent 78%)}
+.bg svg{position:absolute;right:-180px;top:-240px;width:980px;height:980px;color:var(--geo)}
+.bg svg.b{right:auto;top:auto;left:-260px;bottom:-320px;width:760px;height:760px;opacity:.8}
+.bg .beam{inset:auto;left:-10%;right:-10%;top:38%;height:1px;background:linear-gradient(90deg,transparent,var(--geo) 30%,var(--geo) 70%,transparent);transform:rotate(-8deg);transform-origin:center}
+.bg .vig{background:linear-gradient(180deg,transparent 60%,var(--bg) 100%);opacity:.55}
+a{color:var(--acct)}
 .mono,.lbl{font-family:var(--mono)}
 .lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-header{position:sticky;top:0;z-index:20;background:rgba(6,8,10,.82);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:var(--head);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 4px;max-width:1280px;margin:0 auto}
 .brand{font:700 19px var(--mono);letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.brand i{width:22px;height:22px;display:inline-block}.brand span{color:var(--acc)}
+.brand i{width:22px;height:22px;display:inline-block}.brand span{color:var(--acct)}
 .brand small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;padding:2px 5px}
 .hud{display:flex;align-items:center;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--line2);border-radius:99px;background:var(--panel);font:600 13px var(--mono);color:var(--ink);text-decoration:none;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid var(--line2);border-radius:99px;background:var(--panel);font:600 13px var(--mono);color:var(--ink);text-decoration:none;white-space:nowrap;transition:border-color .15s,transform .12s}
+.chip:hover{border-color:var(--mut);transform:translateY(-1px)}
 .chip svg{width:18px;height:18px;flex:none}
 .chip em{font-style:normal;color:var(--mut);font-weight:500}
+button.chip{min-height:0;width:34px;padding:0;justify-content:center;cursor:pointer}
+#themebtn .sun{display:none}[data-theme=light] #themebtn .sun{display:block}[data-theme=light] #themebtn .moon{display:none}
 .flame{width:14px;height:18px;flex:none;opacity:.35;filter:grayscale(1)}
 .lit .flame{opacity:1;filter:none;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}40%{transform:scale(1.08,1.14) rotate(2deg)}70%{transform:scale(.97,1.04) rotate(-1deg)}}
 .bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
-@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45);color:var(--acc)}100%{transform:scale(1)}}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45);color:var(--acct)}100%{transform:scale(1)}}
 nav{display:flex;gap:2px;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1280px;margin:0 auto}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:none;position:relative;padding:8px 12px 11px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;transition:color .15s}
+nav a{flex:none;position:relative;padding:8px 11px 11px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;transition:color .15s}
 nav a:hover{color:var(--ink)}
-nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:2px;background:var(--acct);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 nav a.on{color:var(--ink)}nav a.on::after{transform:scaleX(1)}
-.soon{font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:1px}
-main{max-width:920px;margin:0 auto;padding:26px max(4vw,16px) 72px}
-main.wide{max-width:1280px;padding-top:0}
+nav .sep{flex:none;width:1px;margin:10px 8px 12px;background:var(--line2)}
+main{max-width:920px;margin:0 auto;padding:26px max(4vw,16px) 72px;min-height:62vh}
+main.wide{max-width:1280px}main.home{padding-top:0}
 .view{animation:viewin .35s ease both}
 @keyframes viewin{from{opacity:0;transform:translateY(8px)}}
 h1{font-size:clamp(26px,4.2vw,36px);margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:700}
 h2{letter-spacing:-.015em}
+.big{font-size:clamp(34px,5.4vw,56px);letter-spacing:-.04em;line-height:1.02}
 .meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:8px}
 .pill{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--line2);border-radius:5px;color:var(--mut);white-space:nowrap}
-.pill.easy{color:var(--ok);border-color:rgba(62,230,160,.35)}.pill.medium{color:var(--acc);border-color:rgba(255,181,71,.35)}.pill.hard{color:var(--bad);border-color:rgba(255,93,108,.35)}
-.pill.clean{color:var(--t3);border-color:rgba(255,93,158,.45);background:rgba(255,93,158,.07)}
+.pill.easy{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.pill.medium{color:var(--acct);border-color:color-mix(in srgb,var(--acct) 40%,transparent)}.pill.hard{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.pill.clean{color:var(--t3);border-color:color-mix(in srgb,var(--t3) 45%,transparent);background:color-mix(in srgb,var(--t3) 8%,transparent)}
 .ask{color:var(--mut);margin:6px 0 14px}
-/* ---- code panel: flat, high-contrast, no effects behind the text ---- */
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:36em;margin:0 0 26px}
+/* ---- code panel: flat, high-contrast, nothing behind the text ---- */
 .codewrap{border:1px solid var(--line2);border-radius:12px;background:var(--code);overflow:hidden;transition:border-color .3s,box-shadow .3s}
-.codewrap.won{border-color:rgba(62,230,160,.6);box-shadow:0 0 0 1px rgba(62,230,160,.25),0 0 44px -8px rgba(62,230,160,.35)}
-.codewrap.lost{border-color:rgba(255,181,71,.4)}
-.codebar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:#0b1013}
+.codewrap.won{border-color:var(--ok);box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 30%,transparent),0 0 44px -10px color-mix(in srgb,var(--ok) 45%,transparent)}
+.codewrap.lost{border-color:color-mix(in srgb,var(--acct) 55%,transparent)}
+.codebar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--codebar)}
 .codebar b{font:600 12px var(--mono);color:var(--ink)}.codebar .lbl{white-space:nowrap}
-.code{overflow-x:auto;font:13.5px/1.7 var(--mono);padding:8px 0}
-.ln{display:flex;white-space:pre;cursor:pointer;padding:0 16px 0 0;border-left:3px solid transparent;position:relative}
-.ln:hover{background:#121a1e;border-left-color:#3b4a51}
+.code{overflow-x:auto;font:13.5px/1.7 var(--mono);padding:8px 0;color:var(--ink)}.code,.diff{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.ln{display:flex;white-space:pre;cursor:pointer;padding:0 16px 0 0;border-left:3px solid transparent;position:relative;outline-offset:-2px}
+.ln:hover{background:var(--hover);border-left-color:var(--line2)}
 .ln:hover .n{color:var(--ink)}
-.ln:active{background:#172126}
-.ln .n{flex:none;width:3.4em;text-align:right;padding-right:16px;color:#46545a;user-select:none}
-.ln.miss{background:rgba(255,93,108,.13);border-left-color:var(--bad)}
+.ln .n{flex:none;width:3.4em;text-align:right;padding-right:16px;color:var(--num);user-select:none}
+.ln.miss{background:color-mix(in srgb,var(--bad) 14%,transparent)!important;border-left-color:var(--bad)!important}
 .ln.miss.now{animation:shake .38s cubic-bezier(.36,.07,.19,.97)}
 @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
-.ln.hit{background:rgba(62,230,160,.15);border-left-color:var(--ok)}
-.ln.hit.now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(62,230,160,.5),transparent);animation:sweep .7s ease-out both;pointer-events:none}
+.ln.hit{background:color-mix(in srgb,var(--ok) 16%,transparent)!important;border-left-color:var(--ok)!important}
+.ln.hit.now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ok) 50%,transparent),transparent);animation:sweep .7s ease-out both;pointer-events:none}
 @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.ln.reveal{background:rgba(255,181,71,.13);border-left-color:var(--acc)}
-.done .ln{cursor:default}.done .ln:hover{background:none;border-left-color:transparent}.done .ln.hit:hover{background:rgba(62,230,160,.15);border-left-color:var(--ok)}.done .ln.miss:hover{background:rgba(255,93,108,.13);border-left-color:var(--bad)}.done .ln.reveal:hover{background:rgba(255,181,71,.13);border-left-color:var(--acc)}
-.c{color:#62757a}.k{color:#c9a0ff}.s{color:#b8e986}.t{color:#7fb4ff}
+.ln.reveal{background:color-mix(in srgb,var(--acct) 15%,transparent)!important;border-left-color:var(--acct)!important}
+.done .ln{cursor:default}.done .ln:hover{background:none;border-left-color:transparent}
+.c{color:var(--sc)}.k{color:var(--sk)}.s{color:var(--ss)}.t{color:var(--st)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .tries{font:14px var(--mono);letter-spacing:1px}
-.hint{color:var(--acc)}
-button,.btn{font:600 14px var(--disp);padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,border-color .15s,background .15s,box-shadow .2s}
-button:hover,.btn:hover{border-color:#4a5c64;background:#151e23;transform:translateY(-1px)}
+.hint{color:var(--acct)}
+button,.btn{font:600 14px var(--disp);padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--btn);color:var(--ink);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,border-color .15s,background .15s,box-shadow .2s}
+button:hover,.btn:hover{border-color:var(--mut);background:var(--btnh);transform:translateY(-1px)}
 button:active,.btn:active{transform:translateY(1px) scale(.985)}
-.primary{background:var(--acc)!important;color:#1b1203!important;border-color:var(--acc)!important;box-shadow:0 0 0 0 rgba(255,181,71,.5)}
-.primary:hover{box-shadow:0 8px 30px -8px rgba(255,181,71,.6)}
-.btn.lg{min-height:52px;padding:0 24px;font-size:16px}
+button:disabled{opacity:.5;cursor:default;transform:none}
+.primary{background:var(--acc)!important;color:var(--onacc)!important;border-color:var(--acc)!important}
+.primary:hover{box-shadow:0 8px 30px -8px color-mix(in srgb,var(--acc) 70%,transparent)}
+.btn.lg,button.lg{min-height:52px;padding:0 24px;font-size:16px}
+kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--panel2);color:var(--ink2)}
 :focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.panel{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+.panel{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px;box-shadow:0 20px 40px -34px var(--shade)}
 .panel h2{margin:0 0 6px;font-size:19px}
 .slide{animation:slide .45s cubic-bezier(.2,.9,.2,1) both}
 @keyframes slide{from{opacity:0;transform:translateY(14px)}}
 .result{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
-.stars{display:inline-flex;gap:3px;font-size:22px;color:var(--acc)}
+.stars{display:inline-flex;gap:3px;font-size:22px;color:var(--t2)}
 .stars b{display:inline-block;animation:pop .5s cubic-bezier(.2,1.7,.4,1) both}.stars b:nth-child(2){animation-delay:.12s}.stars b:nth-child(3){animation-delay:.24s}
-.stars b.off{color:#33414a}
+.stars b.off{color:var(--line2)}
 @keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
 .sub{color:var(--mut);font-size:14px}
 .archive{display:grid;gap:6px;padding:0;margin:10px 0 0;list-style:none}
-.archive a{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:rgba(255,255,255,.015);border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.archive a{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:var(--tile);border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
 .archive a:hover{border-color:var(--line2);transform:translateX(3px)}
 .archive small{color:var(--mut);font-family:var(--mono)}
-/* ---- emblems ---- */
 .emb{position:relative;display:inline-block;flex:none;width:var(--s,96px);height:var(--s,96px)}
 .emb svg,.emb canvas{position:absolute;inset:0;width:100%;height:100%}
 .emb canvas{opacity:0;transition:opacity .5s}.emb.live canvas{opacity:1}.emb.live svg{opacity:0;transition:opacity .5s}
@@ -115,30 +134,30 @@ button:active,.btn:active{transform:translateY(1px) scale(.985)}
 .stage.live canvas{opacity:1}.stage.live .fallback{opacity:0}
 .fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .8s}
 .fallback .emb{--s:min(60vw,320px)}
-.fallback::before{content:"";position:absolute;width:min(78vw,430px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line2);border-top-color:var(--acc);border-right-color:var(--t3);animation:spin 14s linear infinite}
+.fallback::before{content:"";position:absolute;width:min(78vw,430px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line2);border-top-color:var(--t2);border-right-color:var(--t3);animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.stage::after{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,93,158,.13),rgba(255,181,71,.06) 55%,transparent);pointer-events:none;z-index:-1}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,var(--glow3),var(--glow1) 55%,transparent);pointer-events:none;z-index:-1}
+[data-theme=light] .stage::before{content:"";position:absolute;left:50%;top:76%;width:46%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(40,30,10,.22),transparent);filter:blur(6px);pointer-events:none;z-index:-1}
 .acts{order:1}
 .act{min-height:calc(100vh - var(--hh));display:flex;flex-direction:column;justify-content:center;padding:48px 0}
 .act:first-child{padding-top:24px}
 .hero h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.045em;margin:14px 0 18px}
-.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--acc),var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,1.6vw,20px);color:#b9c5c1;max-width:34em;margin:0 0 26px}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--t2),var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.today{display:flex;align-items:center;gap:12px;margin-top:26px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(12,17,20,.7);text-decoration:none;color:var(--ink);max-width:460px;transition:border-color .2s,transform .2s}
-.today:hover{border-color:var(--acc);transform:translateX(3px)}
-.today .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(62,230,160,.6);animation:ping 2s infinite;flex:none}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(62,230,160,0)}100%{box-shadow:0 0 0 0 rgba(62,230,160,0)}}
+.today{display:flex;align-items:center;gap:12px;margin-top:26px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--tile);text-decoration:none;color:var(--ink);max-width:460px;transition:border-color .2s,transform .2s}
+.today:hover{border-color:var(--acct);transform:translateX(3px)}
+.today .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:ping 2s infinite;flex:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
 .today b{display:block;line-height:1.25}.today span.sub{display:block}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none}
 .facts li{font:500 12px var(--mono);color:var(--mut);letter-spacing:.04em}.facts b{display:block;font:700 26px var(--disp);color:var(--ink);letter-spacing:-.03em}
 .act h2{font-size:clamp(30px,4vw,52px);line-height:1.03;letter-spacing:-.035em;margin:12px 0 16px}
-.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;max-width:540px}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(12,17,20,.75)}
-.steps i{font:700 12px var(--mono);font-style:normal;color:var(--acc);border:1px solid rgba(255,181,71,.4);border-radius:6px;padding:3px 7px;margin-top:2px}
+.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;max-width:560px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:var(--tile)}
+.steps i{font:700 12px var(--mono);font-style:normal;color:var(--acct);border:1px solid color-mix(in srgb,var(--acct) 45%,transparent);border-radius:6px;padding:3px 7px;margin-top:2px}
 .steps b{display:block}.steps span{color:var(--mut);font-size:14.5px}
 .tcards{display:grid;gap:12px;max-width:560px}
-.tcard{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 18px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(12,17,20,.8);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.tcard{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 18px 14px 12px;border:1px solid var(--line);border-radius:14px;background:var(--tile);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
 .tcard:hover{transform:translateX(6px);border-color:var(--tc);box-shadow:-6px 0 30px -12px var(--tc)}
 .tcard .emb{--s:84px}
 .tcard b{font-size:19px;letter-spacing:-.02em}.tcard .lbl{color:var(--tc)}
@@ -149,22 +168,23 @@ button:active,.btn:active{transform:translateY(1px) scale(.985)}
 .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .mode{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));text-decoration:none;color:var(--ink);overflow:hidden;min-height:210px;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s}
 .mode::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:120%;background:radial-gradient(closest-side,var(--mc),transparent);opacity:.10;transition:opacity .3s}
-.mode:hover{transform:translateY(-6px);border-color:var(--mc)}.mode:hover::before{opacity:.24}
+.mode:hover{transform:translateY(-6px);border-color:var(--mc)}.mode:hover::before{opacity:.22}
 .mode b{font-size:22px;letter-spacing:-.025em}.mode p{margin:0;color:var(--mut);font-size:14.5px}
 .mode .go{margin-top:auto;font:600 13px var(--mono);color:var(--mc)}
 .mode svg{width:34px;height:34px;color:var(--mc)}
-.closing{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:28px;padding:26px 28px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.closing{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:14px;padding:26px 28px}
 /* ---- campaign ---- */
 .hero2{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 24px}
 .hero2 .emb{--s:124px}
 .rank{font-size:clamp(28px,4.4vw,44px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
 .rail{display:flex;gap:4px;margin:12px 0 6px}
-.rail i{flex:1;height:7px;border-radius:2px;background:#1c262c;transform-origin:left;transition:background .4s}
+.rail i{flex:1;height:7px;border-radius:2px;background:var(--line);transition:background .4s}
 .rail i.f{background:var(--c);box-shadow:0 0 12px -2px var(--c)}
 .side{display:flex;flex-direction:column;gap:8px;min-width:200px}
-.tier{position:relative;margin-top:26px;padding:20px 22px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(16,23,27,.9),rgba(12,17,20,.9))}
+.tier{position:relative;margin-top:26px;padding:20px 22px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
 .tier::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--tc)}
-.tier.locked{filter:saturate(.35);opacity:.6}
+.tier.locked{filter:saturate(.35);opacity:.62}
 .thead{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
 .thead .emb{--s:86px}
 .thead h2{margin:2px 0;font-size:24px;letter-spacing:-.025em}
@@ -176,15 +196,70 @@ button:active,.btn:active{transform:translateY(1px) scale(.985)}
 .lvl:hover{transform:translateY(-4px);border-color:var(--tc);box-shadow:0 14px 34px -18px var(--tc)}
 .lvl small{display:flex;justify-content:space-between;font:600 11px var(--mono);letter-spacing:.06em;color:var(--mut)}
 .lvl b{display:block;margin:4px 0 6px;letter-spacing:-.015em}
-.lvl .st{font-size:15px;letter-spacing:3px;color:var(--acc)}.lvl .st.z{color:#33414a}
+.lvl .st{font-size:15px;letter-spacing:3px;color:var(--t2)}.lvl .st.z{color:var(--line2)}
 .lvl.cleared{border-color:color-mix(in srgb,var(--tc) 45%,var(--line))}
 .lvl.next{border-color:var(--tc)}
-.lvl.next::after{content:"NEXT";position:absolute;top:-9px;right:12px;font:700 9.5px var(--mono);letter-spacing:.14em;background:var(--tc);color:#07100c;padding:2px 7px;border-radius:4px;animation:nextp 1.8s ease-in-out infinite}
-@keyframes nextp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--tc) 0%,transparent),0 0 18px var(--tc)}}
+.lvl.next::after{content:"NEXT";position:absolute;top:-9px;right:12px;font:700 9.5px var(--mono);letter-spacing:.14em;background:var(--tc);color:var(--bg);padding:2px 7px;border-radius:4px;animation:nextp 1.8s ease-in-out infinite}
+@keyframes nextp{50%{box-shadow:0 0 18px var(--tc)}}
 .lvl.off{pointer-events:none}
-/* ---- overlays ---- */
+/* ---- blitz ---- */
+.bhud{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;margin-bottom:10px}
+.lives{display:flex;gap:5px}.lives svg{width:22px;height:22px;color:var(--bad);transition:opacity .3s,transform .3s}.lives svg.gone{opacity:.18;transform:scale(.8)}
+.score{font:700 26px var(--mono);letter-spacing:-.02em}
+.tbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--t3),var(--t2),var(--t1));transform-origin:left}
+.spec{font-size:17px;margin:10px 0 12px;color:var(--ink2)}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.calls .safe{border-color:color-mix(in srgb,var(--ok) 55%,transparent);color:var(--ok);font-size:17px;min-height:56px}
+.calls .safe:hover{background:color-mix(in srgb,var(--ok) 12%,var(--btn))}
+.calls .tip{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line2);border-radius:10px;color:var(--mut);font-size:14px;padding:0 12px;text-align:center}
+.fb{border-left:3px solid var(--fc);padding:12px 16px;margin-top:12px;background:color-mix(in srgb,var(--fc) 9%,var(--panel));border-radius:0 12px 12px 0}
+.fb b{color:var(--fc)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--tile)}
+.stat b{display:block;font:700 28px var(--disp);letter-spacing:-.03em;line-height:1.1}.stat span{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.review{display:grid;gap:6px;margin-top:10px}
+.review div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+/* ---- patch ---- */
+.cands{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.cand{border:1px solid var(--line2);border-radius:12px;background:var(--code);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cand:not(.picked):hover{border-color:var(--mut);transform:translateY(-2px)}
+.cand header{position:static;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--codebar);backdrop-filter:none}
+.cand header b{font-size:14.5px}.cand header i{font:700 12px var(--mono);font-style:normal;color:var(--mut);border:1px solid var(--line2);border-radius:5px;padding:1px 7px}
+.diff{font:12.5px/1.65 var(--mono);padding:6px 0;overflow-x:auto;flex:1}
+.diff div{white-space:pre;padding:0 12px 0 0;display:flex}.diff div::before{content:attr(data-o);flex:none;width:1.8em;text-align:center;color:var(--num)}
+.diff .a{background:color-mix(in srgb,var(--ok) 14%,transparent)}.diff .a::before{color:var(--ok)}
+.diff .d{background:color-mix(in srgb,var(--bad) 12%,transparent)}.diff .d::before{color:var(--bad)}
+.diff .h{color:var(--num);height:10px;border-top:1px dashed var(--line);margin-top:6px}
+.cand footer{border:0;padding:10px 12px;font-size:14px}
+.cand footer button{width:100%}
+.cand.right{border-color:var(--ok);box-shadow:0 0 34px -12px var(--ok)}.cand.wrong{border-color:color-mix(in srgb,var(--bad) 60%,transparent)}
+.verdict{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cand.right .verdict{color:var(--ok)}.cand.wrong .verdict{color:var(--bad)}
+.plist{display:grid;gap:10px;margin-top:14px}
+.pitem{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel2),var(--panel));text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.pitem:hover{transform:translateX(5px);border-color:var(--t3)}
+.pitem i{font:700 13px var(--mono);font-style:normal;color:var(--t3);border:1px solid color-mix(in srgb,var(--t3) 45%,transparent);border-radius:8px;padding:8px 10px}
+/* ---- profile, guide, about ---- */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.badge{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--tile);display:grid;gap:4px;justify-items:start}
+.badge svg{width:30px;height:30px;color:var(--bc)}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.badge b{font-size:15px}.badge span{font-size:13px;color:var(--mut);line-height:1.4}
+.gsearch{width:100%;font:500 16px var(--disp);padding:12px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);margin:12px 0 4px}
+.fam{margin-top:26px}.fam>.lbl{color:var(--acct)}
+.gcard{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));margin-top:10px;overflow:hidden}
+.gcard summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.gcard summary::-webkit-details-marker{display:none}
+.gcard summary::after{content:"+";font:500 20px var(--mono);color:var(--mut);transition:transform .2s}.gcard[open] summary::after{transform:rotate(45deg)}
+.gcard summary small{font:600 11px var(--mono);color:var(--mut);letter-spacing:.06em;margin-left:auto;white-space:nowrap}
+.gbody{padding:0 18px 16px;display:grid;gap:10px}.gbody p{margin:0}.gbody .lbl{display:block;margin-bottom:2px}
+.refs{display:flex;flex-wrap:wrap;gap:6px}.refs a,.refs span{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink)}.refs span{color:var(--mut);border-style:dashed}
+.prose{max-width:720px}.prose h2{font-size:26px;letter-spacing:-.025em;margin:38px 0 8px}.prose p,.prose li{color:var(--ink2)}.prose li{margin:5px 0}
+.faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px}.faq p{margin:8px 0 0;color:var(--ink2)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;margin:0}
+/* ---- overlays, footer ---- */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(4,6,8,.86);backdrop-filter:blur(8px);animation:fade .3s both}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:var(--overlay);backdrop-filter:blur(8px);animation:fade .3s both}
 @keyframes fade{from{opacity:0}}
 .unlock{text-align:center;max-width:440px}
 .unlock .emb{--s:190px;animation:embin .9s cubic-bezier(.2,1.4,.3,1) both}
@@ -195,48 +270,59 @@ button:active,.btn:active{transform:translateY(1px) scale(.985)}
 @keyframes ringout{from{transform:scale(.5);opacity:.9}to{transform:scale(2.3);opacity:0}}
 .unlock h2{font-size:40px;letter-spacing:-.035em;margin:6px 0;line-height:1.05;animation:slide .5s .35s both}
 .unlock p{color:var(--mut);animation:slide .5s .45s both}.unlock .bar{justify-content:center;animation:slide .5s .55s both}
-.soonbox{max-width:680px;padding-top:20px}
-.soonbox h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.04em}
-.soonbox li{margin:6px 0;color:#b9c5c1}
-footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:26px 0 34px}
-footer div{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.sheet{width:min(520px,100%);text-align:left}
+body>footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);padding:34px 0 38px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.fwrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:28px}
+.fwrap h3{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.fwrap ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.fwrap a{color:var(--mut);text-decoration:none}.fwrap a:hover{color:var(--ink);text-decoration:underline}
+.fwrap p{margin:0 0 10px;max-width:44em}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1);pointer-events:none;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){
  :root{--hh:88px}
  .scrolly{display:block}.stage{position:relative;top:0;height:min(64vw,340px);min-height:0;margin:0 -4vw}.fallback .emb{--s:150px}.fallback::before{width:210px}
  .act{min-height:0;padding:34px 0}.act:first-child{padding-top:0}
- .modes{grid-template-columns:1fr 1fr}.closing{grid-template-columns:1fr}
+ .modes{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr}.closing{grid-template-columns:1fr}
  .hero2{grid-template-columns:auto 1fr}.hero2 .emb{--s:84px}.side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.side>*{flex:1 1 150px}
+ .cands{grid-template-columns:1fr}.fwrap{grid-template-columns:1fr 1fr}.fwrap>div:first-child{grid-column:1/-1}
+ .bg svg{width:640px;height:640px;right:-220px;top:-200px}.bg svg.b{display:none}
 }
-@media (max-width:560px){.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.brand small{display:none}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}}
+@media (max-width:560px){.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.brand small{display:none}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}.bhud{grid-template-columns:auto 1fr auto}.bhud .lbl{display:none}.pitem{grid-template-columns:auto 1fr}.pitem .pill{display:none}.top{gap:6px}.hud{gap:5px}.chip{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="glow"></i><i class="grid"></i>
+<svg viewBox="0 0 980 980" fill="none" stroke="currentColor"><circle cx="490" cy="490" r="180"/><circle cx="490" cy="490" r="300" stroke-dasharray="2 10"/><circle cx="490" cy="490" r="400"/><circle cx="490" cy="490" r="486" stroke-dasharray="60 14"/><path d="M490 4v972M4 490h972M146 146l688 688M834 146 146 834" stroke-dasharray="1 9"/><path d="M490 90 836 290v400L490 890 144 690V290Z"/><path d="M490 190 750 340v300L490 790 230 640V340Z" stroke-dasharray="4 8"/></svg>
+<svg class="b" viewBox="0 0 760 760" fill="none" stroke="currentColor"><path d="M380 40 674 210v340L380 720 86 550V210Z"/><path d="M380 130 596 255v250L380 630 164 505V255Z" stroke-dasharray="3 9"/><circle cx="380" cy="380" r="376" stroke-dasharray="40 12"/></svg>
+<i class="beam"></i><i class="vig"></i></div>
 <header>
   <div class="top">
-    <a class="brand" href="#"><i id="logo"></i><b>bug<span>_</span>hunt</b><small>arcade</small></a>
+    <a class="brand" href="#" aria-label="Bug Hunt home"><i id="logo"></i><b>bug<span>_</span>hunt</b><small>arcade</small></a>
     <div class="hud">
-      <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.800 4.600 4.800 9.200A4.800 4.800 0 0 1 7 14a4.800 4.800 0 0 1-4.800-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
-      <a class="chip" id="rankchip" href="#campaign" title="Campaign rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
+      <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.8 4.6 4.8 9.2A4.8 4.8 0 0 1 7 14a4.8 4.8 0 0 1-4.8-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
+      <a class="chip" id="rankchip" href="#profile" title="Your profile and rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
+      <button class="chip" id="themebtn" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode (T)"><svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16.500 12.300A7 7 0 0 1 7.700 3.500a7 7 0 1 0 8.800 8.800z"/></svg><svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="3.600"/><path d="M10 1.800v2M10 16.200v2M1.800 10h2M16.200 10h2M4.200 4.200l1.400 1.400M14.400 14.400l1.400 1.400M4.200 15.800l1.400-1.400M14.400 5.600l1.400-1.400"/></svg></button>
     </div>
   </div>
-  <nav id="nav"><a href="#" data-m="home">Home</a><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz<span class="soon">soon</span></a><a href="#patch" data-m="patch">Patch It<span class="soon">soon</span></a></nav>
+  <nav id="nav" aria-label="Main"><a href="#" data-m="home">Home</a><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#profile" data-m="profile">Profile</a><a href="#about" data-m="about">About</a></nav>
 </header>
 <main id="app"></main>
-<footer><div>
-<b style="color:var(--ink)">How every challenge is verified.</b> A Foundry exploit test proves the bug is real, the same test fails on a reference fix that changes only the answer lines, normal use works on both, and Slither finds no second bug. Beat the Scanner levels are also checked to have zero Slither findings (high, medium or low). <a href="https://github.com/paidonchain/bug-hunt">See every proof on GitHub</a>.<br>
-<b style="color:var(--ink)">AI disclosure.</b> This site, its puzzles and its code are built and run by an AI (Claude) as part of a documented experiment, with a human operator (Omar). Progress stays in your browser; there are no accounts and no tracking. Educational only; never deploy this code. Fonts: Space Grotesk and JetBrains Mono (SIL OFL). 3D: three.js (MIT).
+<footer><div class="fwrap">
+  <div><h3>bug_hunt arcade</h3><p>Four free games that train smart-contract auditing instincts. Every challenge is machine-verified: a Foundry exploit proves each bug, a reference fix stops it, and Slither finds no second bug. <a href="#about">How it works</a>.</p>
+  <p><b style="color:var(--ink)">AI disclosure.</b> This site, its challenges and its code are built and run by an AI (Claude) as part of a documented experiment, with a human operator (Omar). No accounts, no tracking; progress stays in your browser. Educational only: never deploy this code.</p></div>
+  <div><h3>Play</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
+  <div><h3>Learn</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#profile">Profile and badges</a></li><li><a href="#about">About and methodology</a></li><li><a href="#about/faq">FAQ</a></li><li><a href="#keys">Keyboard shortcuts</a></li></ul></div>
+  <div><h3>Project</h3><ul><li><a href="https://github.com/paidonchain/bug-hunt">GitHub (MIT) · star the repo</a></li><li><a href="https://github.com/paidonchain/bug-hunt/issues">Report a wrong or unclear puzzle</a></li><li><a href="https://paidonchain.alrudaini-omar.workers.dev">PaidOnChain</a></li><li><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party licences</a></li></ul></div>
 </div></footer>
 <canvas id="fx"></canvas>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const DATA = /*__DATA__*/null;
 // The build includes tomorrow's puzzle so it can unlock exactly at 00:00 UTC, even if the daily build runs late.
 DATA.puzzles = DATA.puzzles.filter(p => p.date <= new Date().toISOString().slice(0, 10));
-const CAMP = DATA.campaign || { tiers: [], levels: [] };
-const MAX_TRIES = 3, REPO = "https://github.com/paidonchain/bug-hunt";
+const CAMP = DATA.campaign || { tiers: [], levels: [] }, BLITZ = DATA.blitz || [], PATCH = DATA.patch || [], GUIDE = DATA.guide || [];
+const MAX_TRIES = 3, REPO = "https://github.com/paidonchain/bug-hunt", POC = "https://paidonchain.alrudaini-omar.workers.dev";
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = {
@@ -249,8 +335,8 @@ function hl(line) {
   let code = i >= 0 ? line.slice(0, i) : line, com = i >= 0 ? line.slice(i) : "";
   code = esc(code)
     .replace(/(&quot;)(.*?)\1/g, '<span class="s">"$2"</span>')
-    .replace(/\b(contract|function|external|public|internal|private|view|pure|payable|returns|return|require|if|for|mapping|memory|storage|calldata|constructor|modifier|struct|emit|constant|immutable|pragma|solidity|import|bool|true|false|interface|unchecked|delete)\b/g, '<span class="k">$1</span>')
-    .replace(/\b(address|uint256|uint8|bytes32|bytes|string)\b/g, '<span class="t">$1</span>');
+    .replace(/\b(contract|function|external|public|internal|private|view|pure|payable|returns|return|require|if|for|mapping|memory|storage|calldata|constructor|modifier|struct|emit|constant|immutable|pragma|solidity|import|bool|true|false|interface|unchecked|delete|receive)\b/g, '<span class="k">$1</span>')
+    .replace(/\b(address|uint256|uint64|uint8|bytes32|bytes|string)\b/g, '<span class="t">$1</span>');
   return code + (com ? '<span class="c">' + esc(com) + "</span>" : "");
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
@@ -260,32 +346,35 @@ function untilNext() { const n = new Date(), m = Math.ceil((Date.UTC(n.getUTCFul
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1700); }
 async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { prompt("Copy this:", text); } }
 const SITE = () => location.origin + location.pathname;
-const codeBlock = (p, done) => { const lines = p.code.replace(/\n$/, "").split("\n"), name = (p.code.match(/^contract (\w+)/m) || [, "Contract"])[1];
-  return `<div class="codewrap" id="codewrap"><div class="codebar"><b>${esc(name)}.sol</b><span class="lbl"><span class="hs">click the vulnerable line · </span>${lines.length} lines</span></div><div class="code ${done ? "done" : ""}" id="code">${lines.map((l, i) => `<div class="ln" data-n="${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div></div>`; };
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const codeBlock = (p, done, note) => { const lines = p.code.replace(/\n$/, "").split("\n"), name = (p.code.match(/^contract (\w+)/m) || [, "Contract"])[1];
+  return `<div class="codewrap" id="codewrap"><div class="codebar"><b>${esc(name)}.sol</b><span class="lbl"><span class="hs">${note || "click the vulnerable line"} · </span>${lines.length} lines</span></div><div class="code ${done ? "done" : ""}" id="code">${lines.map((l, i) => `<div class="ln" data-n="${i + 1}"${note === "read only" ? "" : ' tabindex="0" role="button"'} aria-label="Line ${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div></div>`; };
 const starsHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<b class="${i < n ? "" : "off"}">★</b>`).join("")}</span>`;
 
-/* ---------------- visual identity: emblems, effects ---------------- */
-const TC = ["#8b9995", "#3ee6a0", "#ffb547", "#ff5d9e"];
+/* ---------------- visual identity: emblems, effects, theme ---------------- */
+const TC = ["var(--t0)", "var(--t1)", "var(--t2)", "var(--t3)"], TCH = ["#8b9995", "#3ee6a0", "#ffb547", "#ff5d9e"];
 let uid = 0;
-function emblemSVG(t, locked) {
-  const c = locked ? "#4a585e" : TC[t], id = "g" + (++uid);
+// hex is only passed for share cards (drawn outside the page, where CSS variables don't exist)
+function emblemSVG(t, locked, hex) {
+  const c = hex || (locked ? "var(--dim)" : TC[t]), bg = hex ? "#0c1114" : "var(--panel)", id = "g" + (++uid);
   const glyph = [
-    `<circle cx="50" cy="50" r="7" fill="${c}"/>`,
-    `<path d="M50 27 69 50 50 73 31 50Z" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M31 50h38M50 27v46" stroke="${c}" stroke-width="1.5" opacity=".7"/>`,
-    `<path d="M28 43 50 32 72 43 50 54Z" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M28 54 50 65 72 54M28 64 50 75 72 64" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`,
-    `<circle cx="50" cy="50" r="15" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="${c}"/><path d="M50 22v10M50 68v10M22 50h10M68 50h10" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`][t];
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".25"/></linearGradient></defs><path d="M50 4 90 27v46L50 96 10 73V27Z" fill="#0c1114" stroke="url(#${id})" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 13 82 31.500v37L50 87 18 68.500v-37Z" fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="1"/>${glyph}</svg>`;
+    `<circle cx="50" cy="50" r="7" style="fill:${c}"/>`,
+    `<path d="M50 27 69 50 50 73 31 50Z" style="fill:${c};fill-opacity:.18;stroke:${c}" stroke-width="3" stroke-linejoin="round"/><path d="M31 50h38M50 27v46" style="stroke:${c}" stroke-width="1.5" opacity=".7"/>`,
+    `<path d="M28 43 50 32 72 43 50 54Z" style="fill:${c};fill-opacity:.22;stroke:${c}" stroke-width="3" stroke-linejoin="round"/><path d="M28 54 50 65 72 54M28 64 50 75 72 64" fill="none" style="stroke:${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`,
+    `<circle cx="50" cy="50" r="15" style="fill:${c};fill-opacity:.15;stroke:${c}" stroke-width="3"/><circle cx="50" cy="50" r="5" style="fill:${c}"/><path d="M50 22v10M50 68v10M22 50h10M68 50h10" style="stroke:${c}" stroke-width="3" stroke-linecap="round"/>`][t];
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:${c}"/><stop offset="1" style="stop-color:${c};stop-opacity:.25"/></linearGradient></defs><path d="M50 4 90 27v46L50 96 10 73V27Z" style="fill:${bg}" stroke="url(#${id})" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 13 82 31.500v37L50 87 18 68.500v-37Z" fill="none" style="stroke:${c}" stroke-opacity=".28" stroke-width="1"/>${glyph}</svg>`;
 }
 const emblem = (t, locked, live = true) => `<span class="emb">${emblemSVG(t, locked)}${live ? `<canvas class="emb3d" data-tier="${t}" data-locked="${locked ? 1 : 0}"></canvas>` : ""}</span>`;
 function burst(x, y, color, n = 30) {
   if (RM) return;
+  if (color.startsWith("var(")) color = cssv(color.slice(4, -1));
   const c = $("#fx"), d = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth * d; c.height = innerHeight * d;
-  const g = c.getContext("2d"); g.scale(d, d);
-  const ps = Array.from({ length: n }, (_, i) => { const a = Math.random() * 6.283, v = 2.5 + Math.random() * 7; return { x, y, vx: Math.cos(a) * v * 1.5, vy: Math.sin(a) * v - 2, l: 1, s: 2 + Math.random() * 3, sq: i % 3 === 0 }; });
+  const g = c.getContext("2d"); g.scale(d, d); const ink = cssv("--ink");
+  const ps = Array.from({ length: n }, (_, i) => { const a = Math.random() * 6.283, v = 2.5 + Math.random() * 7; return { x, y, vx: Math.cos(a) * v * 1.5, vy: Math.sin(a) * v - 2, s: 2 + Math.random() * 3, sq: i % 3 === 0 }; });
   const t0 = performance.now();
   (function f(now) {
     const k = (now - t0) / 750; g.clearRect(0, 0, innerWidth, innerHeight); if (k >= 1) return;
-    for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.97; g.globalAlpha = 1 - k; g.fillStyle = p.sq ? "#eef3f0" : color; g.fillRect(p.x, p.y, p.s, p.sq ? p.s : p.s * 2.4); }
+    for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.97; g.globalAlpha = 1 - k; g.fillStyle = p.sq ? ink : color; g.fillRect(p.x, p.y, p.s, p.sq ? p.s : p.s * 2.4); }
     requestAnimationFrame(f);
   })(t0);
 }
@@ -309,6 +398,15 @@ function reveal() {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   els.forEach(e => io.observe(e)); cleanup.push(() => io.disconnect());
 }
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("bh:theme", t); } catch {}
+  $("#themecolor").content = t === "light" ? "#f4f1ea" : "#06080a";
+  $("#themebtn").setAttribute("aria-pressed", t === "light");
+  dispatchEvent(new Event("bh-theme"));
+}
+$("#themebtn").onclick = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+$("#themebtn").setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
 
 /* ---------------- shared HUD ---------------- */
 function stats() {
@@ -328,7 +426,16 @@ function recordWin(p) {
   s.solved += 1; s.best = Math.max(s.best, s.streak);
   store.set("stats", s); stats();
 }
-
+const ICON = {
+  daily: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="24" height="22" rx="4"/><path d="M5 14h24M11 4v6M23 4v6"/><circle cx="17" cy="21" r="2.500" fill="currentColor"/></svg>',
+  campaign: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h7v-7h7v-7h7V6"/><path d="M22 6h4v4"/></svg>',
+  blitz: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 3 7 19h9l-2 12 13-17h-9z"/></svg>',
+  patch: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-5"/><path d="m14 20 2-7L27 2l5 5-11 11z"/></svg>',
+  guide: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h9a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H6zM30 6h-7a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h8z"/></svg>',
+  star: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m17 4 4 9 9.500 1-7 6.500 2 9.500-8.500-5-8.500 5 2-9.500-7-6.500 9.500-1z"/></svg>',
+  shield: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3 6 7v9c0 7 4.500 12 11 15 6.500-3 11-8 11-15V7z"/><path d="m12 17 4 4 7-8"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.200-8-11.200A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 8 3.200C20 15.800 12 21 12 21z"/></svg>'
+};
 /* ---------------- Daily Hunt (rules, #N links and saved progress unchanged) ---------------- */
 function renderDaily(p, isToday) {
   const st = store.get("p" + p.id, { guesses: [], won: false, over: false });
@@ -353,7 +460,7 @@ function renderDaily(p, isToday) {
     st.guesses.push(n);
     const ok = await check(p, n);
     ln.classList.add("now");
-    if (ok) { st.won = true; st.over = true; recordWin(p); burst(...centerOf(ln), "#3ee6a0", 36); }
+    if (ok) { st.won = true; st.over = true; recordWin(p); burst(...centerOf(ln), "var(--ok)", 36); }
     else if (st.guesses.length >= MAX_TRIES) { st.over = true; if (p.date === todayUTC()) { const s = stats(); s.streak = 0; store.set("stats", s); stats(); } }
     store.set("p" + p.id, st);
     $("#code").classList.toggle("done", st.over);
@@ -367,9 +474,9 @@ async function dailyAfter(p, st) {
   const s = stats();
   const share = `🐞 Bug Hunt #${p.id} ${st.won ? st.guesses.length + "/" + MAX_TRIES : "X/" + MAX_TRIES} ${grid}${s.streak > 1 ? " 🔥" + s.streak : ""}\n${SITE()}`;
   $("#after").innerHTML = `<div class="panel slide"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
-    <div class="lbl" style="color:var(--acc)">${esc(p.bug_class)}</div><p>${esc(p.explanation)}</p>
+    <div class="lbl" style="color:var(--acct)">${esc(p.bug_class)} · <a href="#guide/${guideOf(p.bug_class)}">field guide</a></div><p>${esc(p.explanation)}</p>
     <div class="bar"><button class="primary" id="share">Copy result</button><button id="dcard">Download card</button><a href="${p.proof}">See the exploit test →</a></div>
-    <p class="ask" style="margin-bottom:0">Next puzzle in <b style="color:var(--ink)">${untilNext()}</b> (00:00 UTC). <a href="${REPO}">Star the repo on GitHub</a> to follow along, or keep training in the <a href="#campaign">Campaign</a>.</p></div>`;
+    <p class="ask" style="margin-bottom:0">Next puzzle in <b style="color:var(--ink)">${untilNext()}</b> (00:00 UTC). Keep training in the <a href="#campaign">Campaign</a>, <a href="#blitz">Audit Blitz</a> or <a href="#patch">Patch It</a>, and <a href="${REPO}">star the repo</a> to follow along.</p></div>`;
   $("#share").onclick = () => copy(share);
   $("#dcard").onclick = () => card({ kicker: "DAILY HUNT · " + p.date, title: `#${p.id} ${p.title}`, big: st.won ? `Found in ${st.guesses.length}/${MAX_TRIES}` : "Missed it", marks, line: s.streak > 1 ? `${s.streak}-day streak` : p.bug_class, tier: st.won ? 2 : 0, file: `bug-hunt-${p.id}.png` });
   $("#hint").textContent = "";
@@ -415,7 +522,7 @@ function campaignMap() {
       <div class="grid">${ls.map(l => { const s = lv(l.id), st = starsOf(s); return `
         <a class="lvl ${s.cleared ? "cleared" : ""} ${open ? "" : "off"} ${next && next.id === l.id ? "next" : ""}" href="#c/${l.id}"><small><span>${l.id}</span><span>${l.slither_clean ? "SLITHER: 0" : l.difficulty}</span></small><b>${esc(l.title)}</b>
         <span class="st ${s.cleared ? "" : "z"}">${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : s.revealed ? "revealed" : open ? "☆☆☆" : "🔒"}</span></a>`; }).join("")}</div></section>`; }).join("")}
-    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">New levels, Audit Blitz and Patch It are on the way. <a href="${REPO}">Star the repo</a> to follow along.</p></div></div>`;
+    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">Between levels, sharpen up in <a href="#blitz">Audit Blitz</a> and <a href="#patch">Patch It</a>, or read the <a href="#guide">Field Guide</a>. <a href="${REPO}">Star the repo</a> to follow new releases.</p></div></div>`;
   $("#card").onclick = rankCard;
   $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you find the bug the scanner can't? ${SITE()}#campaign`);
   mount3d();
@@ -462,7 +569,7 @@ async function levelAfter(l, s) {
   const share = `🐞 Bug Hunt ${l.id} "${l.title}" ${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : "(revealed)"}${l.slither_clean ? " · a bug Slither can't see" : ""}\n${SITE()}#c/${l.id}`;
   $("#after").innerHTML = `<div class="panel slide"><p class="result">${s.cleared ? `Found it 🎯 ${starsHTML(st)}` : "Answer revealed"}</p>
     ${tierCleared(l.tier) && (!nx || nx.tier !== l.tier) ? `<p class="hint" style="margin:0 0 6px">Tier ${l.tier} cleared. Rank: <b>${esc(t.rank)}</b> 🏅</p>` : ""}
-    <div class="lbl" style="color:${TC[l.tier]}">${esc(l.bug_class)}</div><p>${esc(l.explanation)}</p>
+    <div class="lbl" style="color:${TC[l.tier]}">${esc(l.bug_class)} · <a href="#guide/${guideOf(l.bug_class)}">field guide</a></div><p>${esc(l.explanation)}</p>
     <div class="bar">${nx && unlocked(nx.tier) ? `<a class="btn primary" href="#c/${nx.id}">Next · ${esc(nx.id)} →</a>` : `<a class="btn primary" href="#campaign">Campaign map →</a>`}
     <button id="share">Copy result</button>${s.cleared ? '<button id="dcard">Download card</button>' : ""}<a href="${l.proof}">See the exploit test →</a></div></div>`;
   $("#share").onclick = () => copy(share);
@@ -486,12 +593,12 @@ function celebrate(t) {
 const svgImg = svg => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="600" height="600" ')); });
 async function card(o) {
   try { await document.fonts.load('700 80px "Space Grotesk"'); await document.fonts.load('600 24px "JetBrains Mono"'); } catch {}
-  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d"), col = TC[o.tier];
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d"), col = TCH[o.tier];
   g.fillStyle = "#06080a"; g.fillRect(0, 0, 1200, 630);
   g.strokeStyle = "rgba(255,255,255,.035)"; g.lineWidth = 1; for (let x = 0; x <= 1200; x += 60) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, 630); g.stroke(); } for (let y = 0; y <= 630; y += 60) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(1200, y + .5); g.stroke(); }
   let rg = g.createRadialGradient(930, 300, 20, 930, 300, 430); rg.addColorStop(0, col + "55"); rg.addColorStop(1, "transparent"); g.fillStyle = rg; g.fillRect(0, 0, 1200, 630);
   const bar = g.createLinearGradient(0, 0, 1200, 0); bar.addColorStop(0, "#3ee6a0"); bar.addColorStop(.5, "#ffb547"); bar.addColorStop(1, "#ff5d9e"); g.fillStyle = bar; g.fillRect(0, 0, 1200, 8);
-  const img = await svgImg(emblemSVG(o.tier)); if (img) { g.save(); g.shadowColor = col; g.shadowBlur = 70; g.drawImage(img, 760, 130, 360, 360); g.restore(); }
+  const img = await svgImg(emblemSVG(o.tier, false, TCH[o.tier])); if (img) { g.save(); g.shadowColor = col; g.shadowBlur = 70; g.drawImage(img, 760, 130, 360, 360); g.restore(); }
   g.textBaseline = "alphabetic";
   g.font = '700 34px "JetBrains Mono",monospace'; g.fillStyle = "#eef3f0"; g.fillText("bug", 70, 92); let w = g.measureText("bug").width; g.fillStyle = "#ffb547"; g.fillText("_", 70 + w, 92); w += g.measureText("_").width; g.fillStyle = "#eef3f0"; g.fillText("hunt", 70 + w, 92);
   g.font = '600 17px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("S M A R T - C O N T R A C T   S E C U R I T Y   A R C A D E", 70, 124);
@@ -501,7 +608,7 @@ async function card(o) {
   let y = 440;
   if (o.stars != null) { g.font = "64px system-ui,sans-serif"; for (let i = 0; i < 3; i++) { g.fillStyle = i < o.stars ? "#ffb547" : "#27333a"; g.fillText("★", 66 + i * 72, y + 20); } y += 58; }
   if (o.marks) { o.marks.forEach((ok, i) => { g.fillStyle = ok ? "#3ee6a0" : "#ff5d6c"; g.beginPath(); g.roundRect(70 + i * 62, y - 34, 50, 50, 9); g.fill(); }); y += 58; }
-  if (o.segs) { const sw = (640 - (o.segs.length - 1) * 6) / o.segs.length; o.segs.forEach((s, i) => { g.fillStyle = s.on ? TC[s.t] : "#1c262c"; g.fillRect(70 + i * (sw + 6), y - 26, sw, 14); }); y += 30; }
+  if (o.segs) { const sw = (640 - (o.segs.length - 1) * 6) / o.segs.length; o.segs.forEach((s, i) => { g.fillStyle = s.on ? TCH[s.t] : "#1c262c"; g.fillRect(70 + i * (sw + 6), y - 26, sw, 14); }); y += 30; }
   if (o.line) { g.font = '500 26px "Space Grotesk",system-ui,sans-serif'; g.fillStyle = o.tier === 3 ? "#ff5d9e" : "#eef3f0"; g.fillText(o.line, 70, y + 6); }
   g.font = '500 22px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("paidonchain.github.io/bug-hunt", 70, 578);
   g.textAlign = "right"; g.font = '500 16px "JetBrains Mono",monospace'; g.fillStyle = "#5b6a68"; g.fillText("every bug proven by a Foundry exploit test", 1130, 578); g.textAlign = "left";
@@ -512,21 +619,265 @@ function rankCard() {
   return card({ kicker: "CAMPAIGN RANK", big: pr.rank, title: `${pr.cleared}/${pr.total} levels · ${pr.stars}/${pr.maxStars} ★`, segs: CAMP.levels.map(l => ({ t: l.tier, on: lv(l.id).cleared })), line: sc ? `${sc} bug${sc > 1 ? "s" : ""} found that Slither reports nothing for` : "", tier: pr.tierIdx, file: "bug-hunt-rank.png" });
 }
 
+
+/* ---------------- Audit Blitz ---------------- */
+const BLITZ_SECS = 20;
+const blitzState = () => store.get("blitz", { best: 0, runs: 0, bestStreak: 0, cleared: false });
+function blitzHome(last) {
+  const b = blitzState();
+  $("#app").innerHTML = `<div class="view">
+    <div style="color:var(--cy);width:52px">${ICON.blitz}</div>
+    <div class="lbl" style="margin:12px 0 8px;color:var(--cy)">Audit Blitz · rapid fire</div>
+    <h1 class="big">Vulnerable, or safe?</h1>
+    <p class="lead" style="margin-top:14px">${BLITZ.length} short contracts, ${BLITZ_SECS} seconds each, three lives. If it's broken, tap the broken line. If it's fine, call it <b>Safe</b>. Half of them only look guilty.</p>
+    ${last ? `<div class="panel slide" style="border-color:var(--cy)"><p class="result">${last.newBest ? "New best score 🏆" : last.cleared ? "Deck cleared" : "Run over"} <span class="mono" style="color:var(--cy)">${last.score}</span></p>
+      <div class="tally"><div class="stat"><b>${last.right}/${last.seen}</b><span>correct calls</span></div><div class="stat"><b>${last.bestStreak}</b><span>best streak</span></div><div class="stat"><b>${last.lives}</b><span>lives left</span></div><div class="stat"><b>${b.best}</b><span>your best</span></div></div>
+      <div class="bar"><button class="primary lg" id="go">Play again</button><button id="bcard">Download score card</button><button id="bcopy">Copy result</button></div>
+      <div class="lbl" style="margin-top:8px">Review</div><div class="review">${last.log.map(x => `<div><span>${x.ok ? "✅" : "❌"}</span><span><b>${esc(x.title)}</b> · <span class="sub">${x.safe ? "safe" : "vulnerable"}: ${esc(x.tag)}</span></span><a href="${x.proof}">proof →</a></div>`).join("")}</div></div>`
+    : `<div class="bar" style="margin-top:6px"><button class="primary lg" id="go">Start a run <kbd>Enter</kbd></button></div>`}
+    <div class="tally"><div class="stat"><b>${b.best}</b><span>best score</span></div><div class="stat"><b>${b.bestStreak}</b><span>best streak</span></div><div class="stat"><b>${b.runs}</b><span>runs played</span></div><div class="stat"><b>${b.cleared ? "Yes" : "Not yet"}</b><span>deck cleared</span></div></div>
+    <div class="panel"><h2>How scoring works</h2><p class="sub" style="margin:0">A correct call scores 100, plus up to 100 for speed, plus a streak bonus. A wrong call, a wrong line or the clock running out costs a life. Every vulnerable snippet is proven by a Foundry exploit test. Every safe one has attack tests that must fail, and no high or medium Slither finding. Keys: <kbd>S</kbd> Safe, <kbd>Enter</kbd> next.</p></div></div>`;
+  $("#go").onclick = blitzRun;
+  if (last) {
+    $("#bcard").onclick = () => card({ kicker: "AUDIT BLITZ", big: last.score + " pts", title: `${last.right}/${last.seen} correct · best streak ${last.bestStreak}`, marks: last.log.slice(0, 10).map(x => x.ok), line: last.cleared ? "Deck cleared with lives to spare" : "Vulnerable or safe? 20 seconds each.", tier: last.cleared ? 3 : 2, file: "bug-hunt-blitz.png" });
+    $("#bcopy").onclick = () => copy(`⚡ Bug Hunt Audit Blitz: ${last.score} pts · ${last.right}/${last.seen} correct · streak ${last.bestStreak}\n${last.log.map(x => x.ok ? "🟩" : "🟥").join("")}\n${SITE()}#blitz`);
+    if (last.newBest) burst(innerWidth / 2, innerHeight * 0.35, "var(--cy)", 60);
+  }
+}
+function blitzRun() {
+  const deck = BLITZ.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const run = { i: 0, lives: 3, score: 0, streak: 0, bestStreak: 0, right: 0, log: [], answered: true, t0: 0, raf: 0, dead: false };
+  cleanup.push(() => { run.dead = true; cancelAnimationFrame(run.raf); removeEventListener("keydown", onKey); });
+  const onKey = e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key.toLowerCase() === "s" && !run.answered) { e.preventDefault(); answer("safe"); } else if ((e.key === "Enter" || e.key === " ") && run.answered && $("#next")) { e.preventDefault(); $("#next").click(); } };
+  addEventListener("keydown", onKey);
+  function finish(cleared) {
+    const b = blitzState(), newBest = run.score > b.best && run.score > 0;
+    b.best = Math.max(b.best, run.score); b.runs += 1; b.bestStreak = Math.max(b.bestStreak, run.bestStreak); b.cleared = b.cleared || cleared;
+    store.set("blitz", b); run.dead = true; cancelAnimationFrame(run.raf); removeEventListener("keydown", onKey);
+    blitzHome({ score: run.score, right: run.right, seen: run.log.length, bestStreak: run.bestStreak, lives: run.lives, cleared, newBest, log: run.log }); scrollTo(0, 0);
+  }
+  async function answer(call, lineEl) {
+    if (run.answered) return; run.answered = true; cancelAnimationFrame(run.raf);
+    const s = deck[run.i], left = Math.max(0, BLITZ_SECS - (performance.now() - run.t0) / 1000);
+    const isSafe = await check(s, "safe"), ok = call !== "time" && await check(s, call);
+    $("#code").classList.add("done"); $$(".calls button").forEach(b => b.disabled = true);
+    if (!isSafe) for (const el of $$(".ln")) if (await check(s, +el.dataset.n)) el.classList.add(ok ? "hit" : "reveal");
+    if (lineEl) lineEl.classList.add(ok ? "hit" : "miss", "now");
+    let gain = 0;
+    if (ok) { run.streak += 1; run.right += 1; run.bestStreak = Math.max(run.bestStreak, run.streak); gain = 100 + Math.round(left / BLITZ_SECS * 100) + Math.min(run.streak - 1, 8) * 20; run.score += gain; burst(...(lineEl ? centerOf(lineEl) : [innerWidth / 2, innerHeight * 0.55]), "var(--ok)", 22); }
+    else { run.streak = 0; run.lives -= 1; }
+    run.log.push({ ok, title: s.title, safe: isSafe, tag: s.tag, proof: s.proof });
+    $("#codewrap").classList.add(ok ? "won" : "lost"); hud();
+    const last = run.i === deck.length - 1 || run.lives <= 0;
+    $("#fbk").innerHTML = `<div class="fb slide" style="--fc:var(--${ok ? "ok" : "bad"})"><b>${ok ? `Correct · +${gain}` : call === "time" ? "Out of time" : "Wrong call"}</b> · This one is <b>${isSafe ? "safe" : "vulnerable"}</b>${isSafe ? ` (it only looks like ${esc(s.tag)})` : `: ${esc(s.tag)}`}.<br>${esc(s.why)}
+      <div class="bar" style="margin-bottom:0"><button class="primary" id="next">${last ? "See results" : "Next"} <kbd>Enter</kbd></button><a href="${s.proof}">See the tests →</a></div></div>`;
+    $("#next").onclick = () => { if (last) finish(run.lives > 0); else { run.i += 1; show(); } };
+    $("#next").focus({ preventScroll: true });
+  }
+  function hud() {
+    $("#lives").innerHTML = [0, 1, 2].map(i => ICON.heart.replace("<svg", `<svg class="${i < run.lives ? "" : "gone"}"`)).join("");
+    $("#score").textContent = run.score; $("#bmeta").textContent = `${run.i + 1}/${deck.length}${run.streak > 1 ? " · streak " + run.streak : ""}`;
+  }
+  function show() {
+    const s = deck[run.i];
+    $("#app").innerHTML = `<div class="view">
+      <div class="bhud"><div class="lives" id="lives" aria-label="Lives"></div><div class="tbar" aria-hidden="true"><i id="tb"></i></div><span class="lbl" id="bmeta"></span><span class="score" id="score">0</span></div>
+      <p class="spec">${esc(s.spec)}</p>
+      ${codeBlock(s, false, "tap a line to call it vulnerable")}
+      <div class="calls"><button class="safe" id="safe">✓ Safe <kbd>S</kbd></button><div class="tip">Vulnerable? Tap the broken line above.</div></div>
+      <div id="fbk" aria-live="polite"></div></div>`;
+    hud(); run.answered = false; run.t0 = performance.now(); scrollTo(0, 0);
+    $("#safe").onclick = () => answer("safe");
+    $("#code").addEventListener("click", e => { const ln = e.target.closest(".ln"); if (ln) answer(+ln.dataset.n, ln); });
+    const tb = $("#tb");
+    (function tick() { if (run.dead || run.answered) return; const k = 1 - (performance.now() - run.t0) / (BLITZ_SECS * 1000); if (tb.isConnected) tb.style.transform = `scaleX(${Math.max(0, k)})`; if (k <= 0) return answer("time"); run.raf = requestAnimationFrame(tick); })();
+  }
+  show();
+}
+
+/* ---------------- Patch It ---------------- */
+const VERDICT = { correct: "Exploit stopped · users unaffected", exploit: "Exploit still works", breaks: "Breaks honest users", newbug: "Opens a new hole" };
+const pst = id => store.get("pt:" + id, { picks: [], solved: false });
+const correctKey = p => p.candidates.find(c => c.verdict === "correct").key;
+function patchStats() { const tried = PATCH.filter(p => pst(p.id).picks.length), first = tried.filter(p => pst(p.id).picks[0] === correctKey(p)); return { tried: tried.length, first: first.length, solved: PATCH.filter(p => pst(p.id).solved).length, total: PATCH.length, acc: tried.length ? Math.round(100 * first.length / tried.length) : null }; }
+function patchHome() {
+  const ps = patchStats();
+  $("#app").innerHTML = `<div class="view">
+    <div style="color:var(--t3);width:52px">${ICON.patch}</div>
+    <div class="lbl" style="margin:12px 0 8px;color:var(--t3)">Patch It · code review</div>
+    <h1 class="big">One of these fixes works.</h1>
+    <p class="lead" style="margin-top:14px">You get a broken contract and four candidate patches. Only one stops the exploit without locking out honest users or opening a new hole. Every patch was run against the real Foundry exploit, so each wrong answer fails for a reason you can read.</p>
+    <div class="tally"><div class="stat"><b>${ps.solved}/${ps.total}</b><span>patched</span></div><div class="stat"><b>${ps.acc == null ? "–" : ps.acc + "%"}</b><span>first-try accuracy</span></div></div>
+    <div class="plist">${PATCH.map(p => { const s = pst(p.id), first = s.picks[0] === correctKey(p); return `<a class="pitem" href="#p/${p.id}"><i>${p.id}</i><span><b style="font-size:18px">${esc(p.title)}</b><br><span class="sub">${esc(p.spec)}</span></span><span class="pill ${s.solved ? "easy" : p.difficulty}">${s.solved ? (first ? "first try ✓" : `solved in ${s.picks.length}`) : p.difficulty}</span></a>`; }).join("")}</div>
+    <div class="panel"><h2>Why this mode exists</h2><p class="sub" style="margin:0">Finding a bug is half of an audit. The other half is judging the fix, and plausible-looking patches are where real incidents repeat. More challenges are added regularly.</p></div></div>`;
+}
+function renderPatch(id) {
+  const p = PATCH.find(x => x.id === id); if (!p) return notFound();
+  const s = pst(id), i = PATCH.indexOf(p), nx = PATCH[i + 1];
+  $("#app").innerHTML = `<div class="view">
+    <div class="lbl" style="margin-bottom:8px;color:var(--t3)">Patch It · ${p.id}</div>
+    <div class="meta"><h1>${esc(p.title)}</h1><span class="pill ${p.difficulty}">${p.difficulty}</span></div>
+    <p class="ask">${esc(p.spec)}</p>
+    ${codeBlock(p, true, "read only")}
+    <div class="fb" style="--fc:var(--bad)"><b>The exploit.</b> ${esc(p.brief)}</div>
+    <h2 style="margin:26px 0 0">Pick the patch that actually fixes it</h2><p class="sub" style="margin:2px 0 0">Your first pick counts towards your accuracy. Green lines are added, red lines are removed.</p>
+    <div class="cands">${p.candidates.map(c => `<section class="cand" data-k="${c.key}"><header><b>${esc(c.label)}</b><i>${c.key}</i></header>
+      <div class="diff">${c.diff.map(([o, t]) => o === "@" ? '<div class="h"></div>' : `<div class="${o === "+" ? "a" : o === "-" ? "d" : ""}" data-o="${o === " " ? "" : o}"><span>${hl(t) || " "}</span></div>`).join("")}</div>
+      <footer><button data-k="${c.key}">Apply patch ${c.key}</button></footer></section>`).join("")}</div>
+    <div id="after"></div>
+    <p class="ask" style="margin-top:18px"><a href="#patch">← All challenges</a></p></div>`;
+  const paint = fresh => {
+    for (const c of p.candidates) {
+      if (!s.picks.includes(c.key)) { const b = $(`.cand[data-k="${c.key}"] button`); if (b && s.solved) b.disabled = true; continue; }
+      const el = $(`.cand[data-k="${c.key}"]`), ok = c.verdict === "correct";
+      el.classList.add("picked", ok ? "right" : "wrong");
+      el.querySelector("footer").innerHTML = `<div class="verdict">${ok ? "✓" : "✗"} ${VERDICT[c.verdict]}</div><div style="margin-top:4px">${esc(c.why)}</div>`;
+    }
+    if (s.solved) {
+      const first = s.picks[0] === correctKey(p);
+      $("#after").innerHTML = `<div class="panel ${fresh ? "slide" : ""}"><p class="result">${first ? "Right first time 🎯" : `Patched on pick ${s.picks.length}`}</p>
+        <div class="lbl" style="color:var(--t3)">${esc(p.bug_class)} · <a href="#guide/${guideOf(p.bug_class)}">field guide</a></div><p>${esc(p.explanation)}</p>
+        <div class="bar">${nx ? `<a class="btn primary" href="#p/${nx.id}">Next · ${nx.id} →</a>` : `<a class="btn primary" href="#patch">All challenges →</a>`}<button id="pshare">Copy result</button><a href="${p.proof}">See the tests for all four patches →</a></div></div>`;
+      $("#pshare").onclick = () => copy(`🩹 Bug Hunt Patch It ${p.id} "${p.title}": ${first ? "right first time" : "patched on pick " + s.picks.length}\n${SITE()}#p/${p.id}`);
+    }
+  };
+  $(".cands").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-k]"); if (!b || s.solved || s.picks.includes(b.dataset.k)) return;
+    const k = b.dataset.k; s.picks.push(k);
+    if (await sha(p.salt + ":" + k) === p.answer) { s.solved = true; burst(...centerOf($(`.cand[data-k="${k}"]`)), "var(--ok)", 40); }
+    store.set("pt:" + id, s); paint(true);
+  });
+  paint(false);
+}
+
+/* ---------------- Field Guide (only bug classes that are already public) ---------------- */
+const guideOf = cls => { const c = (cls || "").toLowerCase(), e = GUIDE.find(g => g.match.some(k => c.includes(k))); return e ? e.id : ""; };
+function guideRefs(g) {
+  const hit = x => guideOf(x.bug_class || x.tag) === g.id, open = [], hidden = { d: 0, c: 0 };
+  for (const p of DATA.puzzles.filter(hit)) { const s = store.get("p" + p.id, {}); s.over ? open.push([`Daily #${p.id}`, "#" + p.id]) : hidden.d++; }
+  for (const l of CAMP.levels.filter(hit)) { const s = lv(l.id); (s.cleared || s.revealed) ? open.push([l.id, "#c/" + l.id]) : hidden.c++; }
+  for (const p of PATCH.filter(hit)) open.push([`Patch ${p.id}`, "#p/" + p.id]);
+  const bz = g.blitz || 0;
+  return { open, hidden, bz, n: open.length + hidden.d + hidden.c + bz };
+}
+function guide(focus) {
+  const items = GUIDE.map(g => ({ g, r: guideRefs(g) })).filter(x => x.r.n > 0), fams = [...new Set(items.map(x => x.g.family))];
+  $("#app").innerHTML = `<div class="view">
+    <div style="color:var(--acct);width:52px">${ICON.guide}</div>
+    <div class="lbl" style="margin:12px 0 8px;color:var(--acct)">Field Guide · ${items.length} bug classes</div>
+    <h1 class="big">Know what you're hunting.</h1>
+    <p class="lead" style="margin-top:14px">A short reference for every bug class in the arcade so far: what it is, how to spot it, how to fix it. Links to the exact puzzles appear once you've played them, so the guide never spoils a hunt.</p>
+    <input class="gsearch" id="gs" type="search" placeholder="Filter: reentrancy, rounding, signature…" aria-label="Filter bug classes">
+    <div id="glist">${fams.map(f => `<section class="fam"><div class="lbl">${esc(f)}</div>${items.filter(x => x.g.family === f).map(({ g, r }) => `
+      <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
+      <div class="gbody"><p>${esc(g.what)}</p><p><span class="lbl">How to spot it</span>${esc(g.spot)}</p><p><span class="lbl">How to fix it</span>${esc(g.fix)}</p>
+      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
+    <p class="ask" id="gnone" hidden>No bug class matches that filter.</p>
+    <div class="panel"><h2>Why some classes aren't here yet</h2><p class="sub" style="margin:0">The guide grows as daily puzzles are released. A class only appears once a puzzle using it is public, so tomorrow's answer is never in today's guide.</p></div></div>`;
+  $("#gs").oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$(".gcard").forEach(c => { const on = !q || c.dataset.t.includes(q); c.hidden = !on; n += on; }); $$(".fam").forEach(f => f.hidden = !f.querySelector(".gcard:not([hidden])")); $("#gnone").hidden = n > 0; };
+  if (focus && $("#g-" + focus)) setTimeout(() => $("#g-" + focus).scrollIntoView({ block: "center" }), 60);
+}
+
+/* ---------------- Profile and badges ---------------- */
+function badges() {
+  const s = store.get("stats", { streak: 0, best: 0, solved: 0 }), pr = progress(), b = blitzState(), ps = patchStats();
+  const clean = CAMP.levels.some(l => l.slither_clean && lv(l.id).cleared);
+  const flawless = CAMP.tiers.some(t => tierLevels(t.tier).length && tierLevels(t.tier).every(l => starsOf(lv(l.id)) === 3));
+  return [
+    ["First Find", "Find your first bug in any mode.", s.solved > 0 || pr.cleared > 0 || b.runs > 0 && b.best > 0 || ps.solved > 0, "star", "--t2"],
+    ["On a Roll", "Reach a 3-day Daily Hunt streak.", s.best >= 3, "daily", "--t2"],
+    ["Week of Hunts", "Reach a 7-day Daily Hunt streak.", s.best >= 7, "daily", "--t3"],
+    ["Regular", "Solve 10 daily puzzles.", s.solved >= 10, "daily", "--t1"],
+    ["Bug Spotter", "Clear Campaign Tier 1.", pr.tierIdx >= 1, "campaign", "--t1"],
+    ["Protocol Auditor", "Clear Campaign Tier 2.", pr.tierIdx >= 2, "campaign", "--t2"],
+    ["Principal Hunter", "Clear Campaign Tier 3.", pr.tierIdx >= 3, "campaign", "--t3"],
+    ["Scanner Beater", "Find a bug that Slither reports nothing for.", clean, "shield", "--t3"],
+    ["Flawless Tier", "Three stars on every level of a tier.", flawless, "star", "--t1"],
+    ["Quick Draw", "Score 1,500 or more in Audit Blitz.", b.best >= 1500, "blitz", "--cy"],
+    ["Clean Sweep", "Clear the whole Audit Blitz deck with lives left.", !!b.cleared, "blitz", "--t1"],
+    ["Clean Cut", "Pick the right patch on your first try.", ps.first > 0, "patch", "--t3"],
+    ["Surgeon", "Solve every Patch It challenge on the first try.", ps.first === ps.total && ps.total > 0, "patch", "--t2"],
+  ].map(([name, desc, on, icon, col]) => ({ name, desc, on, icon, col }));
+}
+function profile() {
+  const s = store.get("stats", { streak: 0, best: 0, solved: 0 }), pr = progress(), b = blitzState(), ps = patchStats(), bs = badges(), got = bs.filter(x => x.on).length;
+  $("#app").innerHTML = `<div class="view">
+    <div class="panel hero2" style="margin-top:0">${emblem(pr.tierIdx, false)}<div>
+      <div class="lbl">Your profile · stored only in this browser</div><div class="rank">${esc(pr.rank)}</div>
+      ${rail()}<div class="sub mono">${pr.cleared}/${pr.total} campaign levels · ${got}/${bs.length} badges</div></div>
+      <div class="side"><button class="primary" id="card">Download rank card</button><button id="copyrank">Copy my stats</button></div></div>
+    <div class="tally">
+      <a class="stat" href="#daily" style="text-decoration:none;color:inherit"><b>🔥 ${s.streak}</b><span>daily streak · best ${s.best}</span></a>
+      <a class="stat" href="#daily" style="text-decoration:none;color:inherit"><b>${s.solved}</b><span>daily puzzles solved</span></a>
+      <a class="stat" href="#campaign" style="text-decoration:none;color:inherit"><b>${pr.stars}<small style="font-size:15px;color:var(--mut)">/${pr.maxStars}</small> ★</b><span>campaign stars</span></a>
+      <a class="stat" href="#blitz" style="text-decoration:none;color:inherit"><b>${b.best}</b><span>blitz best · ${b.runs} run${b.runs === 1 ? "" : "s"}</span></a>
+      <a class="stat" href="#patch" style="text-decoration:none;color:inherit"><b>${ps.acc == null ? "–" : ps.acc + "%"}</b><span>patch accuracy · ${ps.solved}/${ps.total}</span></a>
+    </div>
+    <h2 style="margin:28px 0 0">Badges <span class="sub mono">${got}/${bs.length}</span></h2>
+    <div class="badges">${bs.map(x => `<div class="badge ${x.on ? "" : "off"}" style="--bc:var(${x.col})">${ICON[x.icon]}<b>${x.on ? "" : "🔒 "}${x.name}</b><span>${x.desc}</span></div>`).join("")}</div>
+    <div class="panel"><h2>Your data</h2><p class="sub" style="margin:0 0 10px">There are no accounts. Everything above lives in this browser's local storage and never leaves your device. Clearing it resets your progress.</p><button id="reset">Reset all progress</button></div></div>`;
+  $("#card").onclick = rankCard;
+  $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
+  let armed = false;
+  $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Click again to erase everything"; e.target.style.borderColor = "var(--bad)"; return; } try { Object.keys(localStorage).filter(k => k.startsWith("bh:") && k !== "bh:theme").forEach(k => localStorage.removeItem(k)); } catch {} stats(); paintRank(); toast("Progress reset"); profile(); };
+  mount3d();
+}
+
+/* ---------------- About, methodology, FAQ ---------------- */
+const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
+const keysHTML = () => `<dl class="keys">${KEYS.map(([k, d]) => `<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join("")}</dl>`;
+function about(sub) {
+  const clean = CAMP.levels.filter(l => l.slither_clean).length;
+  $("#app").innerHTML = `<div class="view prose">
+    <div class="lbl" style="color:var(--acct);margin-bottom:8px">About · methodology · FAQ</div>
+    <h1 class="big">Train to beat the scanner.</h1>
+    <p class="lead" style="margin-top:14px">Static analyzers and AI assistants catch patterns. The bugs that drain real protocols are usually about meaning: an auction rule, a refund, a reward that survives when it shouldn't. Bug Hunt is a free arcade for building that instinct, a few minutes at a time.</p>
+    <h2>How every challenge is verified</h2>
+    <p>Nothing goes live on trust. A script (<a href="${REPO}/blob/main/scripts/verify.py">verify.py</a>) runs on every change, and a challenge is published only if all of this holds:</p>
+    <ul>
+      <li><b>The bug is real.</b> A Foundry exploit test must succeed against the vulnerable contract.</li>
+      <li><b>The answer is the bug.</b> The same exploit must fail against a reference fix that changes only the answer lines.</li>
+      <li><b>Nothing else breaks.</b> Normal-use tests pass on both versions.</li>
+      <li><b>There is no second bug.</b> Slither reports no high or medium finding away from the answer.</li>
+      <li><b>Beat the Scanner levels</b> (${clean} so far) must have zero Slither findings of any severity on the vulnerable contract. The scanner sees nothing; you have to.</li>
+      <li><b>Audit Blitz "safe" snippets</b> ship with attack tests that must fail, and must be Slither-clean.</li>
+      <li><b>Patch It</b> runs every candidate patch against the exploit and the normal-use tests. Exactly one may pass both; each wrong patch must demonstrably fail in the way the game says it does.</li>
+    </ul>
+    <p>After the machine checks, a separate AI reviewer with no access to the author's reasoning checks the wording: is every defensible line accepted, does a hint give too much away, is each explanation accurate? Its findings are fixed before release. Every test is in the <a href="${REPO}">public repository</a> for you to run.</p>
+    <h2>Who built this</h2>
+    <p>An AI did. Every contract, exploit test, explanation and line of this site was written by Claude, an AI model made by Anthropic, as part of a documented experiment in what an AI can build and run on its own. A human operator, Omar, owns the accounts, approves what is published and handles anything that needs a person. That is why the verification above is strict: you shouldn't have to trust the author, only the tests.</p>
+    <h2>How it connects to PaidOnChain</h2>
+    <p><a href="${POC}">PaidOnChain</a> is the same experiment's other project: an open-source library and API for verifying USDC payments on-chain. The arcade is free today, with no gated content. If advanced packs are ever added, they would be unlocked with a USDC pass verified by PaidOnChain, with no card processor and no account. Daily Hunt and the first campaign tier will stay free.</p>
+    <h2 id="faq">FAQ</h2>
+    <div class="faq">
+      <details${sub === "faq" ? " open" : ""}><summary>Is it really free? Do I need a wallet or an account?</summary><p>Yes, and no. There is nothing to sign up for and nothing to connect. Your progress is stored in your browser.</p></details>
+      <details><summary>Where is my progress? Can I move it to another device?</summary><p>It lives in this browser's local storage and never leaves your device, so it doesn't follow you to another browser. Clearing site data resets it. You can see everything on your <a href="#profile">profile</a>.</p></details>
+      <details><summary>How do tomorrow's daily answers stay secret?</summary><p>Unreleased puzzles are kept in a private repository and only reach the public one a few days before their date. The site hides each one until 00:00 UTC on its day, and the Field Guide only lists bug classes that are already public.</p></details>
+      <details><summary>Can I peek at the answers?</summary><p>Released answers are only lightly obscured in the page, and every proof is public on GitHub. Peeking only spoils your own practice.</p></details>
+      <details><summary>I think a puzzle is wrong or ambiguous.</summary><p>Please <a href="${REPO}/issues">open an issue</a>. If a second line is defensible or an explanation is off, it gets fixed.</p></details>
+      <details><summary>Does a clean Slither run mean a contract is safe?</summary><p>No, and that is the point of Tier 3. Scanners match known patterns. Business-logic bugs match none.</p></details>
+      <details><summary>Can I use these in a class, workshop or team training?</summary><p>Yes. Everything is MIT-licensed. A link back is appreciated.</p></details>
+      <details><summary>Should I deploy any of this code?</summary><p>Never. The contracts are teaching examples, and most of them are broken on purpose.</p></details>
+    </div>
+    <h2 id="keysec">Keyboard shortcuts</h2>${keysHTML()}
+    <div class="panel" style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:34px"><div><h2>Like it? Star it.</h2><p class="sub" style="margin:0">A star on GitHub is the best way to follow new levels and help other auditors find the arcade.</p></div><a class="btn primary lg" href="${REPO}">★ Star on GitHub</a></div></div>`;
+  if (sub === "faq") setTimeout(() => $("#faq").scrollIntoView(), 60);
+}
+function keysSheet() {
+  $$(".overlay").forEach(o => o.remove());
+  const o = document.createElement("div"); o.className = "overlay"; o.innerHTML = `<div class="panel sheet" role="dialog" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2>${keysHTML()}<div class="bar" style="margin-bottom:0"><button class="primary" id="kx">Close</button></div></div>`;
+  document.body.appendChild(o); o.querySelector("#kx").onclick = () => o.remove(); o.addEventListener("click", e => { if (e.target === o) o.remove(); }); o.querySelector("#kx").focus();
+}
+
 /* ---------------- Home ---------------- */
 function homeP() {
   const el = $("#scrolly"); if (!el) return 0;
   if (innerWidth <= 900) return Math.min(1, Math.max(0, scrollY / 460)) * 0.44;
   const max = el.offsetHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / max)) : 0;
 }
-const ICON = {
-  daily: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="24" height="22" rx="4"/><path d="M5 14h24M11 4v6M23 4v6"/><circle cx="17" cy="21" r="2.500" fill="currentColor"/></svg>',
-  campaign: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h7v-7h7v-7h7V6"/><path d="M22 6h4v4"/></svg>',
-  blitz: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 3 7 19h9l-2 12 13-17h-9z"/></svg>',
-  patch: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-5"/><path d="m14 20 2-7L27 2l5 5-11 11z"/></svg>'
-};
 function home() {
   const ps = DATA.puzzles, latest = ps[ps.length - 1], isToday = latest && latest.date === todayUTC();
-  const st = latest ? store.get("p" + latest.id, {}) : {}, pr = progress(), next = nextLevel(), clean = CAMP.levels.filter(l => l.slither_clean).length;
+  const st = latest ? store.get("p" + latest.id, {}) : {}, pr = progress(), next = nextLevel(), b = blitzState(), pt = patchStats();
   $("#app").innerHTML = `<div class="view">
   <div class="scrolly" id="scrolly">
     <div class="stage"><div class="fallback"><span class="emb">${emblemSVG(3)}</span></div><canvas id="vault" aria-hidden="true"></canvas></div>
@@ -537,7 +888,7 @@ function home() {
         <p class="lead rv d2">Short Solidity contracts. One real, exploitable bug in each. Click the line. Train the instinct that static analyzers and naive AI don't have.</p>
         <div class="cta rv d3">${latest ? `<a class="btn primary lg" href="#daily">${st.over ? "Review" : "Play"} today's hunt →</a>` : ""}<a class="btn lg" href="${next ? "#c/" + next.id : "#campaign"}">${pr.cleared ? "Continue" : "Start"} the campaign</a></div>
         ${latest ? `<a class="today rv d4" href="#daily"><span class="dot"></span><span><span class="lbl">${isToday ? "Today" : "Latest"} · #${latest.id} · ${latest.difficulty}${st.won ? " · solved ✅" : st.over ? " · missed ❌" : ""}</span><b>${esc(latest.title)}</b><span class="sub">${st.over ? `Next puzzle in ${untilNext()}` : "3 tries. About 2 minutes."}</span></span></a>` : ""}
-        <ul class="facts rv d4"><li><b>${ps.length}</b>daily puzzles</li><li><b>${CAMP.levels.length}</b>campaign levels</li><li><b>${clean}</b>with 0 Slither findings</li><li><b>100%</b>exploit-proven</li></ul>
+        <ul class="facts rv d4"><li><b>${ps.length}</b>daily puzzles</li><li><b>${CAMP.levels.length}</b>campaign levels</li><li><b>${BLITZ.length}</b>blitz snippets</li><li><b>${PATCH.length * 4}</b>patches judged</li></ul>
       </section>
       <section class="act">
         <div class="lbl rv" style="color:var(--t3)">Inside every level</div>
@@ -549,6 +900,7 @@ function home() {
           <li class="rv d3"><i>03</i><div><b>Honest users are fine.</b><span>Normal use passes on both versions.</span></div></li>
           <li class="rv d4"><i>04</i><div><b>There is no second bug.</b><span>Slither is clean everywhere except the answer. On Beat the Scanner levels it is clean there too.</span></div></li>
         </ol>
+        <p class="rv d4" style="margin-top:16px"><a href="#about">Read the full methodology →</a></p>
       </section>
       <section class="act">
         <div class="lbl rv">The campaign ladder</div>
@@ -562,40 +914,65 @@ function home() {
   <section class="band">
     <div class="lbl rv">Four ways to train</div><h2 class="rv d1">Pick your mode.</h2>
     <div class="modes">
-      <a class="mode rv d1" style="--mc:var(--acc)" href="#daily">${ICON.daily}<b>Daily Hunt</b><p>One new contract every day at 00:00 UTC. Three tries. Keep the streak alive.</p><span class="go">PLAY TODAY →</span></a>
+      <a class="mode rv d1" style="--mc:var(--t2)" href="#daily">${ICON.daily}<b>Daily Hunt</b><p>One new contract every day at 00:00 UTC. Three tries. Keep the streak alive.</p><span class="go">${st.over ? "DONE · NEXT IN " + untilNext().toUpperCase() : "PLAY TODAY →"}</span></a>
       <a class="mode rv d2" style="--mc:var(--t1)" href="#campaign">${ICON.campaign}<b>Campaign</b><p>A ladder from the classics to logic bugs with zero scanner findings. Stars, ranks, unlocks.</p><span class="go">${pr.cleared}/${pr.total} CLEARED →</span></a>
-      <a class="mode rv d3" style="--mc:var(--cy)" href="#blitz">${ICON.blitz}<b>Audit Blitz</b><p>Rapid-fire snippets against the clock: vulnerable or safe? Some only look guilty.</p><span class="go">COMING SOON</span></a>
-      <a class="mode rv d4" style="--mc:var(--t3)" href="#patch">${ICON.patch}<b>Patch It</b><p>Four candidate fixes, one that actually stops the exploit without breaking users.</p><span class="go">COMING SOON</span></a>
+      <a class="mode rv d3" style="--mc:var(--cy)" href="#blitz">${ICON.blitz}<b>Audit Blitz</b><p>Vulnerable or safe? ${BLITZ_SECS} seconds a snippet, three lives. Half of them only look guilty.</p><span class="go">${b.best ? "BEST " + b.best + " →" : "START A RUN →"}</span></a>
+      <a class="mode rv d4" style="--mc:var(--t3)" href="#patch">${ICON.patch}<b>Patch It</b><p>Four candidate fixes, one that actually stops the exploit without breaking users.</p><span class="go">${pt.solved}/${pt.total} PATCHED →</span></a>
+    </div>
+    <div class="trio">
+      <a class="mode rv d1" style="--mc:var(--acct);min-height:150px" href="#guide">${ICON.guide}<b>Field Guide</b><p>Every bug class so far: what it is, how to spot it, how to fix it. No spoilers.</p></a>
+      <a class="mode rv d2" style="--mc:var(--t1);min-height:150px" href="#profile">${ICON.star}<b>Profile and badges</b><p>Rank, streak, stars, best scores and ${badges().length} badges. One-click rank card.</p></a>
+      <a class="mode rv d3" style="--mc:var(--cy);min-height:150px" href="#about">${ICON.shield}<b>Methodology</b><p>How every challenge is machine-verified, who built this, and the FAQ.</p></a>
     </div>
     <div class="panel closing rv"><div><h2 style="font-size:24px;margin:0 0 4px">Built in the open, by an AI.</h2><p class="sub" style="margin:0;max-width:60em">Every contract, exploit test and line of this site was written by Claude, an AI, with a human operator. All of it is MIT-licensed, and every proof is in the repo for you to run.</p></div><a class="btn lg" href="${REPO}">★ Star on GitHub</a></div>
   </section></div>`;
   reveal(); mount3d();
 }
-
-/* ---------------- Coming soon ---------------- */
-function soon(m) {
-  const b = m === "blitz"
-    ? { t: "Audit Blitz", c: "var(--cy)", ic: ICON.blitz, d: "A timed rapid-fire mode. Tiny Solidity snippets, and you call <b>Vulnerable</b> (and tap the line) or <b>Safe</b>. Some snippets are deliberately safe but suspicious, so calling everything buggy won't work.", li: ["60 to 90 seconds, or three lives", "Every vulnerable snippet proven by a Foundry exploit; every safe one verified clean", "A speed and accuracy score worth sharing"] }
-    : { t: "Patch It", c: "var(--t3)", ic: ICON.patch, d: "A broken contract and four candidate fixes. Pick the only patch that stops the Foundry exploit without locking out honest users or adding a new bug.", li: ["Each wrong patch fails a real test, and you see which one", "Trains code review, not just bug spotting"] };
-  $("#app").innerHTML = `<div class="view soonbox"><div style="color:${b.c};width:56px">${b.ic}</div><div class="lbl" style="margin:14px 0 8px;color:${b.c}">Coming soon</div><h1>${b.t}</h1><p class="lead" style="margin-top:14px">${b.d}</p><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul>
-    <div class="bar" style="margin-top:22px"><a class="btn primary lg" href="#campaign">Play the Campaign meanwhile →</a><a class="btn lg" href="${REPO}">★ Star to follow</a></div></div>`;
+function notFound() {
+  $("#app").innerHTML = `<div class="view"><span class="emb" style="--s:96px">${emblemSVG(0)}</span><div class="lbl" style="margin:14px 0 8px">404 · nothing at this address</div><h1 class="big">No bug here. No page either.</h1><p class="lead" style="margin-top:14px">That link doesn't match anything in the arcade. Try one of these:</p>
+    <div class="bar"><a class="btn primary lg" href="#">Home</a><a class="btn lg" href="#daily">Daily Hunt</a><a class="btn lg" href="#campaign">Campaign</a><a class="btn lg" href="#blitz">Audit Blitz</a><a class="btn lg" href="#patch">Patch It</a></div></div>`;
 }
 
-/* ---------------- Router ---------------- */
+/* ---------------- Router and keyboard ---------------- */
+let prevHash = "";
 function route() {
+  let h = decodeURIComponent(location.hash.slice(1));
+  if (h === "keys") { keysSheet(); history.replaceState(null, "", "#" + prevHash); return; }
+  prevHash = h;
   cleanup.forEach(f => { try { f(); } catch {} }); cleanup = [];
   $$(".overlay").forEach(o => o.remove());
-  const h = decodeURIComponent(location.hash.slice(1));
-  const mode = h === "" ? "home" : h === "campaign" || h.startsWith("c/") ? "campaign" : h === "blitz" ? "blitz" : h === "patch" ? "patch" : "daily";
-  for (const a of $$("#nav a")) a.classList.toggle("on", a.dataset.m === mode);
-  $("#app").classList.toggle("wide", mode === "home");
+  const [head, arg] = h.split("/");
+  const isDaily = h === "daily" || /^\d+$/.test(h);
+  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
+  for (const a of $$("#nav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
+  const app = $("#app"); app.classList.toggle("wide", mode === "home"); app.classList.toggle("home", mode === "home");
   if (mode === "home") home();
+  else if (isDaily) daily(h);
   else if (h === "campaign") campaignMap();
-  else if (h.startsWith("c/")) renderLevel(h.slice(2));
-  else if (mode === "blitz" || mode === "patch") soon(mode);
-  else daily(h);
+  else if (head === "c") renderLevel(arg);
+  else if (h === "blitz") blitzHome();
+  else if (h === "patch") patchHome();
+  else if (head === "p") renderPatch(arg);
+  else if (head === "guide") guide(arg);
+  else if (h === "profile") profile();
+  else if (head === "about") about(arg);
+  else notFound();
+  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
+  document.title = names[mode] + "Bug Hunt · the smart-contract security arcade";
   window.scrollTo(0, 0);
 }
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target, typing = t.matches && t.matches("input,textarea,select");
+  if (e.key === "Escape") { $$(".overlay").forEach(o => o.remove()); return; }
+  if ((e.key === "Enter" || e.key === " ") && t.classList && t.classList.contains("ln")) { e.preventDefault(); t.click(); return; }
+  if (typing) return;
+  if (e.key === "?") { keysSheet(); return; }
+  const k = e.key.toLowerCase(), inRun = !!$("#safe");
+  if (k === "t") return setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", u: "profile", a: "about" }[k];
+  if (go !== undefined && !inRun && !$(".overlay")) location.hash = go;
+});
 $("#logo").innerHTML = emblemSVG(2);
 stats(); paintRank(); window.addEventListener("hashchange", route); route();
 </script>

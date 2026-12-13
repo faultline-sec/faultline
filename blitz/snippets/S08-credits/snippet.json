@@ -1,0 +1,8 @@
+{
+  "id": "S08",
+  "safe": true,
+  "title": "Credits",
+  "file": "src/BzCredits.sol",
+  "looks_like": "missing allowance check in moveFrom()",
+  "why_safe": "There is no require, but there doesn't need to be: the allowance is decreased with checked subtraction, which reverts if the spender asks for more than was approved. (Changing a live allowance has the usual approve race, as in any ERC-20.)"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "S05",
+  "safe": true,
+  "title": "Even Split",
+  "file": "src/BzSplit.sol",
+  "looks_like": "denial of service in a loop, and division dust",
+  "why_safe": "The loop is capped at 20 and only writes balances (recipients pull their own money, so nobody can block the rest). The division remainder is credited back to the payer."
+}

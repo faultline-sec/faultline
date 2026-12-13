@@ -8,8 +8,11 @@ One static GitHub Pages site, several game modes, one verification engine. Writt
 | --- | --- | --- | --- |
 | Daily Hunt | live | `#` (today), `#<n>` (archive) | `puzzles/NNN-*` (drip-released from the private bank) |
 | Campaign Ladder | live (v1: 10 levels, 3 tiers) | `#campaign`, `#c/<id>` | `campaign/levels/T<tier>-<nn>-*` + `campaign/tiers.json` |
-| Audit Blitz | next | `#blitz` | planned: `blitz/snippets/*` (vulnerable + verified-safe snippets) |
-| Patch It | later | `#patch` | planned: `patch/*` (one broken contract, 3-4 candidate fixes, each run against the exploit) |
+| Audit Blitz | live (v1: 16 snippets, 8 vulnerable + 8 safe) | `#blitz` | `blitz/snippets/V<nn>-*` (vulnerable) and `S<nn>-*` (verified safe) |
+| Patch It | live (v1: 4 challenges, 4 candidate patches each) | `#patch`, `#p/<id>` | `patch/challenges/P<nn>-*` |
+| Field Guide | live | `#guide`, `#guide/<class>` | `guide/classes.json` |
+| Profile and badges | live | `#profile` | computed from saved progress |
+| About, methodology, FAQ | live | `#about`, `#about/faq` | in `site/index.html` |
 
 ## Front end (redesigned 2026-12-13)
 
@@ -36,6 +39,30 @@ One static GitHub Pages site, several game modes, one verification engine. Writt
 
 Campaign levels with `"slither_clean": true` (Tier 3, "Beat the Scanner") must also have **zero** high, medium or low Slither findings on the vulnerable contract.
 
+## Audit Blitz and Patch It formats
+
+```
+blitz/snippets/V03-feeconfig/   puzzle.json, src/X.sol, src/XFixed.sol, test/Snippet.t.sol   (same rules as a level)
+blitz/snippets/S02-handover/    snippet.json {safe, title, looks_like, why_safe}, src/X.sol, test/Snippet.t.sol
+                                tests: test_attackFails* (the suspected attack must fail) + test_normalUse*; no high/medium Slither finding
+patch/challenges/P01-bank/      patch.json {brief, explanation, candidates[{key, file, verdict, label, why}]}
+                                src/X.sol (broken) + src/XPatchA..D.sol, test/Patch.t.sol
+                                verdicts: correct | exploit | breaks | newbug; exactly one correct
+                                tests: test_exploitWorksOnVulnerable, test_normalUseVulnerable, and per candidate
+                                test_<K>_exploitStopped + test_<K>_normalUse (correct), test_<K>_exploitStillWorks,
+                                test_<K>_breaksHonestUse or test_<K>_newBug
+```
+
+Contract names shown to players must not give the answer away (no "Safe", "Fixed", "Vuln" in a Blitz snippet's name).
+
+## Field Guide and spoilers
+
+`guide/classes.json` describes bug classes. Add an entry only when a challenge using that class is already public (campaign, blitz, patch, or a daily puzzle whose date has passed). Never add an entry for an unreleased daily puzzle. On the site, links from a class to a specific daily puzzle or level only appear after the player has finished it.
+
+## Themes
+
+Dark is the default; light ("paper and ink") is toggled from the header and stored in `bh:theme`. All colours are CSS variables in `site/index.html`; the 3D layer listens for the `bh-theme` event and relights itself. Test every site change in both themes.
+
 ## Level format
 
 ```
@@ -58,6 +85,6 @@ A tier with `"access": "pass"` is never bundled into the public build. When ther
 
 1. Phase 1 (shipped 2026-12-13): arcade shell, Campaign v1 (4 + 3 + 3 levels), CI for both, rank cards. Same day: full visual redesign (home page with 3D vault, 3D tier emblems, game-feel animations, new share cards).
 2. Grow the campaign steadily (target 6+ levels per tier), each verified and independently reviewed.
-3. Audit Blitz: a snippet format, verified "safe" snippets (no exploit, Slither-clean), a timer and lives, a share card.
-4. Patch It: candidate fixes run against the exploit and normal-use tests in CI.
+3. Shipped 2026-12-14: Audit Blitz v1, Patch It v1, Field Guide, Profile and badges, About/FAQ, light mode, new backdrop.
+4. Keep growing: campaign to 6+ levels per tier, Blitz to 30+ snippets, Patch It to 10+ challenges, each verified and independently reviewed.
 5. Distribution: a dev.to launch post, README and GitHub topics, Discord drafts for Omar to post himself.

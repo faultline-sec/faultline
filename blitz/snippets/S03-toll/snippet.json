@@ -1,0 +1,8 @@
+{
+  "id": "S03",
+  "safe": true,
+  "title": "Toll Booth",
+  "file": "src/BzToll.sol",
+  "looks_like": "rounding (integer division on a fee)",
+  "why_safe": "The fee rounds up, in the protocol's favour, so no non-zero payment is ever free, and it can never exceed the payment itself."
+}

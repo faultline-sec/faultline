@@ -1,0 +1,14 @@
+{
+  "id": "V01",
+  "title": "Tip Jar",
+  "difficulty": "blitz",
+  "file": "src/BzTipJar.sol",
+  "fixed": "src/BzTipJarFixed.sol",
+  "answer_lines": [
+    13,
+    15
+  ],
+  "bug_class": "reentrancy",
+  "hint": "",
+  "explanation": "The tips are sent before the balance is zeroed, so a receiving contract can call collect() again and be paid repeatedly."
+}

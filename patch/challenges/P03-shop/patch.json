@@ -1,0 +1,39 @@
+{
+  "id": "P03",
+  "title": "Small Change",
+  "difficulty": "medium",
+  "file": "src/PxShop.sol",
+  "bug_class": "rounding in the user's favour",
+  "brief": "The cost of a purchase rounds down. Buying 1 unit (10^-18 of a token) costs 0.5 wei, which rounds to nothing, so an attacker collects free units and sells them back for ETH from the shop's reserve.",
+  "explanation": "Rounding must always favour the protocol: what users pay rounds up, what they receive rounds down. Blocking one amount leaves the next one open, and rounding everything up just moves the leak to the other function.",
+  "candidates": [
+    {
+      "key": "A",
+      "file": "src/PxShopPatchA.sol",
+      "verdict": "breaks",
+      "label": "Whole tokens only",
+      "why": "With whole tokens the cost is always exact, so the rounding exploit is gone. But so is a legitimate use: nobody can buy half a token any more."
+    },
+    {
+      "key": "B",
+      "file": "src/PxShopPatchB.sol",
+      "verdict": "correct",
+      "label": "Round the cost up",
+      "why": "The buyer always pays at least the full price of what they receive, so buying and selling can never make a profit. Costs round up, payouts round down."
+    },
+    {
+      "key": "C",
+      "file": "src/PxShopPatchC.sol",
+      "verdict": "exploit",
+      "label": "Reject purchases that cost nothing",
+      "why": "Buying 1 unit for free is blocked, but 3 units still cost 1 wei instead of 1.5. The same loop works with a different number."
+    },
+    {
+      "key": "D",
+      "file": "src/PxShopPatchD.sol",
+      "verdict": "newbug",
+      "label": "Round up in both buy() and sell()",
+      "why": "buy() is now fair, but rounding the payout up moves the leak to sell(): buy 2 units for 1 wei, sell them one at a time for 1 wei each."
+    }
+  ]
+}

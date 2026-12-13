@@ -3,8 +3,10 @@
 Train the instincts that scanners miss. Find the line with the bug, in your browser, with nothing to install.
 
 - **Daily Hunt:** one puzzle a day, 3 tries, keep your streak.
-- **Campaign:** a ladder of levels across three tiers, from Fundamentals through Protocol & DeFi Logic to **Beat the Scanner**: contracts where Slither reports zero findings and only the business logic gives the bug away. Earn stars and ranks, share a rank card.
-- Coming next: **Audit Blitz** (rapid-fire vulnerable-or-safe calls) and **Patch It** (pick the fix that actually stops the exploit).
+- **Campaign:** a ladder across three tiers, from Fundamentals through Protocol & DeFi Logic to **Beat the Scanner**: contracts where Slither reports zero findings and only the business logic gives the bug away.
+- **Audit Blitz:** vulnerable or safe? 20 seconds a snippet, three lives. Half of them only look guilty.
+- **Patch It:** a broken contract and four candidate fixes. Only one stops the exploit without breaking honest users.
+- Plus a spoiler-free **Field Guide** to every bug class, a profile with badges, and dark and light themes.
 
 **Play: https://paidonchain.github.io/bug-hunt/** · [Campaign](https://paidonchain.github.io/bug-hunt/#campaign)
 
@@ -12,7 +14,7 @@ Train the instincts that scanners miss. Find the line with the bug, in your brow
 
 ## Every challenge is machine-verified
 
-A daily puzzle or campaign level is published only if `scripts/verify.py` passes in CI:
+A daily puzzle, campaign level, Blitz snippet or Patch It challenge is published only if `scripts/verify.py` passes in CI:
 
 1. **The bug is real:** a Foundry exploit test must *succeed* against the vulnerable contract.
 2. **The answer is the bug:** the same exploit must *fail* against a fixed version that differs **only on the answer lines**.
@@ -20,6 +22,8 @@ A daily puzzle or campaign level is published only if `scripts/verify.py` passes
 4. **No second bug:** Slither reports no high/medium issue on the fixed version, and every finding on the vulnerable version sits on an answer line.
 
 Campaign "Beat the Scanner" levels must additionally have **zero** high, medium or low Slither findings on the vulnerable contract.
+
+Audit Blitz "safe" snippets must survive attack tests and be Slither-clean. In Patch It, every candidate patch is run against the exploit and the normal-use tests, and exactly one may pass both.
 
 If a fix genuinely needs new code away from the answer (say, a pull-payment function), the puzzle must declare each addition with a reason in `fix_additions`.
 

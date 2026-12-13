@@ -1,0 +1,13 @@
+{
+  "id": "V04",
+  "title": "Refund Desk",
+  "difficulty": "blitz",
+  "file": "src/BzRefunds.sol",
+  "fixed": "src/BzRefundsFixed.sol",
+  "answer_lines": [
+    15
+  ],
+  "bug_class": "unchecked send return value",
+  "hint": "",
+  "explanation": "send() returns false instead of reverting and forwards only 2,300 gas. If it fails, the refund was already zeroed and the money is lost."
+}

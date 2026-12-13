@@ -1,0 +1,8 @@
+{
+  "id": "S04",
+  "safe": true,
+  "title": "Vesting",
+  "file": "src/BzVesting.sol",
+  "looks_like": "timestamp dependence, and claim() has no access check",
+  "why_safe": "Anyone may call claim(), but the money only ever goes to the beneficiary, and only the newly vested part. A validator nudging the timestamp by seconds moves nothing that matters over 100 days."
+}

@@ -1,0 +1,256 @@
+[
+ {
+  "id": "cross-reentrancy",
+  "name": "Cross-function reentrancy",
+  "family": "Control flow",
+  "what": "A guard protects one function, but the attacker re-enters through a different function that reads the same half-updated state.",
+  "spot": "A nonReentrant modifier on some functions but not on every function touching the same balances.",
+  "fix": "Guard every function that shares the state, and still update state before calling out.",
+  "match": [
+   "cross-function reentrancy"
+  ]
+ },
+ {
+  "id": "reentrancy-basic",
+  "name": "Reentrancy",
+  "family": "Control flow",
+  "what": "A contract makes an external call before it has finished updating its own state. The receiver calls back in and sees the old state.",
+  "spot": "Any external call (especially sending ETH) that happens before a balance, flag or counter is updated.",
+  "fix": "Update state first, then call out (checks, effects, interactions). Add a reentrancy guard when several functions share the state.",
+  "match": [
+   "reentrancy"
+  ]
+ },
+ {
+  "id": "tx-origin",
+  "name": "tx.origin authentication",
+  "family": "Access control",
+  "what": "tx.origin is the account that started the transaction, not the caller. Any contract the owner interacts with can act with the owner's authority.",
+  "spot": "A require() comparing tx.origin with an owner or admin.",
+  "fix": "Authenticate with msg.sender.",
+  "match": [
+   "tx.origin"
+  ]
+ },
+ {
+  "id": "access-control",
+  "name": "Missing access control",
+  "family": "Access control",
+  "what": "A sensitive function has no check on who may call it, often because a modifier was forgotten on one of several functions.",
+  "spot": "Setters, withdrawals and ownership changes: compare each one with its siblings and look for the missing modifier.",
+  "fix": "Check msg.sender against the authorised role in every privileged function.",
+  "match": [
+   "missing access control"
+  ]
+ },
+ {
+  "id": "initializer",
+  "name": "Broken initializer",
+  "family": "Access control",
+  "what": "Setup code that should run once can be run again, letting anyone take over.",
+  "spot": "An initialized flag that is compared (==) instead of assigned (=), or never set at all.",
+  "fix": "Set the flag, and test that a second call reverts.",
+  "match": [
+   "broken initializer"
+  ]
+ },
+ {
+  "id": "private-data",
+  "name": "Private data on-chain",
+  "family": "Data exposure",
+  "what": "private only hides a variable from other contracts. Anyone can read contract storage directly.",
+  "spot": "Passwords, codes or answers stored in state, or passed to a constructor.",
+  "fix": "Never store secrets on-chain. Store a hash, make it single-use, and prefer commit-reveal.",
+  "match": [
+   "private data"
+  ]
+ },
+ {
+  "id": "memory-storage",
+  "name": "Memory vs storage",
+  "family": "Language traps",
+  "what": "A struct copied into memory is a copy. Changes to it are never written back.",
+  "spot": "A `memory` local that is modified and then relied on as if it had been saved.",
+  "fix": "Use a `storage` reference when you mean to modify state.",
+  "match": [
+   "memory vs storage"
+  ]
+ },
+ {
+  "id": "stale-cache",
+  "name": "Stale cached values",
+  "family": "Language traps",
+  "what": "Values are read into local variables, state changes, and the old copies are written back.",
+  "spot": "Two balances cached before either is updated. Ask what happens when both refer to the same account.",
+  "fix": "Re-read storage after writing, or handle the self-transfer case.",
+  "match": [
+   "stale cached balance"
+  ]
+ },
+ {
+  "id": "payment-check",
+  "name": "Incorrect payment check",
+  "family": "Arithmetic and accounting",
+  "what": "The contract checks the payment against the wrong amount, typically the unit price instead of price times quantity.",
+  "spot": "A require() on msg.value that ignores a quantity parameter.",
+  "fix": "Compute the full cost and compare against that.",
+  "match": [
+   "incorrect payment check"
+  ]
+ },
+ {
+  "id": "precision",
+  "name": "Divide before multiply",
+  "family": "Arithmetic and accounting",
+  "what": "Integer division rounds down. Dividing first throws away precision that the multiplication then amplifies.",
+  "spot": "a / b * c. Try it with small numbers.",
+  "fix": "Multiply first, then divide. Round fees in the protocol's favour.",
+  "match": [
+   "divide before multiply"
+  ]
+ },
+ {
+  "id": "rounding",
+  "name": "Rounding in the user's favour",
+  "family": "Arithmetic and accounting",
+  "what": "When a conversion rounds the wrong way, tiny amounts become free or overpaid, and a loop turns that into profit.",
+  "spot": "Any price or share conversion. Try the smallest possible amount in both directions.",
+  "fix": "What users pay rounds up; what users receive rounds down.",
+  "match": [
+   "rounding in the user"
+  ]
+ },
+ {
+  "id": "downcast",
+  "name": "Unsafe downcast",
+  "family": "Arithmetic and accounting",
+  "what": "Casting to a smaller integer type silently truncates. Solidity 0.8 checks arithmetic, not casts.",
+  "spot": "uint64(x), uint128(x) and similar on a value the user controls.",
+  "fix": "Check the range first, or use a SafeCast library.",
+  "match": [
+   "downcast"
+  ]
+ },
+ {
+  "id": "checkpoint",
+  "name": "Missing reward checkpoint",
+  "family": "Arithmetic and accounting",
+  "what": "Rewards are computed from balance times elapsed time. If the balance changes without settling first, the new balance is paid for the whole past period.",
+  "spot": "Every function that changes a stake or balance: does it settle rewards first?",
+  "fix": "Settle accrued rewards before every balance change.",
+  "match": [
+   "missing reward checkpoint"
+  ]
+ },
+ {
+  "id": "allowance",
+  "name": "Allowance not decreased",
+  "family": "Arithmetic and accounting",
+  "what": "A spending limit is checked but never reduced, so it can be used again and again.",
+  "spot": "transferFrom-style functions: is the allowance written, or only read?",
+  "fix": "Decrease the allowance in the same call that spends it.",
+  "match": [
+   "allowance not decreased"
+  ]
+ },
+ {
+  "id": "unchecked-send",
+  "name": "Unchecked send or call result",
+  "family": "External calls",
+  "what": "send() and low-level calls return false on failure instead of reverting. If the result is ignored, the contract carries on as if the payment happened.",
+  "spot": "send() or call() whose boolean result is unused.",
+  "fix": "Check the result and revert on failure. Prefer call over send and transfer.",
+  "match": [
+   "unchecked send"
+  ]
+ },
+ {
+  "id": "unchecked-erc20",
+  "name": "Unchecked ERC-20 return value",
+  "family": "External calls",
+  "what": "Some tokens return false instead of reverting. Ignoring the return value treats a failed transfer as a success.",
+  "spot": "token.transfer() or transferFrom() with the result discarded.",
+  "fix": "Require the result, or use a safe-transfer helper.",
+  "match": [
+   "unchecked erc-20"
+  ]
+ },
+ {
+  "id": "dos-refund",
+  "name": "Denial of service by a failing recipient",
+  "family": "External calls",
+  "what": "If progress depends on successfully paying someone, a recipient that always reverts can block everyone.",
+  "spot": "A push payment to a previous participant inside a function others need to call.",
+  "fix": "Let recipients withdraw (pull payments), or record failed payments instead of reverting.",
+  "match": [
+   "denial of service"
+  ]
+ },
+ {
+  "id": "balance-reliance",
+  "name": "Relying on address(this).balance",
+  "family": "External calls",
+  "what": "ETH can be forced into any contract without calling its functions, so the balance is not under the contract's control.",
+  "spot": "Strict comparisons (==) with address(this).balance, or logic that assumes the balance only changes through deposits.",
+  "fix": "Track deposits in your own variable; never require an exact balance.",
+  "match": [
+   "relying on address(this).balance",
+   "strict balance equality"
+  ]
+ },
+ {
+  "id": "sig-replay",
+  "name": "Signature replay",
+  "family": "Signatures",
+  "what": "A signature that doesn't commit to where and when it is valid can be reused: on another contract, another chain, or simply twice.",
+  "spot": "Signed messages without a nonce, the contract address and the chain id.",
+  "fix": "Sign a domain (chain, contract) and a nonce, and mark each message as used.",
+  "match": [
+   "signature replay"
+  ]
+ },
+ {
+  "id": "ecrecover-zero",
+  "name": "ecrecover returning address(0)",
+  "family": "Signatures",
+  "what": "ecrecover returns address(0) for an invalid signature. If the expected signer is unset, zero equals zero and anything passes.",
+  "spot": "ecrecover results compared with a signer that could be the zero address.",
+  "fix": "Reject address(0) explicitly, and make sure the signer is set.",
+  "match": [
+   "ecrecover returns address(0)"
+  ]
+ },
+ {
+  "id": "sig-malleability",
+  "name": "Signature malleability",
+  "family": "Signatures",
+  "what": "Every ECDSA signature has a second valid form. Tracking used signatures by their bytes lets the same approval be used twice.",
+  "spot": "A used[] mapping keyed by the signature itself.",
+  "fix": "Track the message hash or a nonce, and reject high-s signatures.",
+  "match": [
+   "signature malleability"
+  ]
+ },
+ {
+  "id": "state-machine",
+  "name": "State machine gaps",
+  "family": "Business logic",
+  "what": "A process that should end one way can end two ways, because each exit only checks its own flag.",
+  "spot": "Several booleans describing one lifecycle. List every transition and ask what forbids each pair.",
+  "fix": "One status variable that every transition checks and sets.",
+  "match": [
+   "state machine gap"
+  ]
+ },
+ {
+  "id": "business-logic",
+  "name": "Business logic flaws",
+  "family": "Business logic",
+  "what": "Every line is safe on its own, and no scanner pattern matches. The rules of the system are what break: money leaves that was never owed.",
+  "spot": "State the invariant in a sentence (\"refunds equal what was paid\"), then try to break it by combining ordinary calls in an unusual order.",
+  "fix": "Encode the invariant in the accounting, and undo every side effect when an action is reversed.",
+  "match": [
+   "business logic"
+  ]
+ }
+]

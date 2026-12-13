@@ -14,7 +14,15 @@ A puzzle passes only if ALL checks pass:
      high, medium or low finding on the vulnerable contract, so the bug can only be
      found by reasoning about the business logic.
 
-Usage: python3 scripts/verify.py [puzzle_dir ...]   (default: all daily puzzles and campaign levels)
+  6. Audit Blitz: vulnerable snippets (V..) pass checks 1-4. Safe snippets (S..) must have
+     attack tests that FAIL to break them (test_attackFails*), normal-use tests, and no
+     high/medium Slither finding.
+  7. Patch It: every candidate patch is its own contract. The tests must prove the declared
+     verdict of each one: the correct patch stops the exploit and keeps normal use working
+     (and is Slither-clean); each wrong patch demonstrably leaves the exploit open, breaks
+     honest use, or opens a new bug. Exactly one candidate may be correct.
+
+Usage: python3 scripts/verify.py [dir ...]   (default: everything: daily, campaign, blitz, patch)
 Env: SOLC=/path/to/solc to use a local compiler binary.
 """
 import difflib, json, os, re, subprocess, sys
@@ -81,6 +89,67 @@ def check_diff(p, meta):
     return True
 
 
+def forge(p):
+    cmd = ["forge", "test", "--match-path", f"{p.relative_to(ROOT)}/test/*"]
+    if SOLC:
+        cmd += ["--use", SOLC]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    if r.returncode != 0 or "0 failed" not in out:
+        print(out[-2000:])
+        return None
+    return re.findall(r"\[PASS\] (\w+)", out)
+
+
+def check_safe(p, meta):
+    if not (p / meta["file"]).exists() or not meta.get("looks_like") or not meta.get("why_safe"):
+        return fail(p, "snippet.json needs file, looks_like and why_safe")
+    names = forge(p)
+    if names is None:
+        return fail(p, "forge tests failed")
+    if not any(n.startswith("test_attackFails") for n in names) or not any("normal" in n.lower() for n in names):
+        return fail(p, "a safe snippet needs test_attackFails* and normal-use tests")
+    try:
+        found = slither(p / meta["file"])
+    except Exception as e:
+        return fail(p, f"slither error: {e}")
+    if found:
+        return fail(p, f"safe snippet has Slither findings: {[(c, i) for c, i, _ in found]}")
+    return True
+
+
+NEED = {"correct": ["exploitStopped", "normalUse"], "exploit": ["exploitStillWorks"], "breaks": ["breaksHonestUse"], "newbug": ["newBug"]}
+
+
+def check_patch(p, meta):
+    cands = meta.get("candidates", [])
+    if len(cands) < 3 or sum(c["verdict"] == "correct" for c in cands) != 1:
+        return fail(p, "need at least 3 candidates and exactly one correct")
+    vuln = strip_name((p / meta["file"]).read_text().splitlines())
+    for c in cands:
+        if c["verdict"] not in NEED or not c.get("label") or not c.get("why"):
+            return fail(p, f"candidate {c.get('key')}: needs a known verdict, a label and a why")
+        if strip_name((p / c["file"]).read_text().splitlines()) == vuln:
+            return fail(p, f"candidate {c['key']} is identical to the vulnerable contract")
+    names = forge(p)
+    if names is None:
+        return fail(p, "forge tests failed")
+    if "test_exploitWorksOnVulnerable" not in names or "test_normalUseVulnerable" not in names:
+        return fail(p, "needs test_exploitWorksOnVulnerable and test_normalUseVulnerable")
+    for c in cands:
+        missing = [f"test_{c['key']}_{n}" for n in NEED[c["verdict"]] if f"test_{c['key']}_{n}" not in names]
+        if missing:
+            return fail(p, f"candidate {c['key']} ({c['verdict']}) lacks passing tests {missing}")
+        if c["verdict"] == "correct":
+            try:
+                found = slither(p / c["file"])
+            except Exception as e:
+                return fail(p, f"slither error: {e}")
+            if found:
+                return fail(p, f"correct patch has Slither findings: {[(x, i) for x, i, _ in found]}")
+    return True
+
+
 def check_tests(p):
     cmd = ["forge", "test", "--match-path", f"{p.relative_to(ROOT)}/test/*"]
     if SOLC:
@@ -142,10 +211,24 @@ def check_slither(p, meta):
 
 def main():
     dirs = [Path(d) for d in sys.argv[1:]] or (sorted((ROOT / "puzzles").glob("[0-9][0-9][0-9]-*"))
-                                               + sorted((ROOT / "campaign" / "levels").glob("T[0-9]-[0-9][0-9]-*")))
+                                               + sorted((ROOT / "campaign" / "levels").glob("T[0-9]-[0-9][0-9]-*"))
+                                               + sorted((ROOT / "blitz" / "snippets").glob("[VS][0-9][0-9]-*"))
+                                               + sorted((ROOT / "patch" / "challenges").glob("P[0-9][0-9]-*")))
     ok_all = True
     for p in dirs:
         p = p.resolve()
+        if (p / "snippet.json").exists():
+            meta = json.loads((p / "snippet.json").read_text())
+            ok = check_safe(p, meta)
+            print(f"{'PASS' if ok else 'FAIL'} {p.name}: {meta.get('title')} [safe: attacks fail, Slither clean]")
+            ok_all &= ok
+            continue
+        if (p / "patch.json").exists():
+            meta = json.loads((p / "patch.json").read_text())
+            ok = check_patch(p, meta)
+            print(f"{'PASS' if ok else 'FAIL'} {p.name}: {meta.get('title')} [{len(meta.get('candidates', []))} patches verified]")
+            ok_all &= ok
+            continue
         meta = json.loads((p / "puzzle.json").read_text())
         ok = check_meta(p, meta) and check_diff(p, meta) and check_tests(p) and check_slither(p, meta)
         tag = " [slither: 0 findings]" if ok and meta.get("slither_clean") else ""

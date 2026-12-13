@@ -1,0 +1,8 @@
+{
+  "id": "S07",
+  "safe": true,
+  "title": "Points Ledger",
+  "file": "src/BzLedger.sol",
+  "looks_like": "unsafe downcast (uint256 to uint64)",
+  "why_safe": "The cast is guarded: amounts above the uint64 range are rejected first, and Solidity 0.8 reverts if the uint64 sum overflows."
+}

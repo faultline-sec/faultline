@@ -1,0 +1,8 @@
+{
+  "id": "S06",
+  "safe": true,
+  "title": "Voucher",
+  "file": "src/BzVoucher.sol",
+  "looks_like": "signature replay, malleability, or ecrecover returning address(0)",
+  "why_safe": "The signed message names the chain, this contract, the redeemer, the amount and a nonce. Used vouchers are tracked by message hash (so a flipped signature doesn't help), and address(0) is rejected. (A raw digest is signed here; production code would use EIP-712.)"
+}

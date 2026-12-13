@@ -1,0 +1,13 @@
+{
+  "id": "V05",
+  "title": "Royalties",
+  "difficulty": "blitz",
+  "file": "src/BzRoyalty.sol",
+  "fixed": "src/BzRoyaltyFixed.sol",
+  "answer_lines": [
+    12
+  ],
+  "bug_class": "precision loss (divide before multiply)",
+  "hint": "",
+  "explanation": "Dividing by 100 first rounds down before the multiplication: a 99-credit sale pays no royalty at all, and any price that isn't a multiple of 100 is under-paid. Multiply first, then divide."
+}

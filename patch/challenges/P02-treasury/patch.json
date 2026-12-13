@@ -1,0 +1,39 @@
+{
+  "id": "P02",
+  "title": "Open Treasury",
+  "difficulty": "easy",
+  "file": "src/PxTreasury.sol",
+  "bug_class": "missing access control",
+  "brief": "setOwner() has no access check. Anyone can make themselves the owner and then sweep the whole treasury.",
+  "explanation": "An access check has to answer one question: is the caller allowed to do this? That means comparing msg.sender with the current owner. Validating the argument, or checking tx.origin, answers a different question.",
+  "candidates": [
+    {
+      "key": "A",
+      "file": "src/PxTreasuryPatchA.sol",
+      "verdict": "newbug",
+      "label": "Require tx.origin to be the owner",
+      "why": "A stranger can no longer call setOwner() directly, but tx.origin opens a new hole: if the owner ever calls a malicious contract, that contract can call setOwner() and the check passes."
+    },
+    {
+      "key": "B",
+      "file": "src/PxTreasuryPatchB.sol",
+      "verdict": "correct",
+      "label": "Require msg.sender to be the owner",
+      "why": "Only the current owner can hand over ownership, and msg.sender can't be spoofed through another contract."
+    },
+    {
+      "key": "C",
+      "file": "src/PxTreasuryPatchC.sol",
+      "verdict": "exploit",
+      "label": "Reject the zero address",
+      "why": "Sensible hygiene, but it doesn't check who is calling. The attacker passes their own address, which is not zero."
+    },
+    {
+      "key": "D",
+      "file": "src/PxTreasuryPatchD.sol",
+      "verdict": "exploit",
+      "label": "Only the new owner can claim ownership",
+      "why": "This checks the wrong party. The attacker simply names themselves as the new owner, and the check passes."
+    }
+  ]
+}

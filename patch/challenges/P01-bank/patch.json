@@ -1,0 +1,39 @@
+{
+  "id": "P01",
+  "title": "The Leaky Bank",
+  "difficulty": "easy",
+  "file": "src/PxBank.sol",
+  "bug_class": "reentrancy",
+  "brief": "withdraw() sends the ETH before it zeroes the balance. An attacking contract re-enters withdraw() from its receive() function and is paid again and again until the bank is empty.",
+  "explanation": "Only moving the state update before the external call fixes the cause. Extra checks don't help, transfer() trades the bug for locked-out smart wallets, and tx.origin is never the right account to update.",
+  "candidates": [
+    {
+      "key": "A",
+      "file": "src/PxBankPatchA.sol",
+      "verdict": "exploit",
+      "label": "Reject empty withdrawals",
+      "why": "The balance is still zeroed after the call, so re-entry still drains the bank. The new check only stops withdrawals of nothing."
+    },
+    {
+      "key": "B",
+      "file": "src/PxBankPatchB.sol",
+      "verdict": "breaks",
+      "label": "Send with transfer()",
+      "why": "The 2,300-gas limit of transfer() does stop this re-entry, but it also stops honest smart-contract wallets whose receive() needs more gas: they can no longer withdraw at all."
+    },
+    {
+      "key": "C",
+      "file": "src/PxBankPatchC.sol",
+      "verdict": "correct",
+      "label": "Zero the balance before sending",
+      "why": "State is updated before the external call (checks, effects, interactions). A re-entrant withdraw() finds a zero balance."
+    },
+    {
+      "key": "D",
+      "file": "src/PxBankPatchD.sol",
+      "verdict": "exploit",
+      "label": "Zero tx.origin's balance first",
+      "why": "This zeroes the wrong account. When the attacker withdraws through a contract, tx.origin is their wallet, so the contract's balance is never zeroed and re-entry still works. Worse, any contract a depositor calls can now wipe that depositor's balance."
+    }
+  ]
+}
