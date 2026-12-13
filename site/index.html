@@ -78,6 +78,7 @@ function hl(line) {
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
 function todayUTC() { return new Date().toISOString().slice(0, 10); }
+function untilNext() { const n = new Date(), m = Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n) / 60000); return `${Math.floor(m / 60)}h ${m % 60}m`; }
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1600); }
 function stats() {
   const s = store.get("stats", { streak: 0, best: 0, solved: 0, lastWin: null });
@@ -135,7 +136,7 @@ async function after(p, st) {
   $("#after").innerHTML = `<div class="panel"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
     <h2>${esc(p.bug_class)}</h2><p>${esc(p.explanation)}</p>
     <div class="bar"><button class="primary" id="share">Copy result</button><a href="${p.proof}">See the exploit test →</a></div>
-    <p class="ask">New puzzle every day at 00:00 UTC.</p></div>`;
+    <p class="ask">Next puzzle in <b>${untilNext()}</b> (00:00 UTC). <a href="https://github.com/paidonchain/bug-hunt">Star the repo on GitHub</a> to follow along, or browse the archive below.</p></div>`;
   $("#share").onclick = async () => { try { await navigator.clipboard.writeText(share); toast("Copied!"); } catch { prompt("Copy your result:", share); } };
   $("#hint").textContent = "";
 }
