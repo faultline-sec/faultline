@@ -12,13 +12,25 @@ permissions:
   id-token: write
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/build_site.py
       - uses: actions/upload-pages-artifact@v4
         with: { path: _site }
-      - id: d
+  # A separate job, as in GitHub's own Pages template: deploy-pages sometimes can't find an
+  # artifact uploaded moments earlier in the same job ("Fetching artifact metadata failed").
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.retry.outputs.page_url || steps.first.outputs.page_url }}" }
+    steps:
+      - id: first
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.first.outcome == 'failure'
         uses: actions/deploy-pages@v4
