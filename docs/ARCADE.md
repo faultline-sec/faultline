@@ -79,7 +79,7 @@ Everything is in `localStorage` under the existing `bh:` prefix (daily keys unch
 
 ## Monetization hook (not active)
 
-A tier with `"access": "pass"` is never bundled into the public build. When there are real active players, advanced packs can live in the private bank and be served by a small endpoint that checks a 30-day USDC pass verified with PaidOnChain. Daily Hunt, Tier 1 and a generous Blitz tier stay free.
+A tier with `"access": "pass"` is never bundled into the public build. Nothing is gated today. If advanced packs are ever added, Daily Hunt, Tier 1 and a generous Blitz tier stay free.
 
 ## Roadmap
 
