@@ -1,0 +1,112 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "faultline/finding/1",
+ "title": "Faultline finding",
+ "version": "1.0.0",
+ "description": "The shape of one written finding. Used by model reports and, later, by finding-writing drills.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "title",
+  "severity",
+  "class",
+  "locations",
+  "root_cause",
+  "impact",
+  "proof_of_concept",
+  "recommendation"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "description": "Report-local id, e.g. H-01."
+  },
+  "title": {
+   "type": "string",
+   "maxLength": 140,
+   "description": "One sentence: what is wrong and what it leads to."
+  },
+  "severity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "impact",
+    "likelihood",
+    "rating"
+   ],
+   "properties": {
+    "impact": {
+     "enum": [
+      "High",
+      "Medium",
+      "Low",
+      "None"
+     ]
+    },
+    "likelihood": {
+     "enum": [
+      "High",
+      "Medium",
+      "Low",
+      "None"
+     ]
+    },
+    "rating": {
+     "enum": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low",
+      "Info"
+     ]
+    }
+   }
+  },
+  "class": {
+   "type": "string",
+   "pattern": "^FL-CL-[0-9]{4}$",
+   "description": "Bug class id from taxonomy/classes.json."
+  },
+  "locations": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "file",
+     "lines"
+    ],
+    "properties": {
+     "file": {
+      "type": "string"
+     },
+     "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    }
+   }
+  },
+  "root_cause": {
+   "type": "string",
+   "description": "Why the code is wrong, in terms of the code."
+  },
+  "impact": {
+   "type": "string",
+   "description": "What an attacker gains or what users lose, with a realistic scenario."
+  },
+  "proof_of_concept": {
+   "type": "string",
+   "description": "A runnable Foundry test, or exact steps that reproduce the issue."
+  },
+  "recommendation": {
+   "type": "string",
+   "description": "A concrete fix that does not break honest use."
+  }
+ }
+}

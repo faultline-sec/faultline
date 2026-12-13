@@ -1,0 +1,543 @@
+{
+ "version": "1.0.0",
+ "about": "Stable identifiers for the bug classes Faultline teaches. 'slug' joins to guide/classes.json, which holds the explanations. Only classes that are already public are listed; a class is added when its first challenge is public.",
+ "rules": [
+  "An id is never reused or renumbered. A class that is dropped keeps its id with status 'retired'.",
+  "New ids are appended in order and added to taxonomy/ids.lock in the same change.",
+  "default_severity is a typical starting point. Every real finding is rated on its own impact and likelihood (taxonomy/severity.json)."
+ ],
+ "mappings": {
+  "swc": "Closest entry in the SWC Registry (swcregistry.io). The registry is no longer maintained and has no entry for many logic and accounting bugs; an empty list means no close match.",
+  "owasp_sc_top10": "Closest category in the OWASP Smart Contract Top 10, 2026 edition (scs.owasp.org/sctop10). An empty list means no close match.",
+  "note": "Mappings are editorial closest matches and are open for review."
+ },
+ "classes": [
+  {
+   "id": "FL-CL-0001",
+   "slug": "cross-reentrancy",
+   "name": "Cross-function reentrancy",
+   "family": "Control flow",
+   "status": "active",
+   "swc": [
+    "SWC-107"
+   ],
+   "owasp_sc_top10": [
+    "SC08:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0002",
+   "slug": "reentrancy-basic",
+   "name": "Reentrancy",
+   "family": "Control flow",
+   "status": "active",
+   "swc": [
+    "SWC-107"
+   ],
+   "owasp_sc_top10": [
+    "SC08:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "High",
+    "rating": "Critical"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0003",
+   "slug": "tx-origin",
+   "name": "tx.origin authentication",
+   "family": "Access control",
+   "status": "active",
+   "swc": [
+    "SWC-115"
+   ],
+   "owasp_sc_top10": [
+    "SC01:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0004",
+   "slug": "access-control",
+   "name": "Missing access control",
+   "family": "Access control",
+   "status": "active",
+   "swc": [
+    "SWC-105"
+   ],
+   "owasp_sc_top10": [
+    "SC01:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "High",
+    "rating": "Critical"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0005",
+   "slug": "initializer",
+   "name": "Broken initializer",
+   "family": "Access control",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC01:2026",
+    "SC10:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "High",
+    "rating": "Critical"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0006",
+   "slug": "private-data",
+   "name": "Private data on-chain",
+   "family": "Data exposure",
+   "status": "active",
+   "swc": [
+    "SWC-136"
+   ],
+   "owasp_sc_top10": [],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "High",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0007",
+   "slug": "memory-storage",
+   "name": "Memory vs storage",
+   "family": "Language traps",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0008",
+   "slug": "stale-cache",
+   "name": "Stale cached values",
+   "family": "Language traps",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0009",
+   "slug": "payment-check",
+   "name": "Incorrect payment check",
+   "family": "Arithmetic and accounting",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "High",
+    "rating": "Critical"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0010",
+   "slug": "precision",
+   "name": "Divide before multiply",
+   "family": "Arithmetic and accounting",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC07:2026"
+   ],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0011",
+   "slug": "rounding",
+   "name": "Rounding in the user's favour",
+   "family": "Arithmetic and accounting",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC07:2026"
+   ],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0012",
+   "slug": "downcast",
+   "name": "Unsafe downcast",
+   "family": "Arithmetic and accounting",
+   "status": "active",
+   "swc": [
+    "SWC-101"
+   ],
+   "owasp_sc_top10": [
+    "SC09:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0013",
+   "slug": "checkpoint",
+   "name": "Missing reward checkpoint",
+   "family": "Arithmetic and accounting",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0014",
+   "slug": "allowance",
+   "name": "Allowance not decreased",
+   "family": "Arithmetic and accounting",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "High",
+    "rating": "Critical"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0015",
+   "slug": "unchecked-send",
+   "name": "Unchecked send or call result",
+   "family": "External calls",
+   "status": "active",
+   "swc": [
+    "SWC-104"
+   ],
+   "owasp_sc_top10": [
+    "SC06:2026"
+   ],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0016",
+   "slug": "unchecked-erc20",
+   "name": "Unchecked ERC-20 return value",
+   "family": "External calls",
+   "status": "active",
+   "swc": [
+    "SWC-104"
+   ],
+   "owasp_sc_top10": [
+    "SC06:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0017",
+   "slug": "dos-refund",
+   "name": "Denial of service by a failing recipient",
+   "family": "External calls",
+   "status": "active",
+   "swc": [
+    "SWC-113"
+   ],
+   "owasp_sc_top10": [],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "High",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0018",
+   "slug": "balance-reliance",
+   "name": "Relying on address(this).balance",
+   "family": "External calls",
+   "status": "active",
+   "swc": [
+    "SWC-132"
+   ],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0019",
+   "slug": "sig-replay",
+   "name": "Signature replay",
+   "family": "Signatures",
+   "status": "active",
+   "swc": [
+    "SWC-121"
+   ],
+   "owasp_sc_top10": [
+    "SC01:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0020",
+   "slug": "ecrecover-zero",
+   "name": "ecrecover returning address(0)",
+   "family": "Signatures",
+   "status": "active",
+   "swc": [
+    "SWC-122"
+   ],
+   "owasp_sc_top10": [
+    "SC05:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Low",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0021",
+   "slug": "sig-malleability",
+   "name": "Signature malleability",
+   "family": "Signatures",
+   "status": "active",
+   "swc": [
+    "SWC-117"
+   ],
+   "owasp_sc_top10": [],
+   "default_severity": {
+    "impact": "Medium",
+    "likelihood": "Medium",
+    "rating": "Medium"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0022",
+   "slug": "state-machine",
+   "name": "State machine gaps",
+   "family": "Business logic",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  },
+  {
+   "id": "FL-CL-0023",
+   "slug": "business-logic",
+   "name": "Business logic flaws",
+   "family": "Business logic",
+   "status": "active",
+   "swc": [],
+   "owasp_sc_top10": [
+    "SC02:2026"
+   ],
+   "default_severity": {
+    "impact": "High",
+    "likelihood": "Medium",
+    "rating": "High"
+   },
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-13",
+    "since": "0.6.0"
+   }
+  }
+ ]
+}

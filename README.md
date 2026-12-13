@@ -44,6 +44,8 @@ campaign/levels/T<tier>-<nn>-name/   same layout (test/Level.t.sol); permanent l
 campaign/tiers.json                   tier names, ranks, access
 ```
 
+Standards (ids, bug-class taxonomy, severity scale, test conventions): [docs/STANDARDS.md](docs/STANDARDS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
+
 Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). Licence: [MIT](LICENSE). The site is static: one HTML file plus `site/assets/` (a lazy-loaded three.js bundle built from `site/src/scene.js`, and self-hosted fonts).
 
 Run locally: `pip install slither-analyzer && python3 scripts/verify.py`

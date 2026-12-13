@@ -121,6 +121,10 @@ def main():
     bz, pt = blitz(), patches()
     # The Field Guide only ever describes bug classes that are already public (see guide/classes.json).
     guide = json.loads((ROOT / "guide" / "classes.json").read_text())
+    tax = {c["slug"]: c for c in json.loads((ROOT / "taxonomy" / "classes.json").read_text())["classes"]}
+    for g in guide:  # stable id, standard mappings and default severity (docs/STANDARDS.md)
+        c = tax[g["id"]]
+        g.update(cid=c["id"], swc=c["swc"], owasp=c["owasp_sc_top10"], sev=c["default_severity"]["rating"])
     gid = lambda cls: next((g["id"] for g in guide if any(k in cls.lower() for k in g["match"])), None)
     for g in guide:  # how many vulnerable Blitz snippets practise this class (a count, so no snippet is given away)
         g["blitz"] = sum(1 for p in (ROOT / "blitz" / "snippets").glob("V[0-9][0-9]-*") if gid(json.loads((p / "puzzle.json").read_text())["bug_class"]) == g["id"])

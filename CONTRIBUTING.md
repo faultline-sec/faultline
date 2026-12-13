@@ -1,0 +1,23 @@
+# Contributing to Faultline
+
+Corrections, reviews and new material are welcome. Open an issue for anything wrong or unclear, or a pull request for a change.
+
+## What a contribution needs
+
+- **A challenge, snippet or patch:** the vulnerable code, a reference fix, and Foundry tests that prove both. `python3 scripts/verify.py` must pass.
+- **A bug class, checklist item or recipe:** follow [docs/STANDARDS.md](docs/STANDARDS.md). `python3 scripts/check_standards.py` must pass.
+- **A review:** comment on the pull request or open one with corrections. Say how you want to be credited.
+
+Never include the answer to a daily puzzle that has not been released yet, and do not add its bug class anywhere public.
+
+## Credit
+
+Authors and reviewers are credited in the item's `provenance` field, by the name or handle they choose. You can also contribute without being named. Nobody is listed as a reviewer unless they did the review.
+
+## Sign-off
+
+Add a `Signed-off-by: Your Name <email>` line to each commit (`git commit -s`). By signing off you confirm the [Developer Certificate of Origin 1.1](https://developercertificate.org/): the work is yours to submit under this project's licence.
+
+## Licence of contributions
+
+Contributions are licensed under the MIT licence in [LICENSE](LICENSE). That licence lets anyone, including this project, reuse the material in training, benchmarks and assessments.

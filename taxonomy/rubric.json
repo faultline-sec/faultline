@@ -1,0 +1,61 @@
+{
+ "version": "1.0.0",
+ "about": "How a written finding is graded. Each criterion scores 0, 1 or 2; the maximum is 12.",
+ "max": 12,
+ "criteria": [
+  {
+   "id": "title",
+   "name": "Title",
+   "scores": {
+    "0": "Vague or misleading.",
+    "1": "Names the problem or the consequence, not both.",
+    "2": "One sentence with the flaw and what it leads to."
+   }
+  },
+  {
+   "id": "severity",
+   "name": "Severity",
+   "scores": {
+    "0": "Missing, or off by two or more levels.",
+    "1": "Off by one level, or right without a reason.",
+    "2": "Matches the scale, with impact and likelihood each justified."
+   }
+  },
+  {
+   "id": "root_cause",
+   "name": "Root cause",
+   "scores": {
+    "0": "Describes a symptom only.",
+    "1": "Right area, imprecise mechanism.",
+    "2": "Exact lines and the precise reason they are wrong."
+   }
+  },
+  {
+   "id": "impact",
+   "name": "Impact",
+   "scores": {
+    "0": "Unstated or exaggerated.",
+    "1": "Plausible but generic.",
+    "2": "Concrete: who loses what, under which conditions."
+   }
+  },
+  {
+   "id": "proof",
+   "name": "Proof of concept",
+   "scores": {
+    "0": "None, or it does not reproduce.",
+    "1": "Steps that work but are not runnable.",
+    "2": "A runnable test that fails on the code and passes on the fix."
+   }
+  },
+  {
+   "id": "fix",
+   "name": "Recommendation",
+   "scores": {
+    "0": "None, or it leaves the exploit open.",
+    "1": "Stops the exploit but breaks honest use or adds a new issue.",
+    "2": "Minimal fix; exploit stopped and normal use intact."
+   }
+  }
+ ]
+}

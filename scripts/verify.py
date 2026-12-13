@@ -234,6 +234,9 @@ def main():
         tag = " [slither: 0 findings]" if ok and meta.get("slither_clean") else ""
         print(f"{'PASS' if ok else 'FAIL'} {p.name}: {meta.get('title')}{tag}")
         ok_all &= ok
+    std = ROOT / "scripts" / "check_standards.py"  # ids, taxonomy, severity scale, test template (docs/STANDARDS.md)
+    if std.exists() and len(sys.argv) == 1:
+        ok_all &= subprocess.run([sys.executable, str(std)], cwd=ROOT).returncode == 0
     sys.exit(0 if ok_all else 1)
 
 

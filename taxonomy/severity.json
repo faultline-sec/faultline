@@ -1,0 +1,39 @@
+{
+ "version": "1.0.0",
+ "about": "One severity scale for everything on Faultline: challenges, benchmark cases, checklists, written findings. Rate impact and likelihood separately, then read the rating from the matrix.",
+ "ratings": [
+  "Critical",
+  "High",
+  "Medium",
+  "Low",
+  "Info"
+ ],
+ "impact": {
+  "High": "Direct loss or permanent freezing of user or protocol funds, or takeover of the contract.",
+  "Medium": "Limited or conditional loss, temporary freezing, broken core functionality, or leaked secrets the design relied on.",
+  "Low": "Minor loss (dust), degraded non-core functionality, or an inconvenience with a workaround."
+ },
+ "likelihood": {
+  "High": "Anyone can trigger it now, cheaply, with no special role or unusual state.",
+  "Medium": "Needs a specific but realistic condition: timing, a particular token, a user action, or a moderate cost.",
+  "Low": "Needs an unlikely state, a privileged mistake, or a cost close to the gain."
+ },
+ "matrix": {
+  "High": {
+   "High": "Critical",
+   "Medium": "High",
+   "Low": "Medium"
+  },
+  "Medium": {
+   "High": "High",
+   "Medium": "Medium",
+   "Low": "Low"
+  },
+  "Low": {
+   "High": "Medium",
+   "Medium": "Low",
+   "Low": "Low"
+  }
+ },
+ "info": "Info is outside the matrix: no impact on funds or behaviour (style, gas, documentation, defence in depth)."
+}

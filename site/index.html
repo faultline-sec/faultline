@@ -268,6 +268,8 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .gcard summary::after{content:"+";font:500 20px var(--mono);color:var(--mut);transition:transform .2s}.gcard[open] summary::after{transform:rotate(45deg)}
 .gcard summary small{font:600 11px var(--mono);color:var(--mut);letter-spacing:.06em;margin-left:auto;white-space:nowrap}
 .gbody{padding:0 18px 16px;display:grid;gap:10px}.gbody p{margin:0}.gbody .lbl{display:block;margin-bottom:2px}
+.gids{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gids span{font:500 11.5px var(--mono);color:var(--mut);padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap}
+.xfer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xfer+.xfer{margin-top:10px}#impbox{margin-top:14px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}#impbox[hidden]{display:none}#impbox.err{border-color:var(--bad)}#impbox h3{margin:0 0 6px;font-size:16px}#impbox p{margin:0 0 10px}#impbox table{border-collapse:collapse;margin:0 0 12px;font-size:13.5px;max-width:100%}#impbox th,#impbox td{text-align:left;padding:3px 16px 3px 0;font-weight:500}#impbox th{color:var(--mut);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}#impbox td.num{font-family:var(--mono)}
 .refs{display:flex;flex-wrap:wrap;gap:6px}.refs a,.refs span{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink)}.refs span{color:var(--mut);border-style:dashed}
 .prose{max-width:720px}.prose h2{font-size:26px;letter-spacing:-.025em;margin:38px 0 8px}.prose p,.prose li{color:var(--ink2)}.prose li{margin:5px 0}
 .faq details{border-top:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:600;font-size:17px}.faq p{margin:8px 0 0;color:var(--ink2)}
@@ -818,8 +820,9 @@ function guide(focus) {
     <p class="lead" style="margin-top:14px">A short reference for every bug class on Faultline so far: what it is, how to spot it, how to fix it. Links to the exact puzzles appear once you've played them, so the guide never spoils a hunt.</p>
     <input class="gsearch" id="gs" type="search" placeholder="Filter: reentrancy, rounding, signature…" aria-label="Filter bug classes">
     <div id="glist">${fams.map(f => `<section class="fam"><div class="lbl">${esc(f)}</div>${items.filter(x => x.g.family === f).map(({ g, r }) => `
-      <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
+      <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what + " " + [g.cid, ...g.swc, ...g.owasp].join(" ")).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
       <div class="gbody"><p>${esc(g.what)}</p><p><span class="lbl">How to spot it</span>${esc(g.spot)}</p><p><span class="lbl">How to fix it</span>${esc(g.fix)}</p>
+      <div class="gids"><span title="Stable class id">${g.cid}</span>${g.swc.map(x => `<span title="Closest SWC Registry entry">${x}</span>`).join("")}${g.owasp.map(x => `<span title="Closest OWASP Smart Contract Top 10 category">OWASP ${x}</span>`).join("")}<span title="Typical severity. Every real finding is rated on its own impact and likelihood.">typically ${g.sev}</span></div>
       <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
     <p class="ask" id="gnone" hidden>No bug class matches that filter.</p>
     <div class="panel"><h2>Why some classes aren't here yet</h2><p class="sub" style="margin:0">The guide grows as daily puzzles are released. A class only appears once a puzzle using it is public, so tomorrow's answer is never in today's guide.</p></div></div>`;
@@ -864,12 +867,106 @@ function profile() {
     </div>
     <h2 style="margin:28px 0 0">Badges <span class="sub mono">${got}/${bs.length}</span></h2>
     <div class="badges">${bs.map(x => `<div class="badge ${x.on ? "" : "off"}" style="--bc:var(${x.col})">${ICON[x.icon]}<b>${x.on ? "" : "🔒 "}${x.name}</b><span>${x.desc}</span></div>`).join("")}</div>
-    <div class="panel"><h2>Your data</h2><p class="sub" style="margin:0 0 10px">There are no accounts. Everything above lives in this browser's local storage and never leaves your device. Clearing it resets your progress.</p><button id="reset">Reset all progress</button></div></div>`;
+    <div class="panel"><h2>Your data</h2><p class="sub" style="margin:0 0 12px">There are no accounts. Everything above lives in this browser's local storage and never leaves your device. Export it to a file to keep a backup or to move to another browser or device.</p>
+      <div class="xfer"><button id="exp">Export progress</button><button id="imp">Import progress</button><input type="file" id="impfile" accept=".json,application/json" hidden aria-label="Progress file to import"></div>
+      <div id="impbox" hidden role="region" aria-live="polite" aria-label="Import progress"></div>
+      <div class="xfer" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><button id="reset">Reset all progress</button><span class="sub">Erases everything on this device except your theme.</span></div></div></div>`;
+  profileData();
   $("#card").onclick = rankCard;
   $("#copyrank").onclick = () => copy(`Faultline · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
   let armed = false;
   $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Click again to erase everything"; e.target.style.borderColor = "var(--bad)"; return; } try { Object.keys(localStorage).filter(k => k.startsWith("bh:") && k !== "bh:theme").forEach(k => localStorage.removeItem(k)); } catch {} stats(); paintRank(); toast("Progress reset"); profile(); };
   mount3d();
+}
+
+/* ---------------- Progress export / import ---------------- */
+// File format: { format: "faultline-progress", version: 1, exported_at, data: { "bh:<key>": value } }.
+// Only keys matching a rule below are ever read from a file or written to storage; each value is rebuilt field by field.
+const PROGRESS_FORMAT = "faultline-progress", PROGRESS_VERSION = 1, PROGRESS_MAX_BYTES = 1048576;
+const isObj = v => v !== null && typeof v === "object" && !Array.isArray(v);
+const isInt = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
+const isBool = v => typeof v === "boolean";
+const intList = (a, max, hi) => Array.isArray(a) && a.length <= max && a.every(n => isInt(n, 1, hi)) && new Set(a).size === a.length;
+const isDay = v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
+const PROGRESS_RULES = [
+  { kind: "stats", re: /^bh:stats$/, clean: v => isObj(v) && isInt(v.streak, 0, 99999) && isInt(v.best, 0, 99999) && isInt(v.solved, 0, 99999) && (v.lastWin == null || isDay(v.lastWin)) ? { streak: v.streak, best: Math.max(v.best, v.streak), solved: v.solved, lastWin: v.lastWin == null ? null : v.lastWin } : null },
+  { kind: "daily", re: /^bh:p[1-9]\d{0,3}$/, clean: v => isObj(v) && intList(v.guesses, MAX_TRIES, 5000) && isBool(v.won) && isBool(v.over) && (!v.won || v.over) ? { guesses: v.guesses, won: v.won, over: v.over } : null },
+  { kind: "level", re: /^bh:c:T[1-9]-\d{2}$/, clean: v => isObj(v) && intList(v.misses, 500, 5000) && isBool(v.cleared) && isBool(v.revealed) ? { misses: v.misses, cleared: v.cleared, revealed: v.revealed } : null },
+  { kind: "blitz", re: /^bh:blitz$/, clean: v => isObj(v) && isInt(v.best, 0, 1e7) && isInt(v.runs, 0, 1e6) && isInt(v.bestStreak, 0, 1e4) && isBool(v.cleared) ? { best: v.best, runs: v.runs, bestStreak: v.bestStreak, cleared: v.cleared } : null },
+  { kind: "patch", re: /^bh:pt:P\d{2}$/, clean: v => isObj(v) && Array.isArray(v.picks) && v.picks.length <= 8 && v.picks.every(k => typeof k === "string" && /^[A-H]$/.test(k)) && new Set(v.picks).size === v.picks.length && isBool(v.solved) ? { picks: v.picks, solved: v.solved } : null },
+  { kind: "theme", re: /^bh:theme$/, raw: true, clean: v => v === "dark" || v === "light" ? v : null }
+];
+const ruleFor = k => PROGRESS_RULES.find(r => r.re.test(k));
+function readProgress() {
+  const out = {};
+  try { for (const k of Object.keys(localStorage)) { const r = ruleFor(k); if (!r) continue; let v = localStorage.getItem(k); if (!r.raw) { try { v = JSON.parse(v); } catch { continue; } } v = r.clean(v); if (v !== null) out[k] = v; } } catch {}
+  return out;
+}
+function parseProgress(text) {
+  let j; try { j = JSON.parse(text); } catch { return { error: "That file isn't valid JSON, so nothing was read." }; }
+  if (!isObj(j) || j.format !== PROGRESS_FORMAT) return { error: "That isn't a Faultline progress file." };
+  if (!isInt(j.version, 1, 1e6)) return { error: "That progress file has no valid version number." };
+  if (j.version > PROGRESS_VERSION) return { error: `That file uses format version ${j.version}. This site reads version ${PROGRESS_VERSION}. Reload the page to get the latest site and try again.` };
+  if (!isObj(j.data)) return { error: "That progress file has no data in it." };
+  const data = {}; let skipped = 0;
+  for (const k of Object.keys(j.data)) { const r = ruleFor(k), v = r ? r.clean(j.data[k]) : null; if (v === null) skipped++; else data[k] = v; }
+  if (!Object.keys(data).length) return { error: skipped ? "Nothing in that file could be read as Faultline progress." : "That progress file is empty." };
+  return { data, skipped, exportedAt: typeof j.exported_at === "string" && !isNaN(Date.parse(j.exported_at)) ? new Date(j.exported_at) : null };
+}
+const laterDay = (a, b) => !a ? b : !b ? a : (a >= b ? a : b);
+// Merge keeps the better result for every item, so merging can never lose progress.
+function mergeValue(kind, mine, theirs) {
+  if (mine === undefined) return theirs;
+  if (kind === "theme") return mine;
+  if (kind === "stats") { const newer = (theirs.lastWin || "") > (mine.lastWin || "") ? theirs : mine, streak = (theirs.lastWin || "") === (mine.lastWin || "") ? Math.max(mine.streak, theirs.streak) : newer.streak; return { streak, best: Math.max(mine.best, theirs.best, streak), solved: Math.max(mine.solved, theirs.solved), lastWin: laterDay(mine.lastWin, theirs.lastWin) || null }; }
+  if (kind === "daily") { const rank = v => v.won ? 2 : v.over ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.won ? theirs.guesses.length < mine.guesses.length : theirs.guesses.length > mine.guesses.length)) ? theirs : mine; }
+  if (kind === "level") { const rank = v => v.cleared ? 2 : v.revealed ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.cleared ? theirs.misses.length < mine.misses.length : theirs.misses.length > mine.misses.length)) ? theirs : mine; }
+  if (kind === "blitz") return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestStreak: Math.max(mine.bestStreak, theirs.bestStreak), cleared: mine.cleared || theirs.cleared };
+  if (kind === "patch") return theirs.solved && (!mine.solved || theirs.picks.length < mine.picks.length) ? theirs : (!theirs.solved && !mine.solved && theirs.picks.length > mine.picks.length ? theirs : mine);
+  return mine;
+}
+function writeProgress(data, replace) {
+  try {
+    if (replace) Object.keys(localStorage).filter(k => ruleFor(k) && k !== "bh:theme").forEach(k => localStorage.removeItem(k));
+    const mine = replace ? {} : readProgress();
+    for (const k of Object.keys(data)) { const r = ruleFor(k); if (!r) continue; const v = replace ? data[k] : mergeValue(r.kind, mine[k], data[k]); localStorage.setItem(k, r.raw ? v : JSON.stringify(v)); }
+    const now = readProgress(), won = Object.keys(now).filter(k => ruleFor(k).kind === "daily" && now[k].won).length, st = now["bh:stats"];
+    if (won && (!st || st.solved < won)) localStorage.setItem("bh:stats", JSON.stringify({ streak: st ? st.streak : 0, best: st ? st.best : 0, solved: won, lastWin: st ? st.lastWin : null }));
+    return true;
+  } catch { return false; }
+}
+function tallyProgress(d) {
+  const ks = Object.keys(d), n = kind => ks.filter(k => ruleFor(k).kind === kind);
+  return { daily: n("daily").filter(k => d[k].won).length, levels: n("level").filter(k => d[k].cleared).length, patch: n("patch").filter(k => d[k].solved).length, blitz: d["bh:blitz"] ? d["bh:blitz"].best : 0, streak: d["bh:stats"] ? d["bh:stats"].best : 0 };
+}
+function profileData() {
+  const box = $("#impbox"), file = $("#impfile");
+  const show = (html, err) => { box.hidden = false; box.classList.toggle("err", !!err); box.innerHTML = html; };
+  const fail = msg => { show(`<h3>Couldn't import that file</h3><p class="sub">${esc(msg)} Your progress on this device has not been changed.</p><div class="xfer"><button id="impagain">Choose another file</button><button id="impclose">Close</button></div>`, true); $("#impagain").onclick = () => file.click(); $("#impclose").onclick = () => { box.hidden = true; }; };
+  $("#exp").onclick = () => {
+    const data = readProgress(), a = document.createElement("a");
+    const blob = new Blob([JSON.stringify({ format: PROGRESS_FORMAT, version: PROGRESS_VERSION, exported_at: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
+    a.href = URL.createObjectURL(blob); a.download = `faultline-progress-${todayUTC()}.json`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast(Object.keys(data).some(k => k !== "bh:theme") ? "Progress exported" : "Exported (no progress yet)");
+  };
+  $("#imp").onclick = () => file.click();
+  file.onchange = async () => {
+    const f = file.files[0]; file.value = ""; if (!f) return;
+    if (f.size > PROGRESS_MAX_BYTES) return fail("That file is too large to be a progress file.");
+    let text; try { text = await f.text(); } catch { return fail("That file couldn't be read."); }
+    const res = parseProgress(text); if (res.error) return fail(res.error);
+    const a = tallyProgress(res.data), b = tallyProgress(readProgress()), row = (label, x, y) => `<tr><td>${label}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`;
+    show(`<h3>Import this file?</h3><p class="sub">${esc(f.name)}${res.exportedAt ? " · exported " + esc(res.exportedAt.toISOString().slice(0, 10)) : ""}${res.skipped ? ` · ${res.skipped} unrecognised entr${res.skipped > 1 ? "ies" : "y"} will be ignored` : ""}</p>
+      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Campaign levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Best streak", a.streak, b.streak)}</table>
+      <p class="sub"><b style="color:var(--ink)">Merge</b> keeps the better result for every puzzle and level, so nothing is lost. <b style="color:var(--ink)">Replace</b> erases this device's progress and uses the file instead.</p>
+      <div class="xfer"><button class="primary" id="impmerge">Merge</button><button id="impreplace">Replace</button><button id="impcancel">Cancel</button></div>`);
+    const done = (ok, msg) => { if (!ok) return fail("Your browser refused to save the progress (storage may be full or blocked)."); if (res.data["bh:theme"] && document.documentElement.dataset.theme !== localStorage.getItem("bh:theme")) setTheme(localStorage.getItem("bh:theme")); stats(); paintRank(); toast(msg); profile(); };
+    $("#impmerge").onclick = () => done(writeProgress(res.data, false), "Progress merged");
+    let armed = false;
+    $("#impreplace").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Click again to replace this device's progress"; e.target.style.borderColor = "var(--bad)"; return; } done(writeProgress(res.data, true), "Progress replaced"); };
+    $("#impcancel").onclick = () => { box.hidden = true; };
+    $("#impmerge").focus();
+  };
 }
 
 /* ---------------- About, methodology, FAQ ---------------- */
@@ -900,7 +997,7 @@ function about(sub) {
     <h2 id="faq">FAQ</h2>
     <div class="faq">
       <details${sub === "faq" ? " open" : ""}><summary>Is it really free? Do I need a wallet or an account?</summary><p>Yes, and no. There is nothing to sign up for and nothing to connect. Your progress is stored in your browser.</p></details>
-      <details><summary>Where is my progress? Can I move it to another device?</summary><p>It lives in this browser's local storage and never leaves your device, so it doesn't follow you to another browser. Clearing site data resets it. You can see everything on your <a href="#profile">profile</a>.</p></details>
+      <details><summary>Where is my progress? Can I move it to another device?</summary><p>It lives in this browser's local storage and never leaves your device. To move it, open your <a href="#profile">profile</a>, export it to a file, and import that file on the other browser or device. Clearing site data resets it, so an export is also your backup.</p></details>
       <details><summary>How do tomorrow's daily answers stay secret?</summary><p>Unreleased puzzles are kept in a private repository and only reach the public one a few days before their date. The site hides each one until 00:00 UTC on its day, and the Field Guide only lists bug classes that are already public.</p></details>
       <details><summary>Can I peek at the answers?</summary><p>Released answers are only lightly obscured in the page, and every proof is public on GitHub. Peeking only spoils your own practice.</p></details>
       <details><summary>I think a puzzle is wrong or ambiguous.</summary><p>Please <a href="${REPO}/issues">open an issue</a>. If a second line is defensible or an explanation is off, it gets fixed.</p></details>
