@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #019: a staking receipt token. 1 share per wei staked, burned when you unstake.
+/// Faultline #019: a staking receipt token. 1 share per wei staked, burned when you unstake.
 contract StakeShares {
     mapping(address => uint256) public sharesOf;
     uint256 public totalShares;

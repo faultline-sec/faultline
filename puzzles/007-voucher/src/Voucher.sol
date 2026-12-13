@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #007: vouchers worth 1 ETH, redeemable with a signature from the signer.
+/// Faultline #007: vouchers worth 1 ETH, redeemable with a signature from the signer.
 /// The owner funds the contract first and sets the signer later.
 contract Voucher {
     address public immutable owner;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify every Bug Hunt puzzle before it can be published.
+"""Verify every Faultline challenge before it can be published.
 
 A puzzle passes only if ALL checks pass:
   1. Metadata: puzzle.json has the required fields and answer lines exist.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #018: an ETH bank. withdraw() is protected by a reentrancy guard.
+/// Faultline #018: an ETH bank. withdraw() is protected by a reentrancy guard.
 contract GuardedBank {
     mapping(address => uint256) public balanceOf;
     bool private locked;

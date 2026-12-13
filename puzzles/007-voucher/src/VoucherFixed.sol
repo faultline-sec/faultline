@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #007, reference fix. Compare with Voucher.sol.
+/// Faultline #007, reference fix. Compare with Voucher.sol.
 ///
 contract VoucherFixed {
     address public immutable owner;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #004: a savings box with a one-day cooldown between withdrawals.
+/// Faultline #004: a savings box with a one-day cooldown between withdrawals.
 contract Savings {
     struct Account {
         uint256 balance;

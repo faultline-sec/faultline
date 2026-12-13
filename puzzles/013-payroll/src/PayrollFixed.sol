@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #013, reference fix. Compare with Payroll.sol.
+/// Faultline #013, reference fix. Compare with Payroll.sol.
 ///
 contract PayrollFixed {
     address public immutable employer;

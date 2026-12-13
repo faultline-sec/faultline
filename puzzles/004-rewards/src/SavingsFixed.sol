@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #004, reference fix. Compare with Savings.sol.
+/// Faultline #004, reference fix. Compare with Savings.sol.
 contract SavingsFixed {
     struct Account {
         uint256 balance;

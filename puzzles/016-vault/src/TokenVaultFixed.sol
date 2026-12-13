@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #016, reference fix. Compare with TokenVault.sol.
+/// Faultline #016, reference fix. Compare with TokenVault.sol.
 ///
 interface IERC20 {
     function transferFrom(address from, address to, uint256 amount) external returns (bool);

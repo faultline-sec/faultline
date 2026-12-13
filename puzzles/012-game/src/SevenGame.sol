@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #012: players deposit exactly 1 ETH each. The 7th deposit wins the pot.
+/// Faultline #012: players deposit exactly 1 ETH each. The 7th deposit wins the pot.
 contract SevenGame {
     uint256 public constant TARGET = 7 ether;
     address public winner;

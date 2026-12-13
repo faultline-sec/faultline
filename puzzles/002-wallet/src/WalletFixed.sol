@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #002, reference fix. Compare with Wallet.sol.
+/// Faultline #002, reference fix. Compare with Wallet.sol.
 contract WalletFixed {
     address public owner;
 

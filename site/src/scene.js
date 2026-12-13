@@ -1,4 +1,4 @@
-// 3D layer for the Bug Hunt arcade: the vault centrepiece and the tier emblems.
+// 3D layer for Faultline: the vault centrepiece and the tier emblems.
 // Source file. Build: npx esbuild site/src/scene.js --bundle --minify --format=esm --outfile=site/assets/arcade3d.js
 import {
   WebGLRenderer, Scene, PerspectiveCamera, AmbientLight, PointLight, DirectionalLight, Group, Mesh, LineSegments,

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #010, reference fix. Compare with King.sol.
+/// Faultline #010, reference fix. Compare with King.sol.
 ///
 contract KingFixed {
     address public king;

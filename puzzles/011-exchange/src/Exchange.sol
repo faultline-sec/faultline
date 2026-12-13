@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #011: a toy exchange charging a 0.30% fee on every swap.
+/// Faultline #011: a toy exchange charging a 0.30% fee on every swap.
 contract Exchange {
     uint256 public constant FEE_BPS = 30;
     uint256 public feesCollected;

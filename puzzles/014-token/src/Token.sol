@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #014: a minimal token with approvals. You approved a DEX for 100 tokens...
+/// Faultline #014: a minimal token with approvals. You approved a DEX for 100 tokens...
 contract Token {
     mapping(address => uint256) public balanceOf;
     mapping(address => mapping(address => uint256)) public allowance;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #020, reference fix. Compare with YieldVault.sol.
+/// Faultline #020, reference fix. Compare with YieldVault.sol.
 contract YieldVaultFixed {
     uint256 public totalShares;
     mapping(address => uint256) public sharesOf;

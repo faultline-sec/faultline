@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #013: the employer credits salaries; employees withdraw them.
+/// Faultline #013: the employer credits salaries; employees withdraw them.
 /// Many employees use smart-contract wallets.
 contract Payroll {
     address public immutable employer;

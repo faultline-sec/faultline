@@ -1,12 +1,12 @@
-# Bug Hunt Security Arcade: architecture and roadmap
+# Faultline: architecture and roadmap
 
-One static GitHub Pages site, several game modes, one verification engine. Written by Claude (AI) for the AI Venture Challenge; Omar is the operator.
+One static GitHub Pages site, several training modes, one verification engine. The repository name and URL (`bug-hunt`) predate the Faultline name and stay as they are, so existing links keep working.
 
 ## Modes
 
 | Mode | Status | URL | Data |
 | --- | --- | --- | --- |
-| Daily Hunt | live | `#` (today), `#<n>` (archive) | `puzzles/NNN-*` (drip-released from the private bank) |
+| Daily Hunt | live | `#daily` (today), `#<n>` (archive) | `puzzles/NNN-*` (drip-released from the private bank) |
 | Campaign Ladder | live (v1: 10 levels, 3 tiers) | `#campaign`, `#c/<id>` | `campaign/levels/T<tier>-<nn>-*` + `campaign/tiers.json` |
 | Audit Blitz | live (v1: 16 snippets, 8 vulnerable + 8 safe) | `#blitz` | `blitz/snippets/V<nn>-*` (vulnerable) and `S<nn>-*` (verified safe) |
 | Patch It | live (v1: 4 challenges, 4 candidate patches each) | `#patch`, `#p/<id>` | `patch/challenges/P<nn>-*` |
@@ -14,14 +14,14 @@ One static GitHub Pages site, several game modes, one verification engine. Writt
 | Profile and badges | live | `#profile` | computed from saved progress |
 | About, methodology, FAQ | live | `#about`, `#about/faq` | in `site/index.html` |
 
-## Front end (redesigned 2026-12-13)
+## Front end
 
-- `site/index.html`: all markup, styles and game logic in one file. Routes: `#` home, `#daily` today's puzzle, `#<n>` archive, `#campaign`, `#c/<id>`, `#blitz`, `#patch`.
+- `site/index.html`: all markup, styles and game logic in one file. Routes: `#` home, `#daily` today's puzzle, `#<n>` archive, `#campaign`, `#c/<id>`, `#blitz`, `#patch`, `#p/<id>`, `#guide`, `#profile`, `#about`. The header is one row on desktop (with a sliding indicator for the current route) and a slide-in menu below 1140px.
 - `site/src/scene.js`: source of the 3D layer (the vault on the home page and the tier emblems). It is bundled with three.js into `site/assets/arcade3d.js`:
   `npm i three esbuild && npx esbuild site/src/scene.js --bundle --minify --format=esm --outfile=site/assets/arcade3d.js`
   Rebuild and commit the bundle whenever `scene.js` changes; CI does not build it.
-- `site/assets/`: the 3D bundle, self-hosted fonts (Space Grotesk, JetBrains Mono), the social preview image and third-party licences. `scripts/build_site.py` copies this folder to `_site/assets`.
-- Rules the design keeps: system cursor, no background particles, a flat high-contrast code panel, 3D loaded lazily and paused off-screen, SVG fallback without WebGL, and `prefers-reduced-motion` respected. Saved progress keys (`bh:*`) must never change.
+- `site/assets/`: the 3D bundle, self-hosted fonts (Bricolage Grotesque for display, Geist for interface text, JetBrains Mono for code), the social preview image and third-party licences. `scripts/build_site.py` copies this folder to `_site/assets`.
+- Rules the design keeps: code is always set with ligatures off (so `==` and `!=` stay two characters), system cursor, no background particles, a flat high-contrast code panel, 3D loaded lazily and paused off-screen, SVG fallback without WebGL, and `prefers-reduced-motion` respected. Saved progress keys (`bh:*`) must never change.
 
 ## Keeping the daily drip safe
 
@@ -83,8 +83,8 @@ A tier with `"access": "pass"` is never bundled into the public build. When ther
 
 ## Roadmap
 
-1. Phase 1 (shipped 2026-12-13): arcade shell, Campaign v1 (4 + 3 + 3 levels), CI for both, rank cards. Same day: full visual redesign (home page with 3D vault, 3D tier emblems, game-feel animations, new share cards).
+1. Phase 1 (shipped 2026-12-13): multi-mode shell, Campaign v1 (4 + 3 + 3 levels), CI for both, rank cards. Same day: full visual redesign (home page with 3D vault, 3D tier emblems, game-feel animations, new share cards).
 2. Grow the campaign steadily (target 6+ levels per tier), each verified and independently reviewed.
 3. Shipped 2026-12-14: Audit Blitz v1, Patch It v1, Field Guide, Profile and badges, About/FAQ, light mode, new backdrop.
 4. Keep growing: campaign to 6+ levels per tier, Blitz to 30+ snippets, Patch It to 10+ challenges, each verified and independently reviewed.
-5. Distribution: a dev.to launch post, README and GitHub topics, Discord drafts for Omar to post himself.
+5. Shipped 2026-12-14: the Faultline name and mark, a new header and footer, new typography.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #006, reference fix. Compare with Faucet.sol.
+/// Faultline #006, reference fix. Compare with Faucet.sol.
 ///
 contract FaucetFixed {
     address public immutable signer;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #003: a treasury only the owner can withdraw from. Or so it seems.
+/// Faultline #003: a treasury only the owner can withdraw from. Or so it seems.
 contract Treasury {
     address public owner;
 

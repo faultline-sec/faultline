@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #021, reference fix. Compare with Council.sol.
+/// Faultline #021, reference fix. Compare with Council.sol.
 contract CouncilFixed {
     struct Proposal {
         address to;

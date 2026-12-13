@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #005, reference fix. Compare with TicketSale.sol.
+/// Faultline #005, reference fix. Compare with TicketSale.sol.
 contract TicketSaleFixed {
     uint256 public constant PRICE = 1 ether;
     address public immutable organizer;

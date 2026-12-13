@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #009: loyalty points that can be redeemed for ETH, 1 point = 1 wei.
+/// Faultline #009: loyalty points that can be redeemed for ETH, 1 point = 1 wei.
 contract Points {
     mapping(address => uint256) public balanceOf;
 

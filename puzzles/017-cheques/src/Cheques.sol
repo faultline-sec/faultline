@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #017: signed one-time payouts. Each signature can be used only once.
+/// Faultline #017: signed one-time payouts. Each signature can be used only once.
 contract Cheques {
     address public immutable signer;
     mapping(bytes32 => bool) public spent;

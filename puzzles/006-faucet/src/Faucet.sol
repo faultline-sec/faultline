@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #006: a faucet paying out signed claims, one per user.
+/// Faultline #006: a faucet paying out signed claims, one per user.
 /// The team deployed several of these with the same signer key.
 contract Faucet {
     address public immutable signer;

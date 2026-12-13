@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Daily Bug Hunt static site into _site/.
+"""Build the Faultline static site into _site/.
 
 Only puzzles released up to today (UTC) are included, so unreleased puzzles and
 their answers never reach the public site. Puzzle N is released on START + (N-1) days.
@@ -24,7 +24,8 @@ def released(today):
         m = json.loads((p / "puzzle.json").read_text())
         if m["id"] > n:
             continue
-        code = (p / m["file"]).read_text()
+        # Puzzles written before the rename carry the old name in their header comment.
+        code = (p / m["file"]).read_text().replace("/// Bug Hunt #", "/// Faultline #")
         salt = hashlib.sha256(f"bughunt-{m['id']}".encode()).hexdigest()[:16]
         out.append({
             "id": m["id"], "title": m["title"], "difficulty": m["difficulty"],

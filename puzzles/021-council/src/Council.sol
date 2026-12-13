@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #021: two of three council members must agree before money leaves.
+/// Faultline #021: two of three council members must agree before money leaves.
 contract Council {
     struct Proposal {
         address to;

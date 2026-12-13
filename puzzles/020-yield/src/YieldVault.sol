@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #020: a yield vault. Depositors get shares; strategy profits are sent to the vault and raise the share price.
+/// Faultline #020: a yield vault. Depositors get shares; strategy profits are sent to the vault and raise the share price.
 contract YieldVault {
     uint256 public totalShares;
     mapping(address => uint256) public sharesOf;

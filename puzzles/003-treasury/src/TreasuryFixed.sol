@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #003, reference fix. Compare with Treasury.sol.
+/// Faultline #003, reference fix. Compare with Treasury.sol.
 contract TreasuryFixed {
     address public owner;
 

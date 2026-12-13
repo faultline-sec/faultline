@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #019, reference fix. Compare with StakeShares.sol.
+/// Faultline #019, reference fix. Compare with StakeShares.sol.
 contract StakeSharesFixed {
     mapping(address => uint256) public sharesOf;
     uint256 public totalShares;

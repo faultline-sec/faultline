@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #010: pay more than the current king to take the throne.
+/// Faultline #010: pay more than the current king to take the throne.
 /// The previous king gets their money back.
 contract King {
     address public king;

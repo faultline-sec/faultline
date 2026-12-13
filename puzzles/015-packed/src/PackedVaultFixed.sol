@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #015, reference fix. Compare with PackedVault.sol.
+/// Faultline #015, reference fix. Compare with PackedVault.sol.
 contract PackedVaultFixed {
     mapping(address => uint64) public balances;
 

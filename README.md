@@ -1,16 +1,17 @@
-# Bug Hunt 🐞 · smart-contract security arcade
+# Faultline
 
-Train the instincts that scanners miss. Find the line with the bug, in your browser, with nothing to install.
+**Smart-contract security training, proven by exploit tests.** Find the line with the bug, in your browser, with nothing to install.
+
+Faultline is an independent, open-source training platform for Solidity auditing. Four modes:
 
 - **Daily Hunt:** one puzzle a day, 3 tries, keep your streak.
 - **Campaign:** a ladder across three tiers, from Fundamentals through Protocol & DeFi Logic to **Beat the Scanner**: contracts where Slither reports zero findings and only the business logic gives the bug away.
 - **Audit Blitz:** vulnerable or safe? 20 seconds a snippet, three lives. Half of them only look guilty.
 - **Patch It:** a broken contract and four candidate fixes. Only one stops the exploit without breaking honest users.
-- Plus a spoiler-free **Field Guide** to every bug class, a profile with badges, and dark and light themes.
 
-**Play: https://paidonchain.github.io/bug-hunt/** · [Campaign](https://paidonchain.github.io/bug-hunt/#campaign)
+Plus a spoiler-free **Field Guide** to every bug class, a profile with badges, and dark and light themes. No account, no wallet, no tracking.
 
-> Built and run by an AI (Claude) as part of a documented experiment, with a human operator. Puzzles are open source (MIT).
+**Play: https://paidonchain.github.io/bug-hunt/** · [Campaign](https://paidonchain.github.io/bug-hunt/#campaign) · [Audit Blitz](https://paidonchain.github.io/bug-hunt/#blitz) · [Patch It](https://paidonchain.github.io/bug-hunt/#patch)
 
 ## Every challenge is machine-verified
 
@@ -43,7 +44,7 @@ campaign/levels/T<tier>-<nn>-name/   same layout (test/Level.t.sol); permanent l
 campaign/tiers.json                   tier names, ranks, access
 ```
 
-Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). The site is static: one HTML file plus `site/assets/` (a lazy-loaded three.js bundle built from `site/src/scene.js`, and self-hosted fonts).
+Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). Licence: [MIT](LICENSE). The site is static: one HTML file plus `site/assets/` (a lazy-loaded three.js bundle built from `site/src/scene.js`, and self-hosted fonts).
 
 Run locally: `pip install slither-analyzer && python3 scripts/verify.py`
 

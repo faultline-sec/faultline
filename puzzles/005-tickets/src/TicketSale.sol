@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #005: buy event tickets for friends in one call.
+/// Faultline #005: buy event tickets for friends in one call.
 contract TicketSale {
     uint256 public constant PRICE = 1 ether;
     address public immutable organizer;

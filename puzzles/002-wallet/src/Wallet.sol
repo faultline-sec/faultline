@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #002: an owner-only wallet. How can a stranger move the funds?
+/// Faultline #002: an owner-only wallet. How can a stranger move the funds?
 contract Wallet {
     address public owner;
 

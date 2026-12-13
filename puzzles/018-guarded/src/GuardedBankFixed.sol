@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #018, reference fix. Compare with GuardedBank.sol.
+/// Faultline #018, reference fix. Compare with GuardedBank.sol.
 contract GuardedBankFixed {
     mapping(address => uint256) public balanceOf;
     bool private locked;

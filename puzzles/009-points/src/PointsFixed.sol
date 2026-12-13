@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #009, reference fix. Compare with Points.sol.
+/// Faultline #009, reference fix. Compare with Points.sol.
 contract PointsFixed {
     mapping(address => uint256) public balanceOf;
 

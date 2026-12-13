@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #015: a vault that stores balances as uint64 to save gas.
+/// Faultline #015: a vault that stores balances as uint64 to save gas.
 contract PackedVault {
     mapping(address => uint64) public balances;
 

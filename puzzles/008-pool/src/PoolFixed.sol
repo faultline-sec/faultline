@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #008, reference fix. Compare with Pool.sol.
+/// Faultline #008, reference fix. Compare with Pool.sol.
 contract PoolFixed {
     address public owner;
     bool public initialized;

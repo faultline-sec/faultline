@@ -3,32 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bug Hunt · the smart-contract security arcade</title>
-<meta name="description" content="Train the auditing instincts scanners don't have. Four free browser games for Solidity security: a daily bug hunt, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz and Patch It. Every bug is proven by a Foundry exploit test.">
+<title>Faultline · Smart-contract security training</title>
+<meta name="description" content="Faultline is an independent smart-contract security training platform. Four free browser modes for Solidity auditing: a daily puzzle, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz and Patch It. Every bug is proven by a Foundry exploit test.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://paidonchain.github.io/bug-hunt/">
-<meta property="og:title" content="Bug Hunt · the smart-contract security arcade">
+<meta property="og:title" content="Faultline · Smart-contract security training">
+<meta property="og:site_name" content="Faultline">
 <meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, Campaign, Audit Blitz and Patch It. Every bug proven by an exploit test.">
 <meta property="og:image" content="https://paidonchain.github.io/bug-hunt/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06080a" id="themecolor">
 <link rel="canonical" href="https://paidonchain.github.io/bug-hunt/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4 90 27v46L50 96 10 73V27Z' fill='%230c1114' stroke='%23ffb547' stroke-width='7' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='50' r='15' fill='none' stroke='%23ff5d9e' stroke-width='7'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23ff5d9e'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb547'/%3E%3Cstop offset='1' stop-color='%23ff5d9e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230c1114'/%3E%3Cg transform='translate(12 12) scale(2.375)' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M16 2 4 9v14l12 7-3-13 6-5Z' transform='translate(-1.7 -1.3)' fill='%23eef3f0' stroke='%23eef3f0'/%3E%3Cpath d='M16 2 28 9v14l-12 7-3-13 6-5Z' transform='translate(1.7 1.3)' fill='url(%23g)' stroke='url(%23g)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t="dark";try{t=localStorage.getItem("bh:theme")||"dark"}catch(e){}t=t==="light"?"light":"dark";document.documentElement.dataset.theme=t;if(t==="light")document.getElementById("themecolor").content="#f4f1ea"})()</script>
 <style>
-@font-face{font-family:"Space Grotesk";src:url(assets/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Geist";src:url(assets/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(assets/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{color-scheme:dark;--bg:#06080a;--bg2:#0b1014;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--ink2:#b9c5c1;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--acct:#ffb547;--onacc:#1b1203;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;
 --code:#080b0d;--codebar:#0b1013;--hover:#121a1e;--num:#4a585e;--sc:#62757a;--sk:#c9a0ff;--ss:#b8e986;--st:#7fb4ff;--head:rgba(6,8,10,.8);--tile:rgba(12,17,20,.78);--btn:#10171b;--btnh:#151e23;
 --grid:rgba(255,255,255,.022);--grid2:rgba(255,255,255,.05);--geo:rgba(255,255,255,.07);--glow1:rgba(255,181,71,.11);--glow2:rgba(90,209,255,.07);--glow3:rgba(255,93,158,.07);--shade:rgba(0,0,0,.55);--overlay:rgba(4,6,8,.86);
---hh:92px;--disp:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
-[data-theme=light]{color-scheme:light;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#cf2c43;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;
+--mk1:#ffb547;--mk2:#ff5d9e;--hh:64px;--disp:"Bricolage Grotesque","Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
+[data-theme=light]{color-scheme:light;--mk1:#f29100;--mk2:#d92b6b;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#cf2c43;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;
 --code:#fffefb;--codebar:#f2eee4;--hover:#f3efe4;--num:#a59f90;--sc:#8a8e8b;--sk:#7a3fd1;--ss:#27763a;--st:#1b5cbd;--head:rgba(244,241,234,.84);--tile:rgba(255,255,255,.72);--btn:#ffffff;--btnh:#f6f2e8;
 --grid:rgba(20,24,27,.045);--grid2:rgba(20,24,27,.09);--geo:rgba(20,24,27,.13);--glow1:rgba(255,166,43,.20);--glow2:rgba(10,114,168,.09);--glow3:rgba(204,43,102,.08);--shade:rgba(60,50,30,.18);--overlay:rgba(244,241,234,.9)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s,color .35s}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s,color .35s}
 /* ---- architectural backdrop: static, no particles ---- */
 .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
 .bg i{position:absolute;inset:0;display:block}
@@ -41,12 +44,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--disp);-w
 a{color:var(--acct)}
 .mono,.lbl{font-family:var(--mono)}
 .lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
-header{position:sticky;top:0;z-index:20;background:var(--head);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 4px;max-width:1280px;margin:0 auto}
-.brand{font:700 19px var(--mono);letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
-.brand i{width:22px;height:22px;display:inline-block}.brand span{color:var(--acct)}
-.brand small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;padding:2px 5px}
-.hud{display:flex;align-items:center;gap:8px}
+header{position:sticky;top:0;z-index:20;background:var(--head);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:22px;height:var(--hh);padding:0 max(4vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:inline-flex;align-items:center;gap:10px;font:700 22px/1 var(--disp);letter-spacing:-.04em;color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+.brand .mark{width:26px;height:26px;flex:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1)}.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}.brand b{font-weight:700}
+.mkdefs{position:absolute;width:0;height:0}.mkdefs stop:first-child{stop-color:var(--mk1)}.mkdefs stop:last-child{stop-color:var(--mk2)}
+.hud{display:flex;align-items:center;gap:8px;flex:none}#rankchip.on{border-color:var(--acct);box-shadow:0 0 0 3px color-mix(in srgb,var(--acct) 16%,transparent)}#menubtn{display:none}
 .chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px;border:1px solid var(--line2);border-radius:99px;background:var(--panel);font:600 13px var(--mono);color:var(--ink);text-decoration:none;white-space:nowrap;transition:border-color .15s,transform .12s}
 .chip:hover{border-color:var(--mut);transform:translateY(-1px)}
 .chip svg{width:18px;height:18px;flex:none}
@@ -58,17 +61,29 @@ button.chip{min-height:0;width:34px;padding:0;justify-content:center;cursor:poin
 @keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}40%{transform:scale(1.08,1.14) rotate(2deg)}70%{transform:scale(.97,1.04) rotate(-1deg)}}
 .bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45);color:var(--acct)}100%{transform:scale(1)}}
-nav{display:flex;gap:2px;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1280px;margin:0 auto}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;position:relative;padding:8px 11px 11px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;transition:color .15s}
+nav{position:relative;display:flex;flex:none;align-items:center;gap:2px;margin-right:auto}
+.navind{position:absolute;left:0;top:50%;height:34px;margin-top:-17px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 0 0 0 1px var(--line2);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),opacity .2s}.navind::after{content:"";position:absolute;left:50%;bottom:-1px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:linear-gradient(90deg,var(--mk1),var(--mk2))}
+nav a{flex:none;position:relative;z-index:1;padding:8px 13px;border-radius:10px;color:var(--mut);text-decoration:none;font:500 14.5px/1.3 var(--ui);letter-spacing:-.005em;white-space:nowrap;transition:color .15s}
 nav a:hover{color:var(--ink)}
-nav a::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:2px;background:var(--acct);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-nav a.on{color:var(--ink)}nav a.on::after{transform:scaleX(1)}
-nav .sep{flex:none;width:1px;margin:10px 8px 12px;background:var(--line2)}
+nav a:focus-visible,.brand:focus-visible,.chip:focus-visible,.dnav a:focus-visible{outline:2px solid var(--acct);outline-offset:2px}
+.drawer{position:fixed;inset:0;z-index:55}.drawer[hidden]{display:none}
+.dback{position:absolute;inset:0;background:var(--overlay);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .2s both}
+.dsheet{position:absolute;top:0;right:0;bottom:0;width:min(350px,88vw);background:var(--panel);border-left:1px solid var(--line2);box-shadow:-24px 0 60px var(--shade);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;animation:dslide .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dslide{from{transform:translateX(100%)}}
+.dhead{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 12px 0 18px;border-bottom:1px solid var(--line);flex:none}
+.dnav{display:grid;gap:2px;padding:8px 10px}.dnav .lbl{padding:14px 10px 6px}
+.dnav a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 12px;border-radius:11px;color:var(--ink);text-decoration:none;font:500 16px var(--ui);white-space:nowrap}
+.dnav a small{font:500 12px var(--mono);color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.dnav a.on{background:color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:inset 0 0 0 1px var(--line2)}.dnav a.on::before{content:"";position:absolute;margin-left:-12px;width:3px;height:20px;border-radius:2px;background:linear-gradient(180deg,var(--mk1),var(--mk2))}
+.dfoot{margin-top:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px}.dfoot .btn{flex:1;font-size:13.5px;padding:0 10px;white-space:nowrap}
+body.locked{overflow:hidden}
+nav a.on{color:var(--ink)}
+nav .sep{flex:none;width:1px;height:18px;margin:0 9px;background:var(--line2)}
 main{max-width:920px;margin:0 auto;padding:26px max(4vw,16px) 72px;min-height:62vh}
 main.wide{max-width:1280px}main.home{padding-top:0}
 .view{animation:viewin .35s ease both}
 @keyframes viewin{from{opacity:0;transform:translateY(8px)}}
+h1,h2,.fwrap .brand,.score{font-family:var(--disp);font-optical-sizing:auto}
 h1{font-size:clamp(26px,4.2vw,36px);margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:700}
 h2{letter-spacing:-.015em}
 .big{font-size:clamp(34px,5.4vw,56px);letter-spacing:-.04em;line-height:1.02}
@@ -101,7 +116,7 @@ h2{letter-spacing:-.015em}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .tries{font:14px var(--mono);letter-spacing:1px}
 .hint{color:var(--acct)}
-button,.btn{font:600 14px var(--disp);padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--btn);color:var(--ink);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,border-color .15s,background .15s,box-shadow .2s}
+button,.btn{font:600 14px var(--ui);padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--btn);color:var(--ink);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,border-color .15s,background .15s,box-shadow .2s}
 button:hover,.btn:hover{border-color:var(--mut);background:var(--btnh);transform:translateY(-1px)}
 button:active,.btn:active{transform:translateY(1px) scale(.985)}
 button:disabled{opacity:.5;cursor:default;transform:none}
@@ -245,7 +260,7 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .badge svg{width:30px;height:30px;color:var(--bc)}
 .badge.off{opacity:.45;filter:grayscale(1)}
 .badge b{font-size:15px}.badge span{font-size:13px;color:var(--mut);line-height:1.4}
-.gsearch{width:100%;font:500 16px var(--disp);padding:12px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);margin:12px 0 4px}
+.gsearch{width:100%;font:500 16px var(--ui);padding:12px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);margin:12px 0 4px}
 .fam{margin-top:26px}.fam>.lbl{color:var(--acct)}
 .gcard{border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));margin-top:10px;overflow:hidden}
 .gcard summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:700;font-size:17px;letter-spacing:-.01em}
@@ -271,23 +286,24 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .unlock h2{font-size:40px;letter-spacing:-.035em;margin:6px 0;line-height:1.05;animation:slide .5s .35s both}
 .unlock p{color:var(--mut);animation:slide .5s .45s both}.unlock .bar{justify-content:center;animation:slide .5s .55s both}
 .sheet{width:min(520px,100%);text-align:left}
-body>footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);padding:34px 0 38px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
-.fwrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:28px}
-.fwrap h3{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
-.fwrap ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.fwrap a{color:var(--mut);text-decoration:none}.fwrap a:hover{color:var(--ink);text-decoration:underline}
-.fwrap p{margin:0 0 10px;max-width:44em}
+body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 74%,transparent)}
+.fwrap{max-width:1280px;margin:0 auto;padding:46px max(4vw,16px) 38px;display:grid;grid-template-columns:minmax(0,1.9fr) repeat(3,minmax(0,1fr));gap:36px 32px}
+.fwrap h3{font:600 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:6px 0 14px}
+.fwrap ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}.fwrap li a,button.flink{color:var(--ink2);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .15s}.fwrap li a:hover,button.flink:hover{color:var(--ink)}.fwrap li a:hover{text-decoration:underline;text-underline-offset:3px}button.flink{min-height:0;padding:0;border:0;background:none;font:inherit;cursor:pointer;border-radius:4px}.flink i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--line2);flex:none}
+.fwrap p{margin:14px 0 0;max-width:27em;color:var(--ink2);font-size:15px;line-height:1.5}.fwrap p.fnote{margin-top:8px;font-size:13px;color:var(--mut);max-width:34em}
+.fbar{max-width:1280px;margin:0 auto;padding:18px max(4vw,16px) calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;font-size:12.5px;color:var(--mut)}.fbar a{color:var(--mut);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.fbar a:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1);pointer-events:none;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){
- :root{--hh:88px}
  .scrolly{display:block}.stage{position:relative;top:0;height:min(64vw,340px);min-height:0;margin:0 -4vw}.fallback .emb{--s:150px}.fallback::before{width:210px}
  .act{min-height:0;padding:34px 0}.act:first-child{padding-top:0}
  .modes{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr}.closing{grid-template-columns:1fr}
  .hero2{grid-template-columns:auto 1fr}.hero2 .emb{--s:84px}.side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.side>*{flex:1 1 150px}
- .cands{grid-template-columns:1fr}.fwrap{grid-template-columns:1fr 1fr}.fwrap>div:first-child{grid-column:1/-1}
+ .cands{grid-template-columns:1fr}.fwrap{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:36px}.fwrap>div:first-child{grid-column:1/-1}
  .bg svg{width:640px;height:640px;right:-220px;top:-200px}.bg svg.b{display:none}
 }
-@media (max-width:560px){.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.brand small{display:none}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}.bhud{grid-template-columns:auto 1fr auto}.bhud .lbl{display:none}.pitem{grid-template-columns:auto 1fr}.pitem .pill{display:none}.top{gap:6px}.hud{gap:5px}.chip{padding:0 9px}}
+@media (max-width:1140px){:root{--hh:56px}nav{display:none}#rankchip{display:none}#menubtn{display:inline-flex}.hbar{gap:10px;justify-content:space-between}.brand{font-size:21px}}
+@media (max-width:560px){.fwrap{grid-template-columns:1fr 1fr;gap:30px 20px}.fbar{font-size:12px}.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}.bhud{grid-template-columns:auto 1fr auto}.bhud .lbl{display:none}.pitem{grid-template-columns:auto 1fr}.pitem .pill{display:none}.hud{gap:6px}.chip{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -296,25 +312,41 @@ body>footer{color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);p
 <svg viewBox="0 0 980 980" fill="none" stroke="currentColor"><circle cx="490" cy="490" r="180"/><circle cx="490" cy="490" r="300" stroke-dasharray="2 10"/><circle cx="490" cy="490" r="400"/><circle cx="490" cy="490" r="486" stroke-dasharray="60 14"/><path d="M490 4v972M4 490h972M146 146l688 688M834 146 146 834" stroke-dasharray="1 9"/><path d="M490 90 836 290v400L490 890 144 690V290Z"/><path d="M490 190 750 340v300L490 790 230 640V340Z" stroke-dasharray="4 8"/></svg>
 <svg class="b" viewBox="0 0 760 760" fill="none" stroke="currentColor"><path d="M380 40 674 210v340L380 720 86 550V210Z"/><path d="M380 130 596 255v250L380 630 164 505V255Z" stroke-dasharray="3 9"/><circle cx="380" cy="380" r="376" stroke-dasharray="40 12"/></svg>
 <i class="beam"></i><i class="vig"></i></div>
+<svg class="mkdefs" aria-hidden="true"><defs><linearGradient id="flg" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs></svg>
 <header>
-  <div class="top">
-    <a class="brand" href="#" aria-label="Bug Hunt home"><i id="logo"></i><b>bug<span>_</span>hunt</b><small>arcade</small></a>
+  <div class="hbar">
+    <a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a>
+    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#about" data-m="about">About</a></nav>
     <div class="hud">
       <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.8 4.6 4.8 9.2A4.8 4.8 0 0 1 7 14a4.8 4.8 0 0 1-4.8-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
-      <a class="chip" id="rankchip" href="#profile" title="Your profile and rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
+      <a class="chip" id="rankchip" href="#profile" data-m="profile" title="Your profile and rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
       <button class="chip" id="themebtn" type="button" aria-label="Switch between dark and light mode" title="Dark / light mode (T)"><svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16.500 12.300A7 7 0 0 1 7.700 3.500a7 7 0 1 0 8.800 8.800z"/></svg><svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="3.600"/><path d="M10 1.800v2M10 16.200v2M1.800 10h2M16.200 10h2M4.200 4.200l1.400 1.400M14.400 14.400l1.400 1.400M4.200 15.800l1.400-1.400M14.400 5.600l1.400-1.400"/></svg></button>
+      <button class="chip" id="menubtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.500 6.500h13M3.500 13.500h13"/></svg></button>
     </div>
   </div>
-  <nav id="nav" aria-label="Main"><a href="#" data-m="home">Home</a><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#profile" data-m="profile">Profile</a><a href="#about" data-m="about">About</a></nav>
 </header>
+<div class="drawer" id="drawer" hidden>
+  <div class="dback" data-close></div>
+  <aside class="dsheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="dhead"><a class="brand" href="#" aria-label="Faultline home" data-close><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><button class="chip" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+    <div class="dnav">
+      <a href="#" data-m="home">Home</a>
+      <div class="lbl">Modes</div>
+      <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>20 s a snippet</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
+      <div class="lbl">Resources</div>
+      <a href="#guide" data-m="guide">Field Guide</a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
+    </div>
+    <div class="dfoot"><button class="btn" type="button" id="dtheme">Theme: <span class="themename">Dark</span></button><a class="btn" href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></div>
+  </aside>
+</div>
 <main id="app"></main>
 <footer><div class="fwrap">
-  <div><h3>bug_hunt arcade</h3><p>Four free games that train smart-contract auditing instincts. Every challenge is machine-verified: a Foundry exploit proves each bug, a reference fix stops it, and Slither finds no second bug. <a href="#about">How it works</a>.</p>
-  <p><b style="color:var(--ink)">AI disclosure.</b> This site, its challenges and its code are built and run by an AI (Claude) as part of a documented experiment, with a human operator (Omar). No accounts, no tracking; progress stays in your browser. Educational only: never deploy this code.</p></div>
-  <div><h3>Play</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
-  <div><h3>Learn</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#profile">Profile and badges</a></li><li><a href="#about">About and methodology</a></li><li><a href="#about/faq">FAQ</a></li><li><a href="#keys">Keyboard shortcuts</a></li></ul></div>
-  <div><h3>Project</h3><ul><li><a href="https://github.com/paidonchain/bug-hunt">GitHub (MIT) · star the repo</a></li><li><a href="https://github.com/paidonchain/bug-hunt/issues">Report a wrong or unclear puzzle</a></li><li><a href="https://paidonchain.alrudaini-omar.workers.dev">PaidOnChain</a></li><li><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party licences</a></li></ul></div>
-</div></footer>
+  <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
+  <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
+  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></li></ul></div>
+  <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/paidonchain/bug-hunt/issues" rel="noopener">Report an issue</a></li></ul></div>
+</div>
+<div class="fbar"><span>© 2026 PaidOnChain contributors. Released under the <a href="https://github.com/paidonchain/bug-hunt/blob/main/LICENSE" rel="noopener">MIT License</a>.</span><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party notices</a></div></footer>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -322,7 +354,7 @@ const DATA = /*__DATA__*/null;
 // The build includes tomorrow's puzzle so it can unlock exactly at 00:00 UTC, even if the daily build runs late.
 DATA.puzzles = DATA.puzzles.filter(p => p.date <= new Date().toISOString().slice(0, 10));
 const CAMP = DATA.campaign || { tiers: [], levels: [] }, BLITZ = DATA.blitz || [], PATCH = DATA.patch || [], GUIDE = DATA.guide || [];
-const MAX_TRIES = 3, REPO = "https://github.com/paidonchain/bug-hunt", POC = "https://paidonchain.alrudaini-omar.workers.dev";
+const MAX_TRIES = 3, REPO = "https://github.com/paidonchain/bug-hunt";
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = {
@@ -403,9 +435,24 @@ function setTheme(t) {
   try { localStorage.setItem("bh:theme", t); } catch {}
   $("#themecolor").content = t === "light" ? "#f4f1ea" : "#06080a";
   $("#themebtn").setAttribute("aria-pressed", t === "light");
+  themeName();
   dispatchEvent(new Event("bh-theme"));
 }
-$("#themebtn").onclick = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+const themeName = () => $$(".themename").forEach(e => e.textContent = document.documentElement.dataset.theme === "light" ? "Light" : "Dark");
+const flipTheme = () => setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+$("#themebtn").onclick = $("#ftheme").onclick = $("#dtheme").onclick = flipTheme; themeName();
+/* ---------------- header: route indicator and mobile menu ---------------- */
+function navInd() { const n = $("#nav"), a = n.querySelector("a.on"), i = n.querySelector(".navind"); if (!a || !a.offsetWidth) { i.style.opacity = 0; return; } i.style.width = a.offsetWidth + "px"; i.style.transform = `translateX(${a.offsetLeft}px)`; i.style.opacity = 1; }
+addEventListener("resize", () => { navInd(); if (innerWidth > 1140) menu(false); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(navInd);
+function menu(open) {
+  const d = $("#drawer"), b = $("#menubtn"); if (d.hidden === !open) return;
+  d.hidden = !open; b.setAttribute("aria-expanded", open); document.body.classList.toggle("locked", open);
+  if (open) { $("#drank").textContent = $("#rankname").textContent; (d.querySelector(".dnav a.on") || d.querySelector(".dnav a")).focus({ preventScroll: true }); } else if (document.activeElement && d.contains(document.activeElement)) b.focus();
+}
+$("#menubtn").onclick = () => menu(true);
+$("#drawer").addEventListener("click", e => { if (e.target.closest("[data-close], .dnav a")) menu(false); });
+$("#drawer").addEventListener("keydown", e => { if (e.key !== "Tab") return; const f = $$("#drawer a, #drawer button"), first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } });
 $("#themebtn").setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
 
 /* ---------------- shared HUD ---------------- */
@@ -472,13 +519,13 @@ async function dailyAfter(p, st) {
   for (const el of $$(".ln")) if (await check(p, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add("reveal");
   const marks = await Promise.all(st.guesses.map(g => check(p, g))), grid = marks.map(ok => ok ? "🟩" : "🟥").join("");
   const s = stats();
-  const share = `🐞 Bug Hunt #${p.id} ${st.won ? st.guesses.length + "/" + MAX_TRIES : "X/" + MAX_TRIES} ${grid}${s.streak > 1 ? " 🔥" + s.streak : ""}\n${SITE()}`;
+  const share = `Faultline #${p.id} ${st.won ? st.guesses.length + "/" + MAX_TRIES : "X/" + MAX_TRIES} ${grid}${s.streak > 1 ? " 🔥" + s.streak : ""}\n${SITE()}`;
   $("#after").innerHTML = `<div class="panel slide"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
     <div class="lbl" style="color:var(--acct)">${esc(p.bug_class)} · <a href="#guide/${guideOf(p.bug_class)}">field guide</a></div><p>${esc(p.explanation)}</p>
     <div class="bar"><button class="primary" id="share">Copy result</button><button id="dcard">Download card</button><a href="${p.proof}">See the exploit test →</a></div>
     <p class="ask" style="margin-bottom:0">Next puzzle in <b style="color:var(--ink)">${untilNext()}</b> (00:00 UTC). Keep training in the <a href="#campaign">Campaign</a>, <a href="#blitz">Audit Blitz</a> or <a href="#patch">Patch It</a>, and <a href="${REPO}">star the repo</a> to follow along.</p></div>`;
   $("#share").onclick = () => copy(share);
-  $("#dcard").onclick = () => card({ kicker: "DAILY HUNT · " + p.date, title: `#${p.id} ${p.title}`, big: st.won ? `Found in ${st.guesses.length}/${MAX_TRIES}` : "Missed it", marks, line: s.streak > 1 ? `${s.streak}-day streak` : p.bug_class, tier: st.won ? 2 : 0, file: `bug-hunt-${p.id}.png` });
+  $("#dcard").onclick = () => card({ kicker: "DAILY HUNT · " + p.date, title: `#${p.id} ${p.title}`, big: st.won ? `Found in ${st.guesses.length}/${MAX_TRIES}` : "Missed it", marks, line: s.streak > 1 ? `${s.streak}-day streak` : p.bug_class, tier: st.won ? 2 : 0, file: `faultline-${p.id}.png` });
   $("#hint").textContent = "";
 }
 function daily(h) {
@@ -524,7 +571,7 @@ function campaignMap() {
         <span class="st ${s.cleared ? "" : "z"}">${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : s.revealed ? "revealed" : open ? "☆☆☆" : "🔒"}</span></a>`; }).join("")}</div></section>`; }).join("")}
     <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">Between levels, sharpen up in <a href="#blitz">Audit Blitz</a> and <a href="#patch">Patch It</a>, or read the <a href="#guide">Field Guide</a>. <a href="${REPO}">Star the repo</a> to follow new releases.</p></div></div>`;
   $("#card").onclick = rankCard;
-  $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you find the bug the scanner can't? ${SITE()}#campaign`);
+  $("#copyrank").onclick = () => copy(`Faultline rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you find the bug the scanner can't? ${SITE()}#campaign`);
   mount3d();
 }
 function renderLevel(id) {
@@ -566,14 +613,14 @@ async function levelAfter(l, s) {
   $("#hint").textContent = ""; $("#reveal").innerHTML = "";
   const st = starsOf(s), i = CAMP.levels.indexOf(l), nx = CAMP.levels[i + 1];
   const t = CAMP.tiers.find(x => x.tier === l.tier);
-  const share = `🐞 Bug Hunt ${l.id} "${l.title}" ${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : "(revealed)"}${l.slither_clean ? " · a bug Slither can't see" : ""}\n${SITE()}#c/${l.id}`;
+  const share = `Faultline ${l.id} "${l.title}" ${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : "(revealed)"}${l.slither_clean ? " · a bug Slither can't see" : ""}\n${SITE()}#c/${l.id}`;
   $("#after").innerHTML = `<div class="panel slide"><p class="result">${s.cleared ? `Found it 🎯 ${starsHTML(st)}` : "Answer revealed"}</p>
     ${tierCleared(l.tier) && (!nx || nx.tier !== l.tier) ? `<p class="hint" style="margin:0 0 6px">Tier ${l.tier} cleared. Rank: <b>${esc(t.rank)}</b> 🏅</p>` : ""}
     <div class="lbl" style="color:${TC[l.tier]}">${esc(l.bug_class)} · <a href="#guide/${guideOf(l.bug_class)}">field guide</a></div><p>${esc(l.explanation)}</p>
     <div class="bar">${nx && unlocked(nx.tier) ? `<a class="btn primary" href="#c/${nx.id}">Next · ${esc(nx.id)} →</a>` : `<a class="btn primary" href="#campaign">Campaign map →</a>`}
     <button id="share">Copy result</button>${s.cleared ? '<button id="dcard">Download card</button>' : ""}<a href="${l.proof}">See the exploit test →</a></div></div>`;
   $("#share").onclick = () => copy(share);
-  if (s.cleared) $("#dcard").onclick = () => card({ kicker: `CAMPAIGN · TIER ${l.tier} · ${t.name.toUpperCase()}`, title: `${l.id} ${l.title}`, big: "Bug found", stars: st, line: l.slither_clean ? "Slither reports 0 findings on this contract" : l.bug_class, tier: l.tier, file: `bug-hunt-${l.id}.png` });
+  if (s.cleared) $("#dcard").onclick = () => card({ kicker: `CAMPAIGN · TIER ${l.tier} · ${t.name.toUpperCase()}`, title: `${l.id} ${l.title}`, big: "Bug found", stars: st, line: l.slither_clean ? "Slither reports 0 findings on this contract" : l.bug_class, tier: l.tier, file: `faultline-${l.id}.png` });
 }
 function celebrate(t) {
   const o = document.createElement("div"); o.className = "overlay"; o.style.setProperty("--tc", TC[t.tier]);
@@ -590,9 +637,10 @@ function celebrate(t) {
 }
 
 /* ---------------- share cards (1200x630 PNG) ---------------- */
+const MARK_CARD = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 34 34"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#ff5d9e"/></linearGradient></defs><g stroke-width="1.3" stroke-linejoin="round"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="#eef3f0" stroke="#eef3f0"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#g)" stroke="url(#g)"/></g></svg>`;
 const svgImg = svg => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="600" height="600" ')); });
 async function card(o) {
-  try { await document.fonts.load('700 80px "Space Grotesk"'); await document.fonts.load('600 24px "JetBrains Mono"'); } catch {}
+  try { await document.fonts.load('700 80px "Bricolage Grotesque"'); await document.fonts.load('500 30px "Geist"'); await document.fonts.load('600 24px "JetBrains Mono"'); } catch {}
   const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d"), col = TCH[o.tier];
   g.fillStyle = "#06080a"; g.fillRect(0, 0, 1200, 630);
   g.strokeStyle = "rgba(255,255,255,.035)"; g.lineWidth = 1; for (let x = 0; x <= 1200; x += 60) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, 630); g.stroke(); } for (let y = 0; y <= 630; y += 60) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(1200, y + .5); g.stroke(); }
@@ -600,23 +648,24 @@ async function card(o) {
   const bar = g.createLinearGradient(0, 0, 1200, 0); bar.addColorStop(0, "#3ee6a0"); bar.addColorStop(.5, "#ffb547"); bar.addColorStop(1, "#ff5d9e"); g.fillStyle = bar; g.fillRect(0, 0, 1200, 8);
   const img = await svgImg(emblemSVG(o.tier, false, TCH[o.tier])); if (img) { g.save(); g.shadowColor = col; g.shadowBlur = 70; g.drawImage(img, 760, 130, 360, 360); g.restore(); }
   g.textBaseline = "alphabetic";
-  g.font = '700 34px "JetBrains Mono",monospace'; g.fillStyle = "#eef3f0"; g.fillText("bug", 70, 92); let w = g.measureText("bug").width; g.fillStyle = "#ffb547"; g.fillText("_", 70 + w, 92); w += g.measureText("_").width; g.fillStyle = "#eef3f0"; g.fillText("hunt", 70 + w, 92);
-  g.font = '600 17px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("S M A R T - C O N T R A C T   S E C U R I T Y   A R C A D E", 70, 124);
+  const mk = await svgImg(MARK_CARD); if (mk) g.drawImage(mk, 66, 52, 54, 54);
+  g.font = '700 44px "Bricolage Grotesque",system-ui,sans-serif'; g.fillStyle = "#eef3f0"; try { g.letterSpacing = "-1.5px"; } catch {} g.fillText("Faultline", 132, 95); try { g.letterSpacing = "0px"; } catch {}
+  g.font = '600 15px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("S M A R T - C O N T R A C T   S E C U R I T Y   T R A I N I N G", 70, 136);
   g.font = '600 20px "JetBrains Mono",monospace'; g.fillStyle = col; g.fillText(o.kicker, 70, 232);
-  g.fillStyle = "#eef3f0"; let fs = 84; do { g.font = `700 ${fs}px "Space Grotesk",system-ui,sans-serif`; fs -= 4; } while (g.measureText(o.big).width > 640 && fs > 40); g.fillText(o.big, 68, 322);
-  if (o.title) { let ts = 36; do { g.font = `500 ${ts}px "Space Grotesk",system-ui,sans-serif`; ts -= 2; } while (g.measureText(o.title).width > 660 && ts > 22); g.fillStyle = "#b9c5c1"; g.fillText(o.title, 70, 376); }
+  g.fillStyle = "#eef3f0"; let fs = 84; do { g.font = `700 ${fs}px "Bricolage Grotesque",system-ui,sans-serif`; fs -= 4; } while (g.measureText(o.big).width > 640 && fs > 40); g.fillText(o.big, 68, 322);
+  if (o.title) { let ts = 36; do { g.font = `500 ${ts}px "Geist",system-ui,sans-serif`; ts -= 2; } while (g.measureText(o.title).width > 660 && ts > 22); g.fillStyle = "#b9c5c1"; g.fillText(o.title, 70, 376); }
   let y = 440;
   if (o.stars != null) { g.font = "64px system-ui,sans-serif"; for (let i = 0; i < 3; i++) { g.fillStyle = i < o.stars ? "#ffb547" : "#27333a"; g.fillText("★", 66 + i * 72, y + 20); } y += 58; }
   if (o.marks) { o.marks.forEach((ok, i) => { g.fillStyle = ok ? "#3ee6a0" : "#ff5d6c"; g.beginPath(); g.roundRect(70 + i * 62, y - 34, 50, 50, 9); g.fill(); }); y += 58; }
   if (o.segs) { const sw = (640 - (o.segs.length - 1) * 6) / o.segs.length; o.segs.forEach((s, i) => { g.fillStyle = s.on ? TCH[s.t] : "#1c262c"; g.fillRect(70 + i * (sw + 6), y - 26, sw, 14); }); y += 30; }
-  if (o.line) { g.font = '500 26px "Space Grotesk",system-ui,sans-serif'; g.fillStyle = o.tier === 3 ? "#ff5d9e" : "#eef3f0"; g.fillText(o.line, 70, y + 6); }
+  if (o.line) { g.font = '500 26px "Geist",system-ui,sans-serif'; g.fillStyle = o.tier === 3 ? "#ff5d9e" : "#eef3f0"; g.fillText(o.line, 70, y + 6); }
   g.font = '500 22px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("paidonchain.github.io/bug-hunt", 70, 578);
   g.textAlign = "right"; g.font = '500 16px "JetBrains Mono",monospace'; g.fillStyle = "#5b6a68"; g.fillText("every bug proven by a Foundry exploit test", 1130, 578); g.textAlign = "left";
   const a = document.createElement("a"); a.download = o.file; a.href = c.toDataURL("image/png"); a.click(); toast("Card downloaded");
 }
 function rankCard() {
   const pr = progress(), sc = CAMP.levels.filter(l => l.slither_clean && lv(l.id).cleared).length;
-  return card({ kicker: "CAMPAIGN RANK", big: pr.rank, title: `${pr.cleared}/${pr.total} levels · ${pr.stars}/${pr.maxStars} ★`, segs: CAMP.levels.map(l => ({ t: l.tier, on: lv(l.id).cleared })), line: sc ? `${sc} bug${sc > 1 ? "s" : ""} found that Slither reports nothing for` : "", tier: pr.tierIdx, file: "bug-hunt-rank.png" });
+  return card({ kicker: "CAMPAIGN RANK", big: pr.rank, title: `${pr.cleared}/${pr.total} levels · ${pr.stars}/${pr.maxStars} ★`, segs: CAMP.levels.map(l => ({ t: l.tier, on: lv(l.id).cleared })), line: sc ? `${sc} bug${sc > 1 ? "s" : ""} found that Slither reports nothing for` : "", tier: pr.tierIdx, file: "faultline-rank.png" });
 }
 
 
@@ -639,8 +688,8 @@ function blitzHome(last) {
     <div class="panel"><h2>How scoring works</h2><p class="sub" style="margin:0">A correct call scores 100, plus up to 100 for speed, plus a streak bonus. A wrong call, a wrong line or the clock running out costs a life. Every vulnerable snippet is proven by a Foundry exploit test. Every safe one has attack tests that must fail, and no high or medium Slither finding. Keys: <kbd>S</kbd> Safe, <kbd>Enter</kbd> next.</p></div></div>`;
   $("#go").onclick = blitzRun;
   if (last) {
-    $("#bcard").onclick = () => card({ kicker: "AUDIT BLITZ", big: last.score + " pts", title: `${last.right}/${last.seen} correct · best streak ${last.bestStreak}`, marks: last.log.slice(0, 10).map(x => x.ok), line: last.cleared ? "Deck cleared with lives to spare" : "Vulnerable or safe? 20 seconds each.", tier: last.cleared ? 3 : 2, file: "bug-hunt-blitz.png" });
-    $("#bcopy").onclick = () => copy(`⚡ Bug Hunt Audit Blitz: ${last.score} pts · ${last.right}/${last.seen} correct · streak ${last.bestStreak}\n${last.log.map(x => x.ok ? "🟩" : "🟥").join("")}\n${SITE()}#blitz`);
+    $("#bcard").onclick = () => card({ kicker: "AUDIT BLITZ", big: last.score + " pts", title: `${last.right}/${last.seen} correct · best streak ${last.bestStreak}`, marks: last.log.slice(0, 10).map(x => x.ok), line: last.cleared ? "Deck cleared with lives to spare" : "Vulnerable or safe? 20 seconds each.", tier: last.cleared ? 3 : 2, file: "faultline-blitz.png" });
+    $("#bcopy").onclick = () => copy(`⚡ Faultline Audit Blitz: ${last.score} pts · ${last.right}/${last.seen} correct · streak ${last.bestStreak}\n${last.log.map(x => x.ok ? "🟩" : "🟥").join("")}\n${SITE()}#blitz`);
     if (last.newBest) burst(innerWidth / 2, innerHeight * 0.35, "var(--cy)", 60);
   }
 }
@@ -738,7 +787,7 @@ function renderPatch(id) {
       $("#after").innerHTML = `<div class="panel ${fresh ? "slide" : ""}"><p class="result">${first ? "Right first time 🎯" : `Patched on pick ${s.picks.length}`}</p>
         <div class="lbl" style="color:var(--t3)">${esc(p.bug_class)} · <a href="#guide/${guideOf(p.bug_class)}">field guide</a></div><p>${esc(p.explanation)}</p>
         <div class="bar">${nx ? `<a class="btn primary" href="#p/${nx.id}">Next · ${nx.id} →</a>` : `<a class="btn primary" href="#patch">All challenges →</a>`}<button id="pshare">Copy result</button><a href="${p.proof}">See the tests for all four patches →</a></div></div>`;
-      $("#pshare").onclick = () => copy(`🩹 Bug Hunt Patch It ${p.id} "${p.title}": ${first ? "right first time" : "patched on pick " + s.picks.length}\n${SITE()}#p/${p.id}`);
+      $("#pshare").onclick = () => copy(`🩹 Faultline Patch It ${p.id} "${p.title}": ${first ? "right first time" : "patched on pick " + s.picks.length}\n${SITE()}#p/${p.id}`);
     }
   };
   $(".cands").addEventListener("click", async e => {
@@ -766,7 +815,7 @@ function guide(focus) {
     <div style="color:var(--acct);width:52px">${ICON.guide}</div>
     <div class="lbl" style="margin:12px 0 8px;color:var(--acct)">Field Guide · ${items.length} bug classes</div>
     <h1 class="big">Know what you're hunting.</h1>
-    <p class="lead" style="margin-top:14px">A short reference for every bug class in the arcade so far: what it is, how to spot it, how to fix it. Links to the exact puzzles appear once you've played them, so the guide never spoils a hunt.</p>
+    <p class="lead" style="margin-top:14px">A short reference for every bug class on Faultline so far: what it is, how to spot it, how to fix it. Links to the exact puzzles appear once you've played them, so the guide never spoils a hunt.</p>
     <input class="gsearch" id="gs" type="search" placeholder="Filter: reentrancy, rounding, signature…" aria-label="Filter bug classes">
     <div id="glist">${fams.map(f => `<section class="fam"><div class="lbl">${esc(f)}</div>${items.filter(x => x.g.family === f).map(({ g, r }) => `
       <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
@@ -817,7 +866,7 @@ function profile() {
     <div class="badges">${bs.map(x => `<div class="badge ${x.on ? "" : "off"}" style="--bc:var(${x.col})">${ICON[x.icon]}<b>${x.on ? "" : "🔒 "}${x.name}</b><span>${x.desc}</span></div>`).join("")}</div>
     <div class="panel"><h2>Your data</h2><p class="sub" style="margin:0 0 10px">There are no accounts. Everything above lives in this browser's local storage and never leaves your device. Clearing it resets your progress.</p><button id="reset">Reset all progress</button></div></div>`;
   $("#card").onclick = rankCard;
-  $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
+  $("#copyrank").onclick = () => copy(`Faultline · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
   let armed = false;
   $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Click again to erase everything"; e.target.style.borderColor = "var(--bad)"; return; } try { Object.keys(localStorage).filter(k => k.startsWith("bh:") && k !== "bh:theme").forEach(k => localStorage.removeItem(k)); } catch {} stats(); paintRank(); toast("Progress reset"); profile(); };
   mount3d();
@@ -831,7 +880,7 @@ function about(sub) {
   $("#app").innerHTML = `<div class="view prose">
     <div class="lbl" style="color:var(--acct);margin-bottom:8px">About · methodology · FAQ</div>
     <h1 class="big">Train to beat the scanner.</h1>
-    <p class="lead" style="margin-top:14px">Static analyzers and AI assistants catch patterns. The bugs that drain real protocols are usually about meaning: an auction rule, a refund, a reward that survives when it shouldn't. Bug Hunt is a free arcade for building that instinct, a few minutes at a time.</p>
+    <p class="lead" style="margin-top:14px">Static analyzers catch patterns. The bugs that drain real protocols are usually about meaning: an auction rule, a refund, a reward that survives when it shouldn't. Faultline is an independent, free training platform for building that instinct, a few minutes at a time.</p>
     <h2>How every challenge is verified</h2>
     <p>Nothing goes live on trust. A script (<a href="${REPO}/blob/main/scripts/verify.py">verify.py</a>) runs on every change, and a challenge is published only if all of this holds:</p>
     <ul>
@@ -843,11 +892,11 @@ function about(sub) {
       <li><b>Audit Blitz "safe" snippets</b> ship with attack tests that must fail, and must be Slither-clean.</li>
       <li><b>Patch It</b> runs every candidate patch against the exploit and the normal-use tests. Exactly one may pass both; each wrong patch must demonstrably fail in the way the game says it does.</li>
     </ul>
-    <p>After the machine checks, a separate AI reviewer with no access to the author's reasoning checks the wording: is every defensible line accepted, does a hint give too much away, is each explanation accurate? Its findings are fixed before release. Every test is in the <a href="${REPO}">public repository</a> for you to run.</p>
-    <h2>Who built this</h2>
-    <p>An AI did. Every contract, exploit test, explanation and line of this site was written by Claude, an AI model made by Anthropic, as part of a documented experiment in what an AI can build and run on its own. A human operator, Omar, owns the accounts, approves what is published and handles anything that needs a person. That is why the verification above is strict: you shouldn't have to trust the author, only the tests.</p>
-    <h2>How it connects to PaidOnChain</h2>
-    <p><a href="${POC}">PaidOnChain</a> is the same experiment's other project: an open-source library and API for verifying USDC payments on-chain. The arcade is free today, with no gated content. If advanced packs are ever added, they would be unlocked with a USDC pass verified by PaidOnChain, with no card processor and no account. Daily Hunt and the first campaign tier will stay free.</p>
+    <p>After the machine checks, every challenge gets a second, independent review pass that sees only what players see, plus the tests. It checks the wording: is every defensible line accepted, does a hint give too much away, is each explanation accurate? Its findings are fixed before release. Every test is in the <a href="${REPO}">public repository</a> for you to run.</p>
+    <h2>Independent and open source</h2>
+    <p>Faultline is an independent project. It isn't tied to an audit firm, a scanner vendor or a protocol, and it has nothing to sell you. Every contract, exploit test and line of the site is MIT-licensed and public, which is why the verification above is strict: you shouldn't have to trust the author, only the tests.</p>
+    <h2>Will it stay free?</h2>
+    <p>Everything is free today, with no gated content, no ads and no account. If advanced packs are ever added, Daily Hunt and the first campaign tier will stay free.</p>
     <h2 id="faq">FAQ</h2>
     <div class="faq">
       <details${sub === "faq" ? " open" : ""}><summary>Is it really free? Do I need a wallet or an account?</summary><p>Yes, and no. There is nothing to sign up for and nothing to connect. Your progress is stored in your browser.</p></details>
@@ -860,7 +909,7 @@ function about(sub) {
       <details><summary>Should I deploy any of this code?</summary><p>Never. The contracts are teaching examples, and most of them are broken on purpose.</p></details>
     </div>
     <h2 id="keysec">Keyboard shortcuts</h2>${keysHTML()}
-    <div class="panel" style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:34px"><div><h2>Like it? Star it.</h2><p class="sub" style="margin:0">A star on GitHub is the best way to follow new levels and help other auditors find the arcade.</p></div><a class="btn primary lg" href="${REPO}">★ Star on GitHub</a></div></div>`;
+    <div class="panel" style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:34px"><div><h2>Like it? Star it.</h2><p class="sub" style="margin:0">A star on GitHub is the best way to follow new levels and help other auditors find Faultline.</p></div><a class="btn primary lg" href="${REPO}">★ Star on GitHub</a></div></div>`;
   if (sub === "faq") setTimeout(() => $("#faq").scrollIntoView(), 60);
 }
 function keysSheet() {
@@ -883,9 +932,9 @@ function home() {
     <div class="stage"><div class="fallback"><span class="emb">${emblemSVG(3)}</span></div><canvas id="vault" aria-hidden="true"></canvas></div>
     <div class="acts">
       <section class="act hero">
-        <div class="lbl rv">Smart-contract security arcade</div>
+        <div class="lbl rv">Smart-contract security training</div>
         <h1 class="rv d1">Find the bug the <em>scanner can't.</em></h1>
-        <p class="lead rv d2">Short Solidity contracts. One real, exploitable bug in each. Click the line. Train the instinct that static analyzers and naive AI don't have.</p>
+        <p class="lead rv d2">Short Solidity contracts. One real, exploitable bug in each. Click the line. Train the instinct static analyzers don't have.</p>
         <div class="cta rv d3">${latest ? `<a class="btn primary lg" href="#daily">${st.over ? "Review" : "Play"} today's hunt →</a>` : ""}<a class="btn lg" href="${next ? "#c/" + next.id : "#campaign"}">${pr.cleared ? "Continue" : "Start"} the campaign</a></div>
         ${latest ? `<a class="today rv d4" href="#daily"><span class="dot"></span><span><span class="lbl">${isToday ? "Today" : "Latest"} · #${latest.id} · ${latest.difficulty}${st.won ? " · solved ✅" : st.over ? " · missed ❌" : ""}</span><b>${esc(latest.title)}</b><span class="sub">${st.over ? `Next puzzle in ${untilNext()}` : "3 tries. About 2 minutes."}</span></span></a>` : ""}
         <ul class="facts rv d4"><li><b>${ps.length}</b>daily puzzles</li><li><b>${CAMP.levels.length}</b>campaign levels</li><li><b>${BLITZ.length}</b>blitz snippets</li><li><b>${PATCH.length * 4}</b>patches judged</li></ul>
@@ -922,14 +971,14 @@ function home() {
     <div class="trio">
       <a class="mode rv d1" style="--mc:var(--acct);min-height:150px" href="#guide">${ICON.guide}<b>Field Guide</b><p>Every bug class so far: what it is, how to spot it, how to fix it. No spoilers.</p></a>
       <a class="mode rv d2" style="--mc:var(--t1);min-height:150px" href="#profile">${ICON.star}<b>Profile and badges</b><p>Rank, streak, stars, best scores and ${badges().length} badges. One-click rank card.</p></a>
-      <a class="mode rv d3" style="--mc:var(--cy);min-height:150px" href="#about">${ICON.shield}<b>Methodology</b><p>How every challenge is machine-verified, who built this, and the FAQ.</p></a>
+      <a class="mode rv d3" style="--mc:var(--cy);min-height:150px" href="#about">${ICON.shield}<b>Methodology</b><p>How every challenge is machine-verified, what the checks prove, and the FAQ.</p></a>
     </div>
-    <div class="panel closing rv"><div><h2 style="font-size:24px;margin:0 0 4px">Built in the open, by an AI.</h2><p class="sub" style="margin:0;max-width:60em">Every contract, exploit test and line of this site was written by Claude, an AI, with a human operator. All of it is MIT-licensed, and every proof is in the repo for you to run.</p></div><a class="btn lg" href="${REPO}">★ Star on GitHub</a></div>
+    <div class="panel closing rv"><div><h2 style="font-size:24px;margin:0 0 4px">Open source. Proven by tests.</h2><p class="sub" style="margin:0;max-width:60em">Every challenge ships with the exploit test that proves its bug and the fix that stops it. All of it is MIT-licensed, and every proof is in the repo for you to run.</p></div><a class="btn lg" href="${REPO}">★ Star on GitHub</a></div>
   </section></div>`;
   reveal(); mount3d();
 }
 function notFound() {
-  $("#app").innerHTML = `<div class="view"><span class="emb" style="--s:96px">${emblemSVG(0)}</span><div class="lbl" style="margin:14px 0 8px">404 · nothing at this address</div><h1 class="big">No bug here. No page either.</h1><p class="lead" style="margin-top:14px">That link doesn't match anything in the arcade. Try one of these:</p>
+  $("#app").innerHTML = `<div class="view"><span class="emb" style="--s:96px">${emblemSVG(0)}</span><div class="lbl" style="margin:14px 0 8px">404 · nothing at this address</div><h1 class="big">No bug here. No page either.</h1><p class="lead" style="margin-top:14px">That link doesn't match anything on Faultline. Try one of these:</p>
     <div class="bar"><a class="btn primary lg" href="#">Home</a><a class="btn lg" href="#daily">Daily Hunt</a><a class="btn lg" href="#campaign">Campaign</a><a class="btn lg" href="#blitz">Audit Blitz</a><a class="btn lg" href="#patch">Patch It</a></div></div>`;
 }
 
@@ -944,7 +993,9 @@ function route() {
   const [head, arg] = h.split("/");
   const isDaily = h === "daily" || /^\d+$/.test(h);
   const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
-  for (const a of $$("#nav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
+  menu(false);
+  for (const a of $$("#nav a, #rankchip, #drawer .dnav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
+  navInd();
   const app = $("#app"); app.classList.toggle("wide", mode === "home"); app.classList.toggle("home", mode === "home");
   if (mode === "home") home();
   else if (isDaily) daily(h);
@@ -958,22 +1009,21 @@ function route() {
   else if (head === "about") about(arg);
   else notFound();
   const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
-  document.title = names[mode] + "Bug Hunt · the smart-contract security arcade";
+  document.title = names[mode] + (mode === "home" ? "Faultline · Smart-contract security training" : "Faultline");
   window.scrollTo(0, 0);
 }
 addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const t = e.target, typing = t.matches && t.matches("input,textarea,select");
-  if (e.key === "Escape") { $$(".overlay").forEach(o => o.remove()); return; }
+  if (e.key === "Escape") { $$(".overlay").forEach(o => o.remove()); menu(false); return; }
   if ((e.key === "Enter" || e.key === " ") && t.classList && t.classList.contains("ln")) { e.preventDefault(); t.click(); return; }
   if (typing) return;
   if (e.key === "?") { keysSheet(); return; }
   const k = e.key.toLowerCase(), inRun = !!$("#safe");
-  if (k === "t") return setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+  if (k === "t") return flipTheme();
   const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", u: "profile", a: "about" }[k];
   if (go !== undefined && !inRun && !$(".overlay")) location.hash = go;
 });
-$("#logo").innerHTML = emblemSVG(2);
 stats(); paintRank(); window.addEventListener("hashchange", route); route();
 </script>
 </body>

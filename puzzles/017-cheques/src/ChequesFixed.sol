@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #017, reference fix. Compare with Cheques.sol.
+/// Faultline #017, reference fix. Compare with Cheques.sol.
 contract ChequesFixed {
     address public immutable signer;
     mapping(bytes32 => bool) public spent;

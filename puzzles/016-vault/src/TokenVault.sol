@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #016: a vault for an older ERC-20 token.
+/// Faultline #016: a vault for an older ERC-20 token.
 ///
 interface IERC20 {
     function transferFrom(address from, address to, uint256 amount) external returns (bool);

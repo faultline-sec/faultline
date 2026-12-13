@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #008: an upgradeable-style pool, initialized by its deployer in the same transaction as deployment.
+/// Faultline #008: an upgradeable-style pool, initialized by its deployer in the same transaction as deployment.
 contract Pool {
     address public owner;
     bool public initialized;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #022, reference fix. Compare with PrizeDesk.sol.
+/// Faultline #022, reference fix. Compare with PrizeDesk.sol.
 contract PrizeDeskFixed {
     mapping(string => mapping(string => bool)) public taken;
     mapping(bytes32 => address) public playerOf;

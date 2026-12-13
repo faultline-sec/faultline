@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #022: sponsors fund a prize for a player's handle in an event.
+/// Faultline #022: sponsors fund a prize for a player's handle in an event.
 contract PrizeDesk {
     mapping(string => mapping(string => bool)) public taken;
     mapping(bytes32 => address) public playerOf;

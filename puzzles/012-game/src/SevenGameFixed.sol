@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-/// Bug Hunt #012, reference fix. Compare with SevenGame.sol.
+/// Faultline #012, reference fix. Compare with SevenGame.sol.
 contract SevenGameFixed {
     uint256 public constant TARGET = 7 ether;
     uint256 public deposited;
