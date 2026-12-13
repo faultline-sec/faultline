@@ -1,0 +1,17 @@
+{
+  "id": "T1-03",
+  "tier": 1,
+  "title": "Lost Keys",
+  "difficulty": "easy",
+  "file": "src/RecoverableVault.sol",
+  "fixed": "src/RecoverableVaultFixed.sol",
+  "answer_lines": [
+    7,
+    9,
+    11,
+    15
+  ],
+  "bug_class": "private data stored on-chain",
+  "hint": "Where does the vault keep the code it compares against, and who can see that place?",
+  "explanation": "private only stops other contracts from reading a variable. Contract storage is public: anyone can read slot 1 with eth_getStorageAt (and the deploy transaction's input shows the code too), call recover() with it, become the owner and withdraw. Never put a secret on-chain; store only a hash computed off-chain, and make it single-use, since using the code reveals it (the reference fix does both). Even then, the code sent to recover() can be copied from the mempool, so real recovery schemes use commit-reveal or a guardian signature."
+}

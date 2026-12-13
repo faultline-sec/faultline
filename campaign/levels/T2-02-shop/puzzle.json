@@ -1,0 +1,14 @@
+{
+  "id": "T2-02",
+  "tier": 2,
+  "title": "Token Shop",
+  "difficulty": "medium",
+  "file": "src/TokenShop.sol",
+  "fixed": "src/TokenShopFixed.sol",
+  "answer_lines": [
+    12
+  ],
+  "bug_class": "rounding in the user's favour",
+  "hint": "Try the arithmetic in buy() and sell() with very small amounts.",
+  "explanation": "Integer division rounds down. For amount = 1 (one 10^-18 of a token) the cost is 0.5 wei, which rounds to 0, so tiny purchases are free. Buy 1 unit 2,000 times for nothing, then sell 2,000 units together for 1,000 wei, paid from the shop's reserve. The rule: round every conversion in the protocol's favour, so costs round up and payouts round down. The profit per call is tiny here (and wouldn't cover gas), but the leak grows when the price per smallest unit is lower: a cheaper token, a token with more decimals, or payment in a 6-decimal stablecoin."
+}

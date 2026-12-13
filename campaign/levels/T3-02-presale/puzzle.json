@@ -1,0 +1,25 @@
+{
+  "id": "T3-02",
+  "tier": 3,
+  "title": "Rising Tide",
+  "difficulty": "hard",
+  "file": "src/Presale.sol",
+  "fixed": "src/PresaleFixed.sol",
+  "answer_lines": [
+    28
+  ],
+  "bug_class": "business logic: refund at the current price, not the price paid",
+  "hint": "An early buyer and a late buyer each ask for a refund. What does each get back?",
+  "explanation": "refund() pays price(), which reflects today's sales, not what this buyer paid. Buy the first spot at 0.01 ETH, wait for 20 more buyers, refund and receive 0.03 ETH. The extra comes out of later buyers' money: the last buyer paid 0.030 ETH, but a refund now returns only 0.029 ETH. Each line is safe in isolation, so a scanner sees nothing; the bug is in the economics. Record what each buyer paid and refund exactly that.",
+  "slither_clean": true,
+  "fix_additions": [
+    {
+      "after_line": 11,
+      "reason": "stores what each buyer paid"
+    },
+    {
+      "after_line": 20,
+      "reason": "records what this buyer paid"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "T2-01",
+  "tier": 2,
+  "title": "Ten Percent",
+  "difficulty": "medium",
+  "file": "src/StakingPool.sol",
+  "fixed": "src/StakingPoolFixed.sol",
+  "answer_lines": [
+    25,
+    26,
+    27
+  ],
+  "bug_class": "missing reward checkpoint",
+  "hint": "Rewards depend on how much and how long. Does every way of changing 'how much' keep 'how long' honest?",
+  "explanation": "Rewards are staked x time since lastUpdate. unstake() and claim() settle first, but stake() only sets lastUpdate on the very first stake. Stake 1 wei, wait a year, then stake 100 ETH and claim: the 100 ETH is paid as if it had been staked all year. Every function that changes a user's stake must settle their rewards first (the reference fix calls _settle)."
+}

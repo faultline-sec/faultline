@@ -1,6 +1,7 @@
 [profile.default]
-src = "puzzles"
-test = "puzzles"
+# Daily puzzles live in puzzles/, campaign levels in campaign/levels/.
+src = "."
+test = "."
 out = "out"
 libs = []
 solc_version = "0.8.24"

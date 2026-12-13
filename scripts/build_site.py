@@ -4,6 +4,10 @@
 Only puzzles released up to today (UTC) are included, so unreleased puzzles and
 their answers never reach the public site. Puzzle N is released on START + (N-1) days.
 Answers are stored as salted SHA-256 hashes so the answer isn't readable at a glance.
+
+Campaign levels (campaign/levels/) are permanent, not time-released. Only tiers whose
+access is "free" in campaign/tiers.json are bundled, so a future paid pack never ships
+in this public build.
 """
 import datetime as dt, hashlib, json, os, shutil, sys
 from pathlib import Path
@@ -33,6 +37,31 @@ def released(today):
     return out
 
 
+def hashed(prefix, m, code):
+    salt = hashlib.sha256(f"{prefix}-{m['id']}".encode()).hexdigest()[:16]
+    return salt, [hashlib.sha256(f"{salt}:{l}".encode()).hexdigest() for l in m["answer_lines"]]
+
+
+def campaign():
+    tiers = json.loads((ROOT / "campaign" / "tiers.json").read_text())
+    free = {t["tier"] for t in tiers if t.get("access") == "free"}
+    levels = []
+    for p in sorted((ROOT / "campaign" / "levels").glob("T[0-9]-[0-9][0-9]-*")):
+        m = json.loads((p / "puzzle.json").read_text())
+        if m["tier"] not in free:
+            continue
+        code = (p / m["file"]).read_text()
+        salt, answers = hashed("bughunt-c", m, code)
+        levels.append({
+            "id": m["id"], "tier": m["tier"], "title": m["title"], "difficulty": m["difficulty"],
+            "code": code, "salt": salt, "answers": answers, "hint": m["hint"],
+            "bug_class": m["bug_class"], "explanation": m["explanation"],
+            "slither_clean": bool(m.get("slither_clean")),
+            "proof": f"{REPO}/tree/main/campaign/levels/{p.name}",
+        })
+    return {"tiers": [t for t in tiers if t["tier"] in free], "levels": levels}
+
+
 def main():
     today = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.datetime.now(dt.timezone.utc).date()
     # include tomorrow's puzzle (if already in the repo); the page hides it until 00:00 UTC
@@ -41,10 +70,11 @@ def main():
     shutil.rmtree(site, ignore_errors=True)
     site.mkdir()
     html = (ROOT / "site" / "index.html").read_text()
-    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles}, separators=(",", ":"))
+    camp = campaign()
+    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
     (site / ".nojekyll").write_text("")
-    print(f"built {len(puzzles)} released puzzle(s) for {today}")
+    print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s)")
 
 
 if __name__ == "__main__":

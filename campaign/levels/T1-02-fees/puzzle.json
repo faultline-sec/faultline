@@ -1,0 +1,24 @@
+{
+  "id": "T1-02",
+  "tier": 1,
+  "title": "Fee Collector",
+  "difficulty": "easy",
+  "file": "src/FeeCollector.sol",
+  "fixed": "src/FeeCollectorFixed.sol",
+  "answer_lines": [
+    36
+  ],
+  "bug_class": "missing access control (forgotten modifier)",
+  "hint": "Which functions should only the owner be able to call?",
+  "explanation": "withdrawFees() was meant to be owner-only but has no onlyOwner, and it doesn't even limit the amount to the fees collected. Anyone can call it and take the whole balance, sellers' money included. When a contract has an access modifier, check every sensitive function for it; a forgotten one is one of the most common real-world bugs. The reference fix also tracks the fees collected, so even the owner can't take sellers' money.",
+  "fix_additions": [
+    {
+      "after_line": 8,
+      "reason": "tracks fees separately from sellers' money"
+    },
+    {
+      "after_line": 26,
+      "reason": "counts each fee"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "T3-03",
+  "tier": 3,
+  "title": "Points Mean Prizes",
+  "difficulty": "hard",
+  "file": "src/LoyaltyShop.sol",
+  "fixed": "src/LoyaltyShopFixed.sol",
+  "answer_lines": [
+    21,
+    25,
+    27
+  ],
+  "bug_class": "business logic: a reward that survives its refund",
+  "hint": "Can a customer end up having bought nothing but still have earned something?",
+  "explanation": "buy() awards points, but refund() returns the full price without taking the points back. Buy and refund in a loop: each round costs nothing and earns 0.05 ETH of points, so 20 rounds empty the 1 ETH loyalty fund. Every call is individually correct and there is no reentrancy, overflow or access-control pattern for a scanner to match; the invariant 'points exist only for kept purchases' is what breaks. Undo every side effect of a purchase when it is refunded (in the reference fix, a customer who already cashed out a purchase's points can no longer refund it).",
+  "slither_clean": true
+}

@@ -1,0 +1,8 @@
+[
+  {"tier": 1, "name": "Fundamentals", "rank": "Bug Spotter", "access": "free",
+   "blurb": "The classic exploit classes every auditor has to spot on sight."},
+  {"tier": 2, "name": "Protocol & DeFi Logic", "rank": "Protocol Auditor", "access": "free",
+   "blurb": "Bugs that live between functions: accounting, rounding and state machines."},
+  {"tier": 3, "name": "Beat the Scanner", "rank": "Principal Hunter", "access": "free",
+   "blurb": "Slither reports zero findings on every one of these contracts. Only the business logic gives them away."}
+]

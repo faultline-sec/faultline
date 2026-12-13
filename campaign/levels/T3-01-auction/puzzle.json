@@ -1,0 +1,18 @@
+{
+  "id": "T3-01",
+  "tier": 3,
+  "title": "Going, Going, Gone",
+  "difficulty": "hard",
+  "file": "src/Auction.sol",
+  "fixed": "src/AuctionFixed.sol",
+  "answer_lines": [
+    20,
+    21,
+    30,
+    31
+  ],
+  "bug_class": "business logic: the winning bid can be withdrawn",
+  "hint": "Follow the leader's deposit from their bid to close().",
+  "explanation": "withdraw() lets anyone take their deposit back, including the current leader. The leader keeps leader and leadingBid after withdrawing, so close() pays the seller leadingBid out of the other bidders' deposits, and the thief wins for free while an outbid bidder can no longer withdraw. Nothing here matches a scanner pattern: every call is safe on its own and only the rules of the auction are broken. Lock the leader's deposit until close(), as the reference fix does.",
+  "slither_clean": true
+}

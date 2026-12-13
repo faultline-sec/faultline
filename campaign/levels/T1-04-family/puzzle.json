@@ -1,0 +1,14 @@
+{
+  "id": "T1-04",
+  "tier": 1,
+  "title": "Family Wallet",
+  "difficulty": "easy",
+  "file": "src/FamilyWallet.sol",
+  "fixed": "src/FamilyWalletFixed.sol",
+  "answer_lines": [
+    15
+  ],
+  "bug_class": "tx.origin authentication",
+  "hint": "Picture the owner calling some other contract that then calls send(). Which identity does the check see?",
+  "explanation": "tx.origin is the account that started the whole transaction, not the immediate caller. If the owner is tricked into calling any malicious contract (a fake airdrop, say), that contract can call send() and the check still passes, because tx.origin is still the owner. Authenticate with msg.sender."
+}

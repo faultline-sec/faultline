@@ -1,0 +1,15 @@
+{
+  "id": "T2-03",
+  "tier": 2,
+  "title": "Safe Hands",
+  "difficulty": "medium",
+  "file": "src/Escrow.sol",
+  "fixed": "src/EscrowFixed.sol",
+  "answer_lines": [
+    25,
+    32
+  ],
+  "bug_class": "state machine gap (a deal can settle twice)",
+  "hint": "List every way a deal can end. What stops one after another has happened?",
+  "explanation": "release() checks that the deal wasn't released, and refund() checks that it wasn't refunded, but neither checks the other. A buyer can release the money to a seller address they control, wait for the deadline, then refund it too. The deal pays out twice, and the second payout comes from other buyers' deposits. A deal needs one status that each settlement checks and sets (open, then released or refunded)."
+}

@@ -10,8 +10,11 @@ A puzzle passes only if ALL checks pass:
      and that normal behaviour works on BOTH.
   4. Slither: the fixed version has no high/medium findings, and every high/medium
      finding on the vulnerable version sits on an answer line (no second bug).
+  5. Campaign "Beat the Scanner" levels (slither_clean: true): Slither reports NO
+     high, medium or low finding on the vulnerable contract, so the bug can only be
+     found by reasoning about the business logic.
 
-Usage: python3 scripts/verify.py [puzzle_dir ...]   (default: all puzzles)
+Usage: python3 scripts/verify.py [puzzle_dir ...]   (default: all daily puzzles and campaign levels)
 Env: SOLC=/path/to/solc to use a local compiler binary.
 """
 import difflib, json, os, re, subprocess, sys
@@ -79,7 +82,7 @@ def check_diff(p, meta):
 
 
 def check_tests(p):
-    cmd = ["forge", "test", "--match-path", f"puzzles/{p.name}/test/*"]
+    cmd = ["forge", "test", "--match-path", f"{p.relative_to(ROOT)}/test/*"]
     if SOLC:
         cmd += ["--use", SOLC]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -94,8 +97,10 @@ def check_tests(p):
     return True
 
 
-def slither(path):
-    cmd = ["slither", str(path), "--compile-force-framework", "solc", "--json", "-", "--exclude-informational", "--exclude-low", "--exclude-optimization"]
+def slither(path, include_low=False):
+    cmd = ["slither", str(path), "--compile-force-framework", "solc", "--json", "-", "--exclude-informational", "--exclude-optimization"]
+    if not include_low:
+        cmd.append("--exclude-low")
     if SOLC:
         cmd += ["--solc", SOLC]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
@@ -121,6 +126,13 @@ def check_slither(p, meta):
         return fail(p, f"slither error: {e}")
     if fixed:
         return fail(p, f"fixed version still has findings: {[(c, i) for c, i, _ in fixed]}")
+    if meta.get("slither_clean"):
+        try:
+            noisy = slither(p / meta["file"], include_low=True)
+        except Exception as e:
+            return fail(p, f"slither error: {e}")
+        if noisy:
+            return fail(p, f"slither_clean level, but Slither reports: {[(c, i, sorted(l)) for c, i, l in noisy]}")
     ans = set(meta["answer_lines"])
     for check, impact, lines in vuln:
         if not (lines & ans):
@@ -129,13 +141,15 @@ def check_slither(p, meta):
 
 
 def main():
-    dirs = [Path(d) for d in sys.argv[1:]] or sorted((ROOT / "puzzles").glob("[0-9][0-9][0-9]-*"))
+    dirs = [Path(d) for d in sys.argv[1:]] or (sorted((ROOT / "puzzles").glob("[0-9][0-9][0-9]-*"))
+                                               + sorted((ROOT / "campaign" / "levels").glob("T[0-9]-[0-9][0-9]-*")))
     ok_all = True
     for p in dirs:
         p = p.resolve()
         meta = json.loads((p / "puzzle.json").read_text())
         ok = check_meta(p, meta) and check_diff(p, meta) and check_tests(p) and check_slither(p, meta)
-        print(f"{'PASS' if ok else 'FAIL'} {p.name}: {meta.get('title')}")
+        tag = " [slither: 0 findings]" if ok and meta.get("slither_clean") else ""
+        print(f"{'PASS' if ok else 'FAIL'} {p.name}: {meta.get('title')}{tag}")
         ok_all &= ok
     sys.exit(0 if ok_all else 1)
 

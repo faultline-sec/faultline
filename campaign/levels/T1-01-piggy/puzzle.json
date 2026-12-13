@@ -1,0 +1,15 @@
+{
+  "id": "T1-01",
+  "tier": 1,
+  "title": "Piggy Bank",
+  "difficulty": "easy",
+  "file": "src/PiggyBank.sol",
+  "fixed": "src/PiggyBankFixed.sol",
+  "answer_lines": [
+    15,
+    17
+  ],
+  "bug_class": "reentrancy",
+  "hint": "What can the receiver do while the ETH is still on its way?",
+  "explanation": "The contract sends the ETH before it zeroes the balance. A contract receiving the ETH can call withdraw() again from its receive() function, and the balance still shows the full amount, so it is paid again and again until the bank is empty. Update state before making external calls (checks-effects-interactions), and add a reentrancy guard when in doubt."
+}

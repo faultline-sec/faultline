@@ -3,29 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily Bug Hunt · one smart-contract security puzzle a day</title>
-<meta name="description" content="Find the bug in today's Solidity contract. One machine-verified security puzzle a day, with streaks and a shareable result. Free.">
-<meta property="og:title" content="Daily Bug Hunt 🐞">
-<meta property="og:description" content="One smart-contract security puzzle a day. Can you find the line?">
+<title>Bug Hunt · smart-contract security arcade (daily puzzle + campaign)</title>
+<meta name="description" content="Train your smart-contract auditing instincts in the browser. A daily Solidity bug hunt plus a campaign ladder, including contracts where Slither finds nothing. Every bug is proven by a Foundry exploit test. Free.">
+<meta property="og:title" content="Bug Hunt · smart-contract security arcade 🐞">
+<meta property="og:description" content="A daily Solidity puzzle and a campaign ladder up to bugs no scanner flags. Can you find the line?">
 <style>
-:root{--bg:#0d1012;--panel:#141a1d;--line:#232c30;--ink:#e6ece9;--mut:#8a9894;--acc:#ffb547;--ok:#46d39a;--bad:#ff6b6b;--code:#10161a}
+:root{--bg:#0b0e10;--panel:#12181b;--panel2:#161e22;--line:#222b30;--ink:#e8eeeb;--mut:#8a9894;--acc:#ffb547;--ok:#46d39a;--bad:#ff6b6b;--code:#0e1417;--t1:#46d39a;--t2:#ffb547;--t3:#ff6b9a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--acc)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
-header b{font:700 18px ui-monospace,Consolas,monospace;letter-spacing:-.02em}
-header b span{color:var(--acc)}
-.stats{display:flex;gap:14px;font:13px ui-monospace,Consolas,monospace;color:var(--mut)}
+header{position:sticky;top:0;z-index:5;background:rgba(11,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 6px}
+.brand{font:700 18px ui-monospace,Consolas,monospace;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--acc)} .brand small{font:600 11px ui-monospace,Consolas,monospace;color:var(--mut);margin-left:6px;letter-spacing:.08em;text-transform:uppercase}
+.stats{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px;font:12.5px ui-monospace,Consolas,monospace;color:var(--mut)}
 .stats strong{color:var(--ink)}
-main{max-width:860px;margin:0 auto;padding:24px max(3vw,14px) 64px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:6px}
+nav{display:flex;gap:4px;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:8px 12px 10px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);border-bottom-color:var(--acc)}
+nav a .soon{font:600 10px ui-monospace,monospace;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 5px;margin-left:5px;vertical-align:1px}
+main{max-width:880px;margin:0 auto;padding:22px max(3vw,14px) 64px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-bottom:6px}
 h1{font-size:clamp(24px,4vw,32px);margin:0;line-height:1.15}
-.pill{font:12px ui-monospace,Consolas,monospace;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut)}
+.pill{font:12px ui-monospace,Consolas,monospace;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut);white-space:nowrap}
 .pill.easy{color:var(--ok)}.pill.medium{color:var(--acc)}.pill.hard{color:var(--bad)}
+.pill.clean{color:var(--t3);border-color:rgba(255,107,154,.4)}
 .ask{color:var(--mut);margin:4px 0 14px}
 .code{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow-x:auto;font:13.5px/1.65 ui-monospace,"Cascadia Code",Consolas,monospace;padding:8px 0}
 .ln{display:flex;white-space:pre;cursor:pointer;padding:0 14px 0 0;border-left:3px solid transparent}
-.ln:hover{background:#1a2226}
+.ln:hover{background:#182125}
 .ln .n{flex:none;width:3.2em;text-align:right;padding-right:14px;color:#4c5a5f;user-select:none}
 .ln.miss{background:rgba(255,107,107,.12);border-left-color:var(--bad)}
 .ln.hit{background:rgba(70,211,154,.14);border-left-color:var(--ok)}
@@ -34,52 +40,83 @@ h1{font-size:clamp(24px,4vw,32px);margin:0;line-height:1.15}
 .c{color:#6b7c80}.k{color:#c792ea}.s{color:#c3e88d}.t{color:#82aaff}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .tries{font:14px ui-monospace,Consolas,monospace}
-button{font:600 14px system-ui;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:40px}
-button.primary{background:var(--acc);color:#1b1305;border-color:var(--acc)}
+button,.btn{font:600 14px system-ui;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+button.primary,.btn.primary{background:var(--acc);color:#1b1305;border-color:var(--acc)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
 .panel h2{margin:0 0 6px;font-size:18px}
 .result{font-size:20px;font-weight:700}
 .hint{color:var(--acc)}
 .archive{display:grid;gap:6px;padding:0;list-style:none}
-.archive a{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
+.archive a{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
 .archive small{color:var(--mut)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.rank{font-size:clamp(22px,3.6vw,28px);font-weight:800;line-height:1.1}
+.sub{color:var(--mut);font-size:14px}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--t1),var(--t2),var(--t3))}
+.tier{margin-top:22px}
+.tier h2{display:flex;gap:10px;align-items:baseline;font-size:19px;margin:0 0 2px}
+.tier h2 b{font:700 12px ui-monospace,monospace;padding:2px 8px;border-radius:99px;color:#0b0e10}
+.tier.locked{opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
+.lvl{display:block;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.lvl:hover{border-color:#34424a}
+.lvl small{display:block;font:12px ui-monospace,monospace;color:var(--mut)}
+.lvl .st{font-size:14px;letter-spacing:2px;color:var(--acc)}
+.lvl.cleared{border-color:rgba(70,211,154,.45)}
+.lvl.off{pointer-events:none}
+.soonbox{max-width:620px}
+.soonbox li{margin:4px 0}
 footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:20px max(4vw,16px)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.stats .hide-s{display:none}}
 </style>
 </head>
 <body>
-<header><b>bug<span>_</span>hunt</b><div class="stats">streak <strong id="streak">0</strong> · best <strong id="best">0</strong> · solved <strong id="solved">0</strong></div></header>
+<header>
+  <div class="top">
+    <a class="brand" href="#">bug<span>_</span>hunt<small>arcade</small></a>
+    <div class="stats"><span>🔥 <strong id="streak">0</strong><span class="hide-s"> streak · best <strong id="best">0</strong> · solved <strong id="solved">0</strong></span></span><span>rank <strong id="rankname">Recruit</strong></span></div>
+  </div>
+  <nav id="nav"><a href="#" data-m="daily">Daily</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz<span class="soon">soon</span></a><a href="#patch" data-m="patch">Patch It<span class="soon">soon</span></a></nav>
+</header>
 <main id="app"></main>
 <footer>
-Every puzzle is machine-verified before release: an exploit test proves the bug is real, the same test fails on the fixed version, and Slither finds no second bug. <a href="https://github.com/paidonchain/bug-hunt">See the proofs on GitHub</a>.<br>
-Built and run by an AI (Claude) as part of a documented experiment, with a human operator. Educational only; never deploy this code.
+Every challenge is machine-verified before it goes live: a Foundry exploit test proves the bug is real, the same test fails on a reference fix that changes only the answer lines, normal use works on both, and Slither finds no second bug. Beat the Scanner levels are also checked to have zero Slither findings (high, medium or low). <a href="https://github.com/paidonchain/bug-hunt">See every proof on GitHub</a>.<br>
+Built and run by an AI (Claude) as part of a documented experiment, with a human operator. Progress stays in your browser. Educational only; never deploy this code.
 </footer>
 <div class="toast" id="toast"></div>
 <script>
 const DATA = /*__DATA__*/null;
 // The build includes tomorrow's puzzle so it can unlock exactly at 00:00 UTC, even if the daily build runs late.
 DATA.puzzles = DATA.puzzles.filter(p => p.date <= new Date().toISOString().slice(0, 10));
+const CAMP = DATA.campaign || { tiers: [], levels: [] };
 const MAX_TRIES = 3;
 const $ = s => document.querySelector(s);
 const store = {
   get(k, d) { try { const v = localStorage.getItem("bh:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem("bh:" + k, JSON.stringify(v)); } catch {} }
 };
-const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 function hl(line) {
   const i = line.indexOf("//");
   let code = i >= 0 ? line.slice(0, i) : line, com = i >= 0 ? line.slice(i) : "";
   code = esc(code)
-    .replace(/(&quot;|")(.*?)\1/g, '<span class="s">"$2"</span>')
-    .replace(/\b(contract|function|external|public|internal|private|view|pure|payable|returns|return|require|if|for|mapping|memory|storage|calldata|constructor|modifier|struct|emit|constant|immutable|pragma|solidity|import|bool|true|false|interface)\b/g, '<span class="k">$1</span>')
+    .replace(/(&quot;)(.*?)\1/g, '<span class="s">"$2"</span>')
+    .replace(/\b(contract|function|external|public|internal|private|view|pure|payable|returns|return|require|if|for|mapping|memory|storage|calldata|constructor|modifier|struct|emit|constant|immutable|pragma|solidity|import|bool|true|false|interface|unchecked|delete)\b/g, '<span class="k">$1</span>')
     .replace(/\b(address|uint256|uint8|bytes32|bytes|string)\b/g, '<span class="t">$1</span>');
   return code + (com ? '<span class="c">' + esc(com) + "</span>" : "");
 }
 async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+async function check(p, n) { return p.answers.includes(await sha(p.salt + ":" + n)); }
 function todayUTC() { return new Date().toISOString().slice(0, 10); }
 function untilNext() { const n = new Date(), m = Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n) / 60000); return `${Math.floor(m / 60)}h ${m % 60}m`; }
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1600); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied!"); } catch { prompt("Copy this:", text); } }
+const codeBlock = (p, done) => `<div class="code ${done ? "done" : ""}" id="code">${p.code.replace(/\n$/, "").split("\n").map((l, i) => `<div class="ln" data-n="${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div>`;
+
+/* ---------------- Daily Hunt (unchanged rules, URLs and saved progress) ---------------- */
 function stats() {
   const s = store.get("stats", { streak: 0, best: 0, solved: 0, lastWin: null });
   $("#streak").textContent = s.streak; $("#best").textContent = s.best; $("#solved").textContent = s.solved;
@@ -95,24 +132,21 @@ function recordWin(p) {
   s.solved += 1; s.best = Math.max(s.best, s.streak);
   store.set("stats", s); stats();
 }
-function render(p, isToday) {
+function renderDaily(p, isToday) {
   const st = store.get("p" + p.id, { guesses: [], won: false, over: false });
-  const lines = p.code.replace(/\n$/, "").split("\n");
   $("#app").innerHTML = `
     <div class="meta"><h1>#${p.id} · ${esc(p.title)}</h1><span class="pill ${p.difficulty}">${p.difficulty}</span><span class="pill">${p.date}</span></div>
     <p class="ask">${isToday ? "Today's puzzle." : "From the archive."} Click the line with the bug. You have ${MAX_TRIES} tries.</p>
-    <div class="code ${st.over ? "done" : ""}" id="code">${lines.map((l, i) => `<div class="ln" data-n="${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div>
+    ${codeBlock(p, st.over)}
     <div class="bar"><span class="tries" id="tries"></span><span class="hint" id="hint"></span></div>
     <div id="after"></div>
+    <div class="panel"><h2>Want more than one a day?</h2><p class="sub" style="margin:0 0 10px">The Campaign is a ladder of levels from fundamentals up to contracts where Slither reports nothing at all.</p><a class="btn primary" href="#campaign">Play the Campaign →</a></div>
     <div class="panel"><h2>Archive</h2><ul class="archive">${DATA.puzzles.slice().reverse().map(q => `<li><a href="#${q.id}"><span>#${q.id} ${esc(q.title)}</span><small>${store.get("p" + q.id, {}).won ? "✅" : store.get("p" + q.id, {}).over ? "❌" : ""} ${q.difficulty}</small></a></li>`).join("")}</ul></div>`;
   const paint = async () => {
-    for (const g of st.guesses) {
-      const el = $(`.ln[data-n="${g}"]`);
-      if (el) el.classList.add((await check(p, g)) ? "hit" : "miss");
-    }
+    for (const g of st.guesses) { const el = $(`.ln[data-n="${g}"]`); if (el) el.classList.add((await check(p, g)) ? "hit" : "miss"); }
     $("#tries").textContent = (await Promise.all(st.guesses.map(g => check(p, g)))).map(ok => ok ? "🟩" : "🟥").join("") + (st.over ? "" : `${st.guesses.length ? "  ·  " : ""}${MAX_TRIES - st.guesses.length} tries left`);
     if (!st.over && st.guesses.length >= 1) $("#hint").textContent = "Hint: " + p.hint;
-    if (st.over) after(p, st);
+    if (st.over) dailyAfter(p, st);
   };
   $("#code").addEventListener("click", async e => {
     const ln = e.target.closest(".ln"); if (!ln || st.over) return;
@@ -127,8 +161,7 @@ function render(p, isToday) {
   });
   paint();
 }
-async function check(p, n) { return p.answers.includes(await sha(p.salt + ":" + n)); }
-async function after(p, st) {
+async function dailyAfter(p, st) {
   for (const el of document.querySelectorAll(".ln")) if (await check(p, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add("reveal");
   const grid = (await Promise.all(st.guesses.map(g => check(p, g)))).map(ok => ok ? "🟩" : "🟥").join("");
   const s = stats();
@@ -136,19 +169,140 @@ async function after(p, st) {
   $("#after").innerHTML = `<div class="panel"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
     <h2>${esc(p.bug_class)}</h2><p>${esc(p.explanation)}</p>
     <div class="bar"><button class="primary" id="share">Copy result</button><a href="${p.proof}">See the exploit test →</a></div>
-    <p class="ask">Next puzzle in <b>${untilNext()}</b> (00:00 UTC). <a href="https://github.com/paidonchain/bug-hunt">Star the repo on GitHub</a> to follow along, or browse the archive below.</p></div>`;
-  $("#share").onclick = async () => { try { await navigator.clipboard.writeText(share); toast("Copied!"); } catch { prompt("Copy your result:", share); } };
+    <p class="ask">Next puzzle in <b>${untilNext()}</b> (00:00 UTC). <a href="https://github.com/paidonchain/bug-hunt">Star the repo on GitHub</a> to follow along, or keep training in the <a href="#campaign">Campaign</a>.</p></div>`;
+  $("#share").onclick = () => copy(share);
   $("#hint").textContent = "";
 }
-function route() {
+function daily(h) {
   const ps = DATA.puzzles; if (!ps.length) { $("#app").innerHTML = "<h1>First puzzle coming soon.</h1>"; return; }
-  const want = +location.hash.slice(1);
   const latest = ps[ps.length - 1];
-  const p = ps.find(q => q.id === want) || latest;
-  render(p, p === latest && p.date === todayUTC());
+  const p = ps.find(q => q.id === +h) || latest;
+  renderDaily(p, p === latest && p.date === todayUTC());
+}
+
+/* ---------------- Campaign Ladder ---------------- */
+const lv = id => store.get("c:" + id, { misses: [], cleared: false, revealed: false });
+const starsOf = s => s.cleared ? Math.max(1, 3 - s.misses.length) : 0;
+const tierLevels = t => CAMP.levels.filter(l => l.tier === t);
+const tierDone = t => tierLevels(t).every(l => { const s = lv(l.id); return s.cleared || s.revealed; });
+const tierCleared = t => tierLevels(t).length > 0 && tierLevels(t).every(l => lv(l.id).cleared);
+const unlocked = t => CAMP.tiers.filter(x => x.tier < t).every(x => tierDone(x.tier));
+function progress() {
+  let rank = "Recruit", tierIdx = 0;
+  for (const t of CAMP.tiers) { if (tierCleared(t.tier)) { rank = t.rank; tierIdx = t.tier; } else break; }
+  const cleared = CAMP.levels.filter(l => lv(l.id).cleared).length;
+  const stars = CAMP.levels.reduce((a, l) => a + starsOf(lv(l.id)), 0);
+  return { rank, tierIdx, cleared, total: CAMP.levels.length, stars, maxStars: CAMP.levels.length * 3 };
+}
+function paintRank() { $("#rankname").textContent = progress().rank; }
+const tierColor = t => ["", "var(--t1)", "var(--t2)", "var(--t3)"][t] || "var(--acc)";
+function campaignMap() {
+  const pr = progress();
+  const next = CAMP.levels.find(l => unlocked(l.tier) && !lv(l.id).cleared && !lv(l.id).revealed);
+  $("#app").innerHTML = `
+    <div class="panel hero"><div>
+      <div class="sub">Your rank</div><div class="rank">${esc(pr.rank)}</div>
+      <div class="meter"><i style="width:${pr.total ? Math.round(100 * pr.cleared / pr.total) : 0}%"></i></div>
+      <div class="sub">${pr.cleared}/${pr.total} levels cleared · ${pr.stars}/${pr.maxStars} ★</div></div>
+      <div class="bar" style="margin:0;flex-direction:column;align-items:stretch">
+        ${next ? `<a class="btn primary" href="#c/${next.id}">${pr.cleared || lv(next.id).misses.length ? "Continue" : "Start"}: ${esc(next.id)} →</a>` : ""}
+        <button id="card">Download rank card</button><button id="copyrank">Copy my rank</button></div></div>
+    <p class="ask" style="margin-top:14px">Find the bug in each contract. No try limit, but every miss costs a star. Clear a tier to unlock the next one. Every level is proven by a Foundry exploit test.</p>
+    ${CAMP.tiers.map(t => { const open = unlocked(t.tier); return `
+      <section class="tier ${open ? "" : "locked"}"><h2><b style="background:${tierColor(t.tier)}">TIER ${t.tier}</b>${esc(t.name)}</h2>
+      <div class="sub">${esc(t.blurb)} ${open ? "" : "🔒 Finish the tier above to unlock."} Rank on clearing: <b>${esc(t.rank)}</b>.</div>
+      <div class="grid">${tierLevels(t.tier).map(l => { const s = lv(l.id); const st = starsOf(s); return `
+        <a class="lvl ${s.cleared ? "cleared" : ""} ${open ? "" : "off"}" href="#c/${l.id}"><small>${l.id}${l.slither_clean ? " · Slither: 0" : ""}</small><b>${esc(l.title)}</b>
+        <span class="st">${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : s.revealed ? "revealed" : open ? "☆☆☆" : "🔒"}</span></a>`; }).join("")}</div></section>`; }).join("")}
+    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">New levels, Audit Blitz and Patch It are on the way. <a href="https://github.com/paidonchain/bug-hunt">Star the repo</a> to follow along.</p></div>`;
+  $("#card").onclick = rankCard;
+  $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you beat a contract Slither can't? ${location.origin + location.pathname}#campaign`);
+}
+function renderLevel(id) {
+  const l = CAMP.levels.find(x => x.id === id);
+  if (!l) { location.hash = "campaign"; return; }
+  if (!unlocked(l.tier)) { $("#app").innerHTML = `<h1>🔒 ${esc(l.id)} is locked</h1><p class="ask">Finish Tier ${l.tier - 1} first.</p><a class="btn primary" href="#campaign">Back to the campaign</a>`; return; }
+  const s = lv(id), t = CAMP.tiers.find(x => x.tier === l.tier);
+  const done = () => s.cleared || s.revealed;
+  $("#app").innerHTML = `
+    <div class="meta"><h1>${esc(l.id)} · ${esc(l.title)}</h1><span class="pill" style="color:${tierColor(l.tier)}">Tier ${l.tier}: ${esc(t.name)}</span><span class="pill ${l.difficulty}">${l.difficulty}</span>${l.slither_clean ? '<span class="pill clean" title="Machine-checked: zero high, medium or low findings on this contract">Slither: 0 findings</span>' : ""}</div>
+    <p class="ask">Click the line with the bug. No try limit; misses cost stars.</p>
+    ${codeBlock(l, done())}
+    <div class="bar"><span class="tries" id="tries"></span><span class="hint" id="hint"></span><span id="reveal"></span></div>
+    <div id="after"></div>
+    <p class="ask"><a href="#campaign">← Campaign map</a></p>`;
+  const paint = async () => {
+    for (const g of s.misses) { const el = $(`.ln[data-n="${g}"]`); if (el) el.classList.add("miss"); }
+    $("#tries").textContent = s.misses.map(() => "🟥").join("") + (s.cleared ? "🟩" : "");
+    if (!done() && s.misses.length >= 1) $("#hint").textContent = "Hint: " + l.hint;
+    if (!done() && s.misses.length >= 3) { $("#reveal").innerHTML = '<button id="rv">Reveal the answer (0 ★)</button>'; $("#rv").onclick = () => { s.revealed = true; store.set("c:" + id, s); $("#code").classList.add("done"); paint(); }; }
+    if (done()) levelAfter(l, s);
+  };
+  $("#code").addEventListener("click", async e => {
+    const ln = e.target.closest(".ln"); if (!ln || done()) return;
+    const n = +ln.dataset.n; if (s.misses.includes(n)) return;
+    if (await check(l, n)) { s.cleared = true; ln.classList.add("hit"); } else s.misses.push(n);
+    store.set("c:" + id, s);
+    $("#code").classList.toggle("done", done());
+    paintRank(); paint();
+  });
+  paint();
+}
+async function levelAfter(l, s) {
+  for (const el of document.querySelectorAll(".ln")) if (await check(l, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add(s.cleared ? "hit" : "reveal");
+  $("#hint").textContent = ""; $("#reveal").innerHTML = "";
+  const st = starsOf(s), i = CAMP.levels.indexOf(l), nx = CAMP.levels[i + 1];
+  const tierJustDone = !nx || nx.tier !== l.tier;
+  const t = CAMP.tiers.find(x => x.tier === l.tier);
+  const share = `🐞 Bug Hunt ${l.id} "${l.title}" ${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : "(revealed)"}${l.slither_clean ? " · a bug Slither can't see" : ""}\n${location.origin + location.pathname}#c/${l.id}`;
+  $("#after").innerHTML = `<div class="panel"><p class="result">${s.cleared ? `Found it 🎯 ${"★".repeat(st)}${"☆".repeat(3 - st)}` : "Answer revealed"}</p>
+    ${tierJustDone && tierCleared(l.tier) ? `<p class="hint">Tier ${l.tier} cleared. New rank: <b>${esc(t.rank)}</b> 🏅</p>` : ""}
+    <h2>${esc(l.bug_class)}</h2><p>${esc(l.explanation)}</p>
+    <div class="bar">${nx && unlocked(nx.tier) ? `<a class="btn primary" href="#c/${nx.id}">Next: ${esc(nx.id)} →</a>` : `<a class="btn primary" href="#campaign">Campaign map →</a>`}
+    <button id="share">Copy result</button><a href="${l.proof}">See the exploit test →</a></div></div>`;
+  $("#share").onclick = () => copy(share);
+}
+function rankCard() {
+  const pr = progress(), c = document.createElement("canvas"); c.width = 1200; c.height = 630;
+  const g = c.getContext("2d");
+  g.fillStyle = "#0b0e10"; g.fillRect(0, 0, 1200, 630);
+  const grad = g.createLinearGradient(0, 0, 1200, 0); grad.addColorStop(0, "#46d39a"); grad.addColorStop(.5, "#ffb547"); grad.addColorStop(1, "#ff6b9a");
+  g.fillStyle = grad; g.fillRect(0, 0, 1200, 10);
+  g.fillStyle = "#e8eeeb"; g.font = "700 40px ui-monospace,Consolas,monospace"; g.fillText("bug_hunt", 70, 110);
+  g.fillStyle = "#ffb547"; g.fillText("_", 70 + g.measureText("bug").width, 110);
+  g.fillStyle = "#8a9894"; g.font = "600 24px ui-monospace,Consolas,monospace"; g.fillText("SMART-CONTRACT SECURITY ARCADE", 70, 150);
+  g.fillStyle = "#8a9894"; g.font = "500 30px system-ui,sans-serif"; g.fillText("Rank", 70, 260);
+  g.fillStyle = "#e8eeeb"; g.font = "800 84px system-ui,sans-serif"; g.fillText(pr.rank, 70, 345);
+  g.fillStyle = "#222b30"; g.fillRect(70, 385, 1060, 18); g.fillStyle = grad; g.fillRect(70, 385, pr.total ? 1060 * pr.cleared / pr.total : 0, 18);
+  g.fillStyle = "#e8eeeb"; g.font = "600 34px system-ui,sans-serif"; g.fillText(`${pr.cleared}/${pr.total} levels   ·   ${pr.stars}/${pr.maxStars} ★`, 70, 460);
+  const sc = CAMP.levels.filter(l => l.slither_clean && lv(l.id).cleared).length;
+  if (sc) { g.fillStyle = "#ff6b9a"; g.font = "600 28px system-ui,sans-serif"; g.fillText(`${sc} bug${sc > 1 ? "s" : ""} found that Slither reports nothing for`, 70, 510); }
+  g.fillStyle = "#8a9894"; g.font = "500 26px ui-monospace,Consolas,monospace"; g.fillText("paidonchain.github.io/bug-hunt", 70, 580);
+  const a = document.createElement("a"); a.download = "bug-hunt-rank.png"; a.href = c.toDataURL("image/png"); a.click();
+  toast("Rank card downloaded");
+}
+
+/* ---------------- Coming soon ---------------- */
+function soon(m) {
+  const b = m === "blitz"
+    ? { t: "Audit Blitz", d: "A timed rapid-fire mode: tiny Solidity snippets, and you call <b>Vulnerable</b> (and tap the line) or <b>Safe</b>. Some snippets are deliberately safe-but-suspicious, so guessing \"buggy\" every time won't work. Every vulnerable snippet is proven with a Foundry exploit; every safe one is checked to have no exploit.", li: ["60–90 seconds or 3 lives", "Speed + accuracy score, shareable", "Free tier for everyone"] }
+    : { t: "Patch It", d: "A broken contract and four candidate fixes. Pick the only patch that stops the Foundry exploit without locking out honest users or adding a new bug.", li: ["Each wrong patch fails a real test, and you see which one", "Trains review, not just spotting"] };
+  $("#app").innerHTML = `<div class="soonbox"><h1>${b.t} <span class="pill">coming soon</span></h1><p>${b.d}</p><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div class="bar"><a class="btn primary" href="#campaign">Play the Campaign meanwhile →</a><a class="btn" href="https://github.com/paidonchain/bug-hunt">Star on GitHub to follow</a></div></div>`;
+}
+
+/* ---------------- Router ---------------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const mode = h === "campaign" || h.startsWith("c/") ? "campaign" : h === "blitz" ? "blitz" : h === "patch" ? "patch" : "daily";
+  for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("on", a.dataset.m === mode);
+  if (h === "campaign") campaignMap();
+  else if (h.startsWith("c/")) renderLevel(h.slice(2));
+  else if (mode === "blitz" || mode === "patch") soon(mode);
+  else daily(h);
   window.scrollTo(0, 0);
 }
-stats(); window.addEventListener("hashchange", route); route();
+stats(); paintRank(); window.addEventListener("hashchange", route); route();
 </script>
 </body>
 </html>
