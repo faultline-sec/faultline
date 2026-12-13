@@ -11,6 +11,15 @@ One static GitHub Pages site, several game modes, one verification engine. Writt
 | Audit Blitz | next | `#blitz` | planned: `blitz/snippets/*` (vulnerable + verified-safe snippets) |
 | Patch It | later | `#patch` | planned: `patch/*` (one broken contract, 3-4 candidate fixes, each run against the exploit) |
 
+## Front end (redesigned 2026-12-13)
+
+- `site/index.html`: all markup, styles and game logic in one file. Routes: `#` home, `#daily` today's puzzle, `#<n>` archive, `#campaign`, `#c/<id>`, `#blitz`, `#patch`.
+- `site/src/scene.js`: source of the 3D layer (the vault on the home page and the tier emblems). It is bundled with three.js into `site/assets/arcade3d.js`:
+  `npm i three esbuild && npx esbuild site/src/scene.js --bundle --minify --format=esm --outfile=site/assets/arcade3d.js`
+  Rebuild and commit the bundle whenever `scene.js` changes; CI does not build it.
+- `site/assets/`: the 3D bundle, self-hosted fonts (Space Grotesk, JetBrains Mono), the social preview image and third-party licences. `scripts/build_site.py` copies this folder to `_site/assets`.
+- Rules the design keeps: system cursor, no background particles, a flat high-contrast code panel, 3D loaded lazily and paused off-screen, SVG fallback without WebGL, and `prefers-reduced-motion` respected. Saved progress keys (`bh:*`) must never change.
+
 ## Keeping the daily drip safe
 
 - Daily puzzles still come only from `paidonchain/bug-hunt-bank` via `scripts/release.py`, which copies `puzzles/` and nothing else. The 4-day window is unchanged.
@@ -47,7 +56,7 @@ A tier with `"access": "pass"` is never bundled into the public build. When ther
 
 ## Roadmap
 
-1. Phase 1 (shipped 2026-12-13): arcade shell, Campaign v1 (4 + 3 + 3 levels), CI for both, rank cards.
+1. Phase 1 (shipped 2026-12-13): arcade shell, Campaign v1 (4 + 3 + 3 levels), CI for both, rank cards. Same day: full visual redesign (home page with 3D vault, 3D tier emblems, game-feel animations, new share cards).
 2. Grow the campaign steadily (target 6+ levels per tier), each verified and independently reviewed.
 3. Audit Blitz: a snippet format, verified "safe" snippets (no exploit, Slither-clean), a timer and lives, a share card.
 4. Patch It: candidate fixes run against the exploit and normal-use tests in CI.

@@ -3,97 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bug Hunt · smart-contract security arcade (daily puzzle + campaign)</title>
-<meta name="description" content="Train your smart-contract auditing instincts in the browser. A daily Solidity bug hunt plus a campaign ladder, including contracts where Slither finds nothing. Every bug is proven by a Foundry exploit test. Free.">
-<meta property="og:title" content="Bug Hunt · smart-contract security arcade 🐞">
-<meta property="og:description" content="A daily Solidity puzzle and a campaign ladder up to bugs no scanner flags. Can you find the line?">
+<title>Bug Hunt · the smart-contract security arcade</title>
+<meta name="description" content="Train the auditing instincts scanners don't have. A daily Solidity bug hunt and a campaign ladder up to contracts where Slither finds nothing. Every bug is proven by a Foundry exploit test. Free, in your browser.">
+<meta property="og:title" content="Bug Hunt · the smart-contract security arcade">
+<meta property="og:description" content="Find the bug the scanner can't. A daily Solidity puzzle and a campaign ladder, every bug proven by an exploit test.">
+<meta property="og:image" content="https://paidonchain.github.io/bug-hunt/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06080a">
+<link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#0b0e10;--panel:#12181b;--panel2:#161e22;--line:#222b30;--ink:#e8eeeb;--mut:#8a9894;--acc:#ffb547;--ok:#46d39a;--bad:#ff6b6b;--code:#0e1417;--t1:#46d39a;--t2:#ffb547;--t3:#ff6b9a}
+@font-face{font-family:"Space Grotesk";src:url(assets/space-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(assets/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#06080a;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;--code:#080b0d;--hh:92px;
+--disp:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--disp);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(900px 500px at 80% -10%,rgba(255,181,71,.09),transparent 60%),
+ radial-gradient(700px 500px at 0% 30%,rgba(90,209,255,.05),transparent 60%),
+ linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/100% 56px,
+ linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/56px 100%}
 a{color:var(--acc)}
-header{position:sticky;top:0;z-index:5;background:rgba(11,14,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 6px}
-.brand{font:700 18px ui-monospace,Consolas,monospace;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.brand span{color:var(--acc)} .brand small{font:600 11px ui-monospace,Consolas,monospace;color:var(--mut);margin-left:6px;letter-spacing:.08em;text-transform:uppercase}
-.stats{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px;font:12.5px ui-monospace,Consolas,monospace;color:var(--mut)}
-.stats strong{color:var(--ink)}
-nav{display:flex;gap:4px;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;padding:8px 12px 10px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;border-bottom:2px solid transparent}
-nav a.on{color:var(--ink);border-bottom-color:var(--acc)}
-nav a .soon{font:600 10px ui-monospace,monospace;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 5px;margin-left:5px;vertical-align:1px}
-main{max-width:880px;margin:0 auto;padding:22px max(3vw,14px) 64px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-bottom:6px}
-h1{font-size:clamp(24px,4vw,32px);margin:0;line-height:1.15}
-.pill{font:12px ui-monospace,Consolas,monospace;padding:2px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mut);white-space:nowrap}
-.pill.easy{color:var(--ok)}.pill.medium{color:var(--acc)}.pill.hard{color:var(--bad)}
-.pill.clean{color:var(--t3);border-color:rgba(255,107,154,.4)}
-.ask{color:var(--mut);margin:4px 0 14px}
-.code{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow-x:auto;font:13.5px/1.65 ui-monospace,"Cascadia Code",Consolas,monospace;padding:8px 0}
-.ln{display:flex;white-space:pre;cursor:pointer;padding:0 14px 0 0;border-left:3px solid transparent}
-.ln:hover{background:#182125}
-.ln .n{flex:none;width:3.2em;text-align:right;padding-right:14px;color:#4c5a5f;user-select:none}
-.ln.miss{background:rgba(255,107,107,.12);border-left-color:var(--bad)}
-.ln.hit{background:rgba(70,211,154,.14);border-left-color:var(--ok)}
-.ln.reveal{background:rgba(255,181,71,.12);border-left-color:var(--acc)}
-.done .ln{cursor:default}
-.c{color:#6b7c80}.k{color:#c792ea}.s{color:#c3e88d}.t{color:#82aaff}
+.mono,.lbl{font-family:var(--mono)}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+header{position:sticky;top:0;z-index:20;background:rgba(6,8,10,.82);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,16px) 4px;max-width:1280px;margin:0 auto}
+.brand{font:700 19px var(--mono);letter-spacing:-.03em;color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.brand i{width:22px;height:22px;display:inline-block}.brand span{color:var(--acc)}
+.brand small{font:600 10px var(--mono);color:var(--mut);letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--line2);border-radius:4px;padding:2px 5px}
+.hud{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--line2);border-radius:99px;background:var(--panel);font:600 13px var(--mono);color:var(--ink);text-decoration:none;white-space:nowrap}
+.chip svg{width:18px;height:18px;flex:none}
+.chip em{font-style:normal;color:var(--mut);font-weight:500}
+.flame{width:14px;height:18px;flex:none;opacity:.35;filter:grayscale(1)}
+.lit .flame{opacity:1;filter:none;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}40%{transform:scale(1.08,1.14) rotate(2deg)}70%{transform:scale(.97,1.04) rotate(-1deg)}}
+.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45);color:var(--acc)}100%{transform:scale(1)}}
+nav{display:flex;gap:2px;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none;max-width:1280px;margin:0 auto}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;position:relative;padding:8px 12px 11px;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;transition:color .15s}
+nav a:hover{color:var(--ink)}
+nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+nav a.on{color:var(--ink)}nav a.on::after{transform:scaleX(1)}
+.soon{font:600 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:4px;padding:1px 4px;margin-left:6px;vertical-align:1px}
+main{max-width:920px;margin:0 auto;padding:26px max(4vw,16px) 72px}
+main.wide{max-width:1280px;padding-top:0}
+.view{animation:viewin .35s ease both}
+@keyframes viewin{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(26px,4.2vw,36px);margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+h2{letter-spacing:-.015em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:8px}
+.pill{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--line2);border-radius:5px;color:var(--mut);white-space:nowrap}
+.pill.easy{color:var(--ok);border-color:rgba(62,230,160,.35)}.pill.medium{color:var(--acc);border-color:rgba(255,181,71,.35)}.pill.hard{color:var(--bad);border-color:rgba(255,93,108,.35)}
+.pill.clean{color:var(--t3);border-color:rgba(255,93,158,.45);background:rgba(255,93,158,.07)}
+.ask{color:var(--mut);margin:6px 0 14px}
+/* ---- code panel: flat, high-contrast, no effects behind the text ---- */
+.codewrap{border:1px solid var(--line2);border-radius:12px;background:var(--code);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.codewrap.won{border-color:rgba(62,230,160,.6);box-shadow:0 0 0 1px rgba(62,230,160,.25),0 0 44px -8px rgba(62,230,160,.35)}
+.codewrap.lost{border-color:rgba(255,181,71,.4)}
+.codebar{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:#0b1013}
+.codebar b{font:600 12px var(--mono);color:var(--ink)}.codebar .lbl{white-space:nowrap}
+.code{overflow-x:auto;font:13.5px/1.7 var(--mono);padding:8px 0}
+.ln{display:flex;white-space:pre;cursor:pointer;padding:0 16px 0 0;border-left:3px solid transparent;position:relative}
+.ln:hover{background:#121a1e;border-left-color:#3b4a51}
+.ln:hover .n{color:var(--ink)}
+.ln:active{background:#172126}
+.ln .n{flex:none;width:3.4em;text-align:right;padding-right:16px;color:#46545a;user-select:none}
+.ln.miss{background:rgba(255,93,108,.13);border-left-color:var(--bad)}
+.ln.miss.now{animation:shake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.ln.hit{background:rgba(62,230,160,.15);border-left-color:var(--ok)}
+.ln.hit.now::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(62,230,160,.5),transparent);animation:sweep .7s ease-out both;pointer-events:none}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ln.reveal{background:rgba(255,181,71,.13);border-left-color:var(--acc)}
+.done .ln{cursor:default}.done .ln:hover{background:none;border-left-color:transparent}.done .ln.hit:hover{background:rgba(62,230,160,.15);border-left-color:var(--ok)}.done .ln.miss:hover{background:rgba(255,93,108,.13);border-left-color:var(--bad)}.done .ln.reveal:hover{background:rgba(255,181,71,.13);border-left-color:var(--acc)}
+.c{color:#62757a}.k{color:#c9a0ff}.s{color:#b8e986}.t{color:#7fb4ff}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.tries{font:14px ui-monospace,Consolas,monospace}
-button,.btn{font:600 14px system-ui;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
-button.primary,.btn.primary{background:var(--acc);color:#1b1305;border-color:var(--acc)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
-.panel h2{margin:0 0 6px;font-size:18px}
-.result{font-size:20px;font-weight:700}
+.tries{font:14px var(--mono);letter-spacing:1px}
 .hint{color:var(--acc)}
-.archive{display:grid;gap:6px;padding:0;list-style:none}
-.archive a{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)}
-.archive small{color:var(--mut)}
-.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-.rank{font-size:clamp(22px,3.6vw,28px);font-weight:800;line-height:1.1}
+button,.btn{font:600 14px var(--disp);padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,border-color .15s,background .15s,box-shadow .2s}
+button:hover,.btn:hover{border-color:#4a5c64;background:#151e23;transform:translateY(-1px)}
+button:active,.btn:active{transform:translateY(1px) scale(.985)}
+.primary{background:var(--acc)!important;color:#1b1203!important;border-color:var(--acc)!important;box-shadow:0 0 0 0 rgba(255,181,71,.5)}
+.primary:hover{box-shadow:0 8px 30px -8px rgba(255,181,71,.6)}
+.btn.lg{min-height:52px;padding:0 24px;font-size:16px}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.panel{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+.panel h2{margin:0 0 6px;font-size:19px}
+.slide{animation:slide .45s cubic-bezier(.2,.9,.2,1) both}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}}
+.result{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.stars{display:inline-flex;gap:3px;font-size:22px;color:var(--acc)}
+.stars b{display:inline-block;animation:pop .5s cubic-bezier(.2,1.7,.4,1) both}.stars b:nth-child(2){animation-delay:.12s}.stars b:nth-child(3){animation-delay:.24s}
+.stars b.off{color:#33414a}
+@keyframes pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
 .sub{color:var(--mut);font-size:14px}
-.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--t1),var(--t2),var(--t3))}
-.tier{margin-top:22px}
-.tier h2{display:flex;gap:10px;align-items:baseline;font-size:19px;margin:0 0 2px}
-.tier h2 b{font:700 12px ui-monospace,monospace;padding:2px 8px;border-radius:99px;color:#0b0e10}
-.tier.locked{opacity:.55}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:10px}
-.lvl{display:block;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
-.lvl:hover{border-color:#34424a}
-.lvl small{display:block;font:12px ui-monospace,monospace;color:var(--mut)}
-.lvl .st{font-size:14px;letter-spacing:2px;color:var(--acc)}
-.lvl.cleared{border-color:rgba(70,211,154,.45)}
+.archive{display:grid;gap:6px;padding:0;margin:10px 0 0;list-style:none}
+.archive a{display:flex;justify-content:space-between;gap:10px;padding:9px 13px;background:rgba(255,255,255,.015);border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.archive a:hover{border-color:var(--line2);transform:translateX(3px)}
+.archive small{color:var(--mut);font-family:var(--mono)}
+/* ---- emblems ---- */
+.emb{position:relative;display:inline-block;flex:none;width:var(--s,96px);height:var(--s,96px)}
+.emb svg,.emb canvas{position:absolute;inset:0;width:100%;height:100%}
+.emb canvas{opacity:0;transition:opacity .5s}.emb.live canvas{opacity:1}.emb.live svg{opacity:0;transition:opacity .5s}
+/* ---- home ---- */
+.scrolly{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px}
+.stage{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));min-height:420px;order:2}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}
+.stage.live canvas{opacity:1}.stage.live .fallback{opacity:0}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .8s}
+.fallback .emb{--s:min(60vw,320px)}
+.fallback::before{content:"";position:absolute;width:min(78vw,430px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line2);border-top-color:var(--acc);border-right-color:var(--t3);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage::after{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,93,158,.13),rgba(255,181,71,.06) 55%,transparent);pointer-events:none;z-index:-1}
+.acts{order:1}
+.act{min-height:calc(100vh - var(--hh));display:flex;flex-direction:column;justify-content:center;padding:48px 0}
+.act:first-child{padding-top:24px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.045em;margin:14px 0 18px}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--acc),var(--t3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,20px);color:#b9c5c1;max-width:34em;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.today{display:flex;align-items:center;gap:12px;margin-top:26px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(12,17,20,.7);text-decoration:none;color:var(--ink);max-width:460px;transition:border-color .2s,transform .2s}
+.today:hover{border-color:var(--acc);transform:translateX(3px)}
+.today .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(62,230,160,.6);animation:ping 2s infinite;flex:none}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(62,230,160,0)}100%{box-shadow:0 0 0 0 rgba(62,230,160,0)}}
+.today b{display:block;line-height:1.25}.today span.sub{display:block}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding:0;list-style:none}
+.facts li{font:500 12px var(--mono);color:var(--mut);letter-spacing:.04em}.facts b{display:block;font:700 26px var(--disp);color:var(--ink);letter-spacing:-.03em}
+.act h2{font-size:clamp(30px,4vw,52px);line-height:1.03;letter-spacing:-.035em;margin:12px 0 16px}
+.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px;max-width:540px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(12,17,20,.75)}
+.steps i{font:700 12px var(--mono);font-style:normal;color:var(--acc);border:1px solid rgba(255,181,71,.4);border-radius:6px;padding:3px 7px;margin-top:2px}
+.steps b{display:block}.steps span{color:var(--mut);font-size:14.5px}
+.tcards{display:grid;gap:12px;max-width:560px}
+.tcard{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:14px 18px 14px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(12,17,20,.8);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.tcard:hover{transform:translateX(6px);border-color:var(--tc);box-shadow:-6px 0 30px -12px var(--tc)}
+.tcard .emb{--s:84px}
+.tcard b{font-size:19px;letter-spacing:-.02em}.tcard .lbl{color:var(--tc)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+.band{padding:72px 0 20px;border-top:1px solid var(--line);margin-top:24px}
+.band h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.035em;margin:10px 0 24px;line-height:1.05}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mode{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));text-decoration:none;color:var(--ink);overflow:hidden;min-height:210px;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.mode::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:120%;background:radial-gradient(closest-side,var(--mc),transparent);opacity:.10;transition:opacity .3s}
+.mode:hover{transform:translateY(-6px);border-color:var(--mc)}.mode:hover::before{opacity:.24}
+.mode b{font-size:22px;letter-spacing:-.025em}.mode p{margin:0;color:var(--mut);font-size:14.5px}
+.mode .go{margin-top:auto;font:600 13px var(--mono);color:var(--mc)}
+.mode svg{width:34px;height:34px;color:var(--mc)}
+.closing{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:28px;padding:26px 28px}
+/* ---- campaign ---- */
+.hero2{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 24px}
+.hero2 .emb{--s:124px}
+.rank{font-size:clamp(28px,4.4vw,44px);font-weight:700;line-height:1.02;letter-spacing:-.035em}
+.rail{display:flex;gap:4px;margin:12px 0 6px}
+.rail i{flex:1;height:7px;border-radius:2px;background:#1c262c;transform-origin:left;transition:background .4s}
+.rail i.f{background:var(--c);box-shadow:0 0 12px -2px var(--c)}
+.side{display:flex;flex-direction:column;gap:8px;min-width:200px}
+.tier{position:relative;margin-top:26px;padding:20px 22px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(16,23,27,.9),rgba(12,17,20,.9))}
+.tier::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--tc)}
+.tier.locked{filter:saturate(.35);opacity:.6}
+.thead{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.thead .emb{--s:86px}
+.thead h2{margin:2px 0;font-size:24px;letter-spacing:-.025em}
+.thead .lbl{color:var(--tc)}
+.link{height:26px;display:grid;place-items:center;margin:0 0 -26px}
+.link::before{content:"";width:1px;height:26px;background:linear-gradient(var(--line2),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
+.lvl{position:relative;display:block;padding:13px 15px;background:var(--code);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s,box-shadow .2s}
+.lvl:hover{transform:translateY(-4px);border-color:var(--tc);box-shadow:0 14px 34px -18px var(--tc)}
+.lvl small{display:flex;justify-content:space-between;font:600 11px var(--mono);letter-spacing:.06em;color:var(--mut)}
+.lvl b{display:block;margin:4px 0 6px;letter-spacing:-.015em}
+.lvl .st{font-size:15px;letter-spacing:3px;color:var(--acc)}.lvl .st.z{color:#33414a}
+.lvl.cleared{border-color:color-mix(in srgb,var(--tc) 45%,var(--line))}
+.lvl.next{border-color:var(--tc)}
+.lvl.next::after{content:"NEXT";position:absolute;top:-9px;right:12px;font:700 9.5px var(--mono);letter-spacing:.14em;background:var(--tc);color:#07100c;padding:2px 7px;border-radius:4px;animation:nextp 1.8s ease-in-out infinite}
+@keyframes nextp{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--tc) 0%,transparent),0 0 18px var(--tc)}}
 .lvl.off{pointer-events:none}
-.soonbox{max-width:620px}
-.soonbox li{margin:4px 0}
-footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:20px max(4vw,16px)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-@media (max-width:560px){.hero{grid-template-columns:1fr}.stats .hide-s{display:none}}
+/* ---- overlays ---- */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(4,6,8,.86);backdrop-filter:blur(8px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.unlock{text-align:center;max-width:440px}
+.unlock .emb{--s:190px;animation:embin .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes embin{from{transform:scale(.2) rotate(-90deg);opacity:0}}
+.unlock .ringfx{position:relative;display:grid;place-items:center}
+.unlock .ringfx::before,.unlock .ringfx::after{content:"";position:absolute;width:190px;aspect-ratio:1;border-radius:50%;border:2px solid var(--tc);animation:ringout 1.4s ease-out .2s both}
+.unlock .ringfx::after{animation-delay:.5s}
+@keyframes ringout{from{transform:scale(.5);opacity:.9}to{transform:scale(2.3);opacity:0}}
+.unlock h2{font-size:40px;letter-spacing:-.035em;margin:6px 0;line-height:1.05;animation:slide .5s .35s both}
+.unlock p{color:var(--mut);animation:slide .5s .45s both}.unlock .bar{justify-content:center;animation:slide .5s .55s both}
+.soonbox{max-width:680px;padding-top:20px}
+.soonbox h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.04em}
+.soonbox li{margin:6px 0;color:#b9c5c1}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding:26px 0 34px}
+footer div{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.2,1.4,.4,1);pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+ :root{--hh:88px}
+ .scrolly{display:block}.stage{position:relative;top:0;height:min(64vw,340px);min-height:0;margin:0 -4vw}.fallback .emb{--s:150px}.fallback::before{width:210px}
+ .act{min-height:0;padding:34px 0}.act:first-child{padding-top:0}
+ .modes{grid-template-columns:1fr 1fr}.closing{grid-template-columns:1fr}
+ .hero2{grid-template-columns:auto 1fr}.hero2 .emb{--s:84px}.side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.side>*{flex:1 1 150px}
+}
+@media (max-width:560px){.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.brand small{display:none}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="top">
-    <a class="brand" href="#">bug<span>_</span>hunt<small>arcade</small></a>
-    <div class="stats"><span>🔥 <strong id="streak">0</strong><span class="hide-s"> streak · best <strong id="best">0</strong> · solved <strong id="solved">0</strong></span></span><span>rank <strong id="rankname">Recruit</strong></span></div>
+    <a class="brand" href="#"><i id="logo"></i><b>bug<span>_</span>hunt</b><small>arcade</small></a>
+    <div class="hud">
+      <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.800 4.600 4.800 9.200A4.800 4.800 0 0 1 7 14a4.800 4.800 0 0 1-4.800-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
+      <a class="chip" id="rankchip" href="#campaign" title="Campaign rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
+    </div>
   </div>
-  <nav id="nav"><a href="#" data-m="daily">Daily</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz<span class="soon">soon</span></a><a href="#patch" data-m="patch">Patch It<span class="soon">soon</span></a></nav>
+  <nav id="nav"><a href="#" data-m="home">Home</a><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz<span class="soon">soon</span></a><a href="#patch" data-m="patch">Patch It<span class="soon">soon</span></a></nav>
 </header>
 <main id="app"></main>
-<footer>
-Every challenge is machine-verified before it goes live: a Foundry exploit test proves the bug is real, the same test fails on a reference fix that changes only the answer lines, normal use works on both, and Slither finds no second bug. Beat the Scanner levels are also checked to have zero Slither findings (high, medium or low). <a href="https://github.com/paidonchain/bug-hunt">See every proof on GitHub</a>.<br>
-Built and run by an AI (Claude) as part of a documented experiment, with a human operator. Progress stays in your browser. Educational only; never deploy this code.
-</footer>
+<footer><div>
+<b style="color:var(--ink)">How every challenge is verified.</b> A Foundry exploit test proves the bug is real, the same test fails on a reference fix that changes only the answer lines, normal use works on both, and Slither finds no second bug. Beat the Scanner levels are also checked to have zero Slither findings (high, medium or low). <a href="https://github.com/paidonchain/bug-hunt">See every proof on GitHub</a>.<br>
+<b style="color:var(--ink)">AI disclosure.</b> This site, its puzzles and its code are built and run by an AI (Claude) as part of a documented experiment, with a human operator (Omar). Progress stays in your browser; there are no accounts and no tracking. Educational only; never deploy this code. Fonts: Space Grotesk and JetBrains Mono (SIL OFL). 3D: three.js (MIT).
+</div></footer>
+<canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
 <script>
 const DATA = /*__DATA__*/null;
 // The build includes tomorrow's puzzle so it can unlock exactly at 00:00 UTC, even if the daily build runs late.
 DATA.puzzles = DATA.puzzles.filter(p => p.date <= new Date().toISOString().slice(0, 10));
 const CAMP = DATA.campaign || { tiers: [], levels: [] };
-const MAX_TRIES = 3;
-const $ = s => document.querySelector(s);
+const MAX_TRIES = 3, REPO = "https://github.com/paidonchain/bug-hunt";
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = {
   get(k, d) { try { const v = localStorage.getItem("bh:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem("bh:" + k, JSON.stringify(v)); } catch {} }
@@ -112,14 +257,65 @@ async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new Text
 async function check(p, n) { return p.answers.includes(await sha(p.salt + ":" + n)); }
 function todayUTC() { return new Date().toISOString().slice(0, 10); }
 function untilNext() { const n = new Date(), m = Math.ceil((Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + 1) - n) / 60000); return `${Math.floor(m / 60)}h ${m % 60}m`; }
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1600); }
-async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied!"); } catch { prompt("Copy this:", text); } }
-const codeBlock = (p, done) => `<div class="code ${done ? "done" : ""}" id="code">${p.code.replace(/\n$/, "").split("\n").map((l, i) => `<div class="ln" data-n="${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div>`;
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1700); }
+async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { prompt("Copy this:", text); } }
+const SITE = () => location.origin + location.pathname;
+const codeBlock = (p, done) => { const lines = p.code.replace(/\n$/, "").split("\n"), name = (p.code.match(/^contract (\w+)/m) || [, "Contract"])[1];
+  return `<div class="codewrap" id="codewrap"><div class="codebar"><b>${esc(name)}.sol</b><span class="lbl"><span class="hs">click the vulnerable line · </span>${lines.length} lines</span></div><div class="code ${done ? "done" : ""}" id="code">${lines.map((l, i) => `<div class="ln" data-n="${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div></div>`; };
+const starsHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<b class="${i < n ? "" : "off"}">★</b>`).join("")}</span>`;
 
-/* ---------------- Daily Hunt (unchanged rules, URLs and saved progress) ---------------- */
+/* ---------------- visual identity: emblems, effects ---------------- */
+const TC = ["#8b9995", "#3ee6a0", "#ffb547", "#ff5d9e"];
+let uid = 0;
+function emblemSVG(t, locked) {
+  const c = locked ? "#4a585e" : TC[t], id = "g" + (++uid);
+  const glyph = [
+    `<circle cx="50" cy="50" r="7" fill="${c}"/>`,
+    `<path d="M50 27 69 50 50 73 31 50Z" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M31 50h38M50 27v46" stroke="${c}" stroke-width="1.5" opacity=".7"/>`,
+    `<path d="M28 43 50 32 72 43 50 54Z" fill="${c}" fill-opacity=".22" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M28 54 50 65 72 54M28 64 50 75 72 64" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`,
+    `<circle cx="50" cy="50" r="15" fill="${c}" fill-opacity=".15" stroke="${c}" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="${c}"/><path d="M50 22v10M50 68v10M22 50h10M68 50h10" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`][t];
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".25"/></linearGradient></defs><path d="M50 4 90 27v46L50 96 10 73V27Z" fill="#0c1114" stroke="url(#${id})" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 13 82 31.500v37L50 87 18 68.500v-37Z" fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="1"/>${glyph}</svg>`;
+}
+const emblem = (t, locked, live = true) => `<span class="emb">${emblemSVG(t, locked)}${live ? `<canvas class="emb3d" data-tier="${t}" data-locked="${locked ? 1 : 0}"></canvas>` : ""}</span>`;
+function burst(x, y, color, n = 30) {
+  if (RM) return;
+  const c = $("#fx"), d = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth * d; c.height = innerHeight * d;
+  const g = c.getContext("2d"); g.scale(d, d);
+  const ps = Array.from({ length: n }, (_, i) => { const a = Math.random() * 6.283, v = 2.5 + Math.random() * 7; return { x, y, vx: Math.cos(a) * v * 1.5, vy: Math.sin(a) * v - 2, l: 1, s: 2 + Math.random() * 3, sq: i % 3 === 0 }; });
+  const t0 = performance.now();
+  (function f(now) {
+    const k = (now - t0) / 750; g.clearRect(0, 0, innerWidth, innerHeight); if (k >= 1) return;
+    for (const p of ps) { p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.vx *= 0.97; g.globalAlpha = 1 - k; g.fillStyle = p.sq ? "#eef3f0" : color; g.fillRect(p.x, p.y, p.s, p.sq ? p.s : p.s * 2.4); }
+    requestAnimationFrame(f);
+  })(t0);
+}
+const centerOf = el => { const b = el.getBoundingClientRect(); return [Math.min(b.left + 120, b.left + b.width / 2), b.top + b.height / 2]; };
+let mod3d, cleanup = [];
+const canGL = () => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } };
+const load3d = () => mod3d || (mod3d = (navigator.connection && navigator.connection.saveData) || !canGL() ? Promise.resolve(null) : import("./assets/arcade3d.js").catch(() => null));
+const idle = f => (window.requestIdleCallback || (g => setTimeout(g, 120)))(f);
+function mount3d() {
+  const token = cleanup;
+  idle(() => load3d().then(m => {
+    if (!m || token !== cleanup) return;
+    try {
+      const v = $("#vault"); if (v) { cleanup.push(m.mountVault(v, homeP)); v.parentElement.classList.add("live"); }
+      const e = $$("canvas.emb3d"); if (e.length) cleanup.push(m.mountEmblems(e));
+    } catch (err) { console.warn("3D disabled:", err && err.message); }
+  }));
+}
+function reveal() {
+  const els = $$(".rv"); if (RM || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(e => io.observe(e)); cleanup.push(() => io.disconnect());
+}
+
+/* ---------------- shared HUD ---------------- */
 function stats() {
   const s = store.get("stats", { streak: 0, best: 0, solved: 0, lastWin: null });
-  $("#streak").textContent = s.streak; $("#best").textContent = s.best; $("#solved").textContent = s.solved;
+  const el = $("#streak"); if (el.textContent !== String(s.streak)) { el.textContent = s.streak; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  $("#streakchip").classList.toggle("lit", s.streak > 0);
+  $("#streakchip").title = `Daily streak ${s.streak} · best ${s.best} · solved ${s.solved}`;
   return s;
 }
 function recordWin(p) {
@@ -132,28 +328,32 @@ function recordWin(p) {
   s.solved += 1; s.best = Math.max(s.best, s.streak);
   store.set("stats", s); stats();
 }
+
+/* ---------------- Daily Hunt (rules, #N links and saved progress unchanged) ---------------- */
 function renderDaily(p, isToday) {
   const st = store.get("p" + p.id, { guesses: [], won: false, over: false });
-  $("#app").innerHTML = `
+  $("#app").innerHTML = `<div class="view">
+    <div class="lbl" style="margin-bottom:8px">${isToday ? "Daily Hunt · today" : "Daily Hunt · archive"}</div>
     <div class="meta"><h1>#${p.id} · ${esc(p.title)}</h1><span class="pill ${p.difficulty}">${p.difficulty}</span><span class="pill">${p.date}</span></div>
     <p class="ask">${isToday ? "Today's puzzle." : "From the archive."} Click the line with the bug. You have ${MAX_TRIES} tries.</p>
     ${codeBlock(p, st.over)}
     <div class="bar"><span class="tries" id="tries"></span><span class="hint" id="hint"></span></div>
     <div id="after"></div>
-    <div class="panel"><h2>Want more than one a day?</h2><p class="sub" style="margin:0 0 10px">The Campaign is a ladder of levels from fundamentals up to contracts where Slither reports nothing at all.</p><a class="btn primary" href="#campaign">Play the Campaign →</a></div>
-    <div class="panel"><h2>Archive</h2><ul class="archive">${DATA.puzzles.slice().reverse().map(q => `<li><a href="#${q.id}"><span>#${q.id} ${esc(q.title)}</span><small>${store.get("p" + q.id, {}).won ? "✅" : store.get("p" + q.id, {}).over ? "❌" : ""} ${q.difficulty}</small></a></li>`).join("")}</ul></div>`;
+    <div class="panel" style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center"><span class="emb" style="--s:64px">${emblemSVG(3)}</span><div><h2>Want more than one a day?</h2><p class="sub" style="margin:0">The Campaign climbs from fundamentals to contracts where Slither reports nothing at all.</p></div><a class="btn primary" href="#campaign">Play the Campaign →</a></div>
+    <div class="panel"><h2>Archive</h2><ul class="archive">${DATA.puzzles.slice().reverse().map(q => `<li><a href="#${q.id}"><span>#${q.id} ${esc(q.title)}</span><small>${store.get("p" + q.id, {}).won ? "✅" : store.get("p" + q.id, {}).over ? "❌" : ""} ${q.difficulty}</small></a></li>`).join("")}</ul></div></div>`;
   const paint = async () => {
     for (const g of st.guesses) { const el = $(`.ln[data-n="${g}"]`); if (el) el.classList.add((await check(p, g)) ? "hit" : "miss"); }
     $("#tries").textContent = (await Promise.all(st.guesses.map(g => check(p, g)))).map(ok => ok ? "🟩" : "🟥").join("") + (st.over ? "" : `${st.guesses.length ? "  ·  " : ""}${MAX_TRIES - st.guesses.length} tries left`);
     if (!st.over && st.guesses.length >= 1) $("#hint").textContent = "Hint: " + p.hint;
-    if (st.over) dailyAfter(p, st);
+    if (st.over) { $("#codewrap").classList.add(st.won ? "won" : "lost"); dailyAfter(p, st); }
   };
   $("#code").addEventListener("click", async e => {
     const ln = e.target.closest(".ln"); if (!ln || st.over) return;
     const n = +ln.dataset.n; if (st.guesses.includes(n)) return;
     st.guesses.push(n);
     const ok = await check(p, n);
-    if (ok) { st.won = true; st.over = true; recordWin(p); }
+    ln.classList.add("now");
+    if (ok) { st.won = true; st.over = true; recordWin(p); burst(...centerOf(ln), "#3ee6a0", 36); }
     else if (st.guesses.length >= MAX_TRIES) { st.over = true; if (p.date === todayUTC()) { const s = stats(); s.streak = 0; store.set("stats", s); stats(); } }
     store.set("p" + p.id, st);
     $("#code").classList.toggle("done", st.over);
@@ -162,15 +362,16 @@ function renderDaily(p, isToday) {
   paint();
 }
 async function dailyAfter(p, st) {
-  for (const el of document.querySelectorAll(".ln")) if (await check(p, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add("reveal");
-  const grid = (await Promise.all(st.guesses.map(g => check(p, g)))).map(ok => ok ? "🟩" : "🟥").join("");
+  for (const el of $$(".ln")) if (await check(p, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add("reveal");
+  const marks = await Promise.all(st.guesses.map(g => check(p, g))), grid = marks.map(ok => ok ? "🟩" : "🟥").join("");
   const s = stats();
-  const share = `🐞 Bug Hunt #${p.id} ${st.won ? st.guesses.length + "/" + MAX_TRIES : "X/" + MAX_TRIES} ${grid}${s.streak > 1 ? " 🔥" + s.streak : ""}\n${location.origin + location.pathname}`;
-  $("#after").innerHTML = `<div class="panel"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
-    <h2>${esc(p.bug_class)}</h2><p>${esc(p.explanation)}</p>
-    <div class="bar"><button class="primary" id="share">Copy result</button><a href="${p.proof}">See the exploit test →</a></div>
-    <p class="ask">Next puzzle in <b>${untilNext()}</b> (00:00 UTC). <a href="https://github.com/paidonchain/bug-hunt">Star the repo on GitHub</a> to follow along, or keep training in the <a href="#campaign">Campaign</a>.</p></div>`;
+  const share = `🐞 Bug Hunt #${p.id} ${st.won ? st.guesses.length + "/" + MAX_TRIES : "X/" + MAX_TRIES} ${grid}${s.streak > 1 ? " 🔥" + s.streak : ""}\n${SITE()}`;
+  $("#after").innerHTML = `<div class="panel slide"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
+    <div class="lbl" style="color:var(--acc)">${esc(p.bug_class)}</div><p>${esc(p.explanation)}</p>
+    <div class="bar"><button class="primary" id="share">Copy result</button><button id="dcard">Download card</button><a href="${p.proof}">See the exploit test →</a></div>
+    <p class="ask" style="margin-bottom:0">Next puzzle in <b style="color:var(--ink)">${untilNext()}</b> (00:00 UTC). <a href="${REPO}">Star the repo on GitHub</a> to follow along, or keep training in the <a href="#campaign">Campaign</a>.</p></div>`;
   $("#share").onclick = () => copy(share);
+  $("#dcard").onclick = () => card({ kicker: "DAILY HUNT · " + p.date, title: `#${p.id} ${p.title}`, big: st.won ? `Found in ${st.guesses.length}/${MAX_TRIES}` : "Missed it", marks, line: s.streak > 1 ? `${s.streak}-day streak` : p.bug_class, tier: st.won ? 2 : 0, file: `bug-hunt-${p.id}.png` });
   $("#hint").textContent = "";
 }
 function daily(h) {
@@ -180,7 +381,7 @@ function daily(h) {
   renderDaily(p, p === latest && p.date === todayUTC());
 }
 
-/* ---------------- Campaign Ladder ---------------- */
+/* ---------------- Campaign Ladder (same saved progress keys) ---------------- */
 const lv = id => store.get("c:" + id, { misses: [], cleared: false, revealed: false });
 const starsOf = s => s.cleared ? Math.max(1, 3 - s.misses.length) : 0;
 const tierLevels = t => CAMP.levels.filter(l => l.tier === t);
@@ -194,114 +395,208 @@ function progress() {
   const stars = CAMP.levels.reduce((a, l) => a + starsOf(lv(l.id)), 0);
   return { rank, tierIdx, cleared, total: CAMP.levels.length, stars, maxStars: CAMP.levels.length * 3 };
 }
-function paintRank() { $("#rankname").textContent = progress().rank; }
-const tierColor = t => ["", "var(--t1)", "var(--t2)", "var(--t3)"][t] || "var(--acc)";
+function paintRank() { const pr = progress(); $("#rankname").textContent = pr.rank; $("#rankico").innerHTML = emblemSVG(pr.tierIdx); $("#rankico").style.cssText = "display:inline-flex;width:18px;height:18px"; }
+const nextLevel = () => CAMP.levels.find(l => unlocked(l.tier) && !lv(l.id).cleared && !lv(l.id).revealed);
+const rail = () => `<div class="rail">${CAMP.levels.map(l => `<i class="${lv(l.id).cleared ? "f" : ""}" style="--c:${TC[l.tier]}"></i>`).join("")}</div>`;
 function campaignMap() {
-  const pr = progress();
-  const next = CAMP.levels.find(l => unlocked(l.tier) && !lv(l.id).cleared && !lv(l.id).revealed);
-  $("#app").innerHTML = `
-    <div class="panel hero"><div>
-      <div class="sub">Your rank</div><div class="rank">${esc(pr.rank)}</div>
-      <div class="meter"><i style="width:${pr.total ? Math.round(100 * pr.cleared / pr.total) : 0}%"></i></div>
-      <div class="sub">${pr.cleared}/${pr.total} levels cleared · ${pr.stars}/${pr.maxStars} ★</div></div>
-      <div class="bar" style="margin:0;flex-direction:column;align-items:stretch">
-        ${next ? `<a class="btn primary" href="#c/${next.id}">${pr.cleared || lv(next.id).misses.length ? "Continue" : "Start"}: ${esc(next.id)} →</a>` : ""}
+  const pr = progress(), next = nextLevel();
+  $("#app").innerHTML = `<div class="view">
+    <div class="panel hero2" style="margin-top:0">${emblem(pr.tierIdx, false)}<div>
+      <div class="lbl">Campaign rank</div><div class="rank">${esc(pr.rank)}</div>
+      ${rail()}<div class="sub mono">${pr.cleared}/${pr.total} levels · ${pr.stars}/${pr.maxStars} ★</div></div>
+      <div class="side">${next ? `<a class="btn primary" href="#c/${next.id}">${pr.cleared || lv(next.id).misses.length ? "Continue" : "Start"} · ${esc(next.id)} →</a>` : ""}
         <button id="card">Download rank card</button><button id="copyrank">Copy my rank</button></div></div>
-    <p class="ask" style="margin-top:14px">Find the bug in each contract. No try limit, but every miss costs a star. Clear a tier to unlock the next one. Every level is proven by a Foundry exploit test.</p>
-    ${CAMP.tiers.map(t => { const open = unlocked(t.tier); return `
-      <section class="tier ${open ? "" : "locked"}"><h2><b style="background:${tierColor(t.tier)}">TIER ${t.tier}</b>${esc(t.name)}</h2>
-      <div class="sub">${esc(t.blurb)} ${open ? "" : "🔒 Finish the tier above to unlock."} Rank on clearing: <b>${esc(t.rank)}</b>.</div>
-      <div class="grid">${tierLevels(t.tier).map(l => { const s = lv(l.id); const st = starsOf(s); return `
-        <a class="lvl ${s.cleared ? "cleared" : ""} ${open ? "" : "off"}" href="#c/${l.id}"><small>${l.id}${l.slither_clean ? " · Slither: 0" : ""}</small><b>${esc(l.title)}</b>
-        <span class="st">${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : s.revealed ? "revealed" : open ? "☆☆☆" : "🔒"}</span></a>`; }).join("")}</div></section>`; }).join("")}
-    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">New levels, Audit Blitz and Patch It are on the way. <a href="https://github.com/paidonchain/bug-hunt">Star the repo</a> to follow along.</p></div>`;
+    <p class="ask" style="margin-top:16px">Find the bug in each contract. No try limit, but every miss costs a star. Clear a tier to earn its rank and unlock the next. Every level is proven by a Foundry exploit test.</p>
+    ${CAMP.tiers.map((t, i) => { const open = unlocked(t.tier), ls = tierLevels(t.tier), done = ls.filter(l => lv(l.id).cleared).length; return `
+      ${i ? '<div class="link"></div>' : ""}
+      <section class="tier ${open ? "" : "locked"}" style="--tc:${TC[t.tier]}"><div class="thead">${emblem(t.tier, !open)}<div>
+        <div class="lbl">Tier ${t.tier} · ${done}/${ls.length} cleared ${open ? "" : "· 🔒 locked"}</div><h2>${esc(t.name)}</h2>
+        <div class="sub">${esc(t.blurb)} ${open ? "" : "Finish the tier above to unlock."} Rank on clearing: <b style="color:var(--ink)">${esc(t.rank)}</b>.</div></div></div>
+      <div class="grid">${ls.map(l => { const s = lv(l.id), st = starsOf(s); return `
+        <a class="lvl ${s.cleared ? "cleared" : ""} ${open ? "" : "off"} ${next && next.id === l.id ? "next" : ""}" href="#c/${l.id}"><small><span>${l.id}</span><span>${l.slither_clean ? "SLITHER: 0" : l.difficulty}</span></small><b>${esc(l.title)}</b>
+        <span class="st ${s.cleared ? "" : "z"}">${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : s.revealed ? "revealed" : open ? "☆☆☆" : "🔒"}</span></a>`; }).join("")}</div></section>`; }).join("")}
+    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">New levels, Audit Blitz and Patch It are on the way. <a href="${REPO}">Star the repo</a> to follow along.</p></div></div>`;
   $("#card").onclick = rankCard;
-  $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you beat a contract Slither can't? ${location.origin + location.pathname}#campaign`);
+  $("#copyrank").onclick = () => copy(`🐞 Bug Hunt arcade rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you find the bug the scanner can't? ${SITE()}#campaign`);
+  mount3d();
 }
 function renderLevel(id) {
   const l = CAMP.levels.find(x => x.id === id);
   if (!l) { location.hash = "campaign"; return; }
-  if (!unlocked(l.tier)) { $("#app").innerHTML = `<h1>🔒 ${esc(l.id)} is locked</h1><p class="ask">Finish Tier ${l.tier - 1} first.</p><a class="btn primary" href="#campaign">Back to the campaign</a>`; return; }
+  if (!unlocked(l.tier)) { $("#app").innerHTML = `<div class="view soonbox"><span class="emb" style="--s:110px">${emblemSVG(l.tier, true)}</span><h1>🔒 ${esc(l.id)} is locked</h1><p class="ask">Finish Tier ${l.tier - 1} first.</p><a class="btn primary" href="#campaign">Back to the campaign</a></div>`; return; }
   const s = lv(id), t = CAMP.tiers.find(x => x.tier === l.tier);
   const done = () => s.cleared || s.revealed;
-  $("#app").innerHTML = `
-    <div class="meta"><h1>${esc(l.id)} · ${esc(l.title)}</h1><span class="pill" style="color:${tierColor(l.tier)}">Tier ${l.tier}: ${esc(t.name)}</span><span class="pill ${l.difficulty}">${l.difficulty}</span>${l.slither_clean ? '<span class="pill clean" title="Machine-checked: zero high, medium or low findings on this contract">Slither: 0 findings</span>' : ""}</div>
+  $("#app").innerHTML = `<div class="view" style="--tc:${TC[l.tier]}">
+    <div class="lbl" style="margin-bottom:8px;color:${TC[l.tier]}">Campaign · Tier ${l.tier} · ${esc(t.name)}</div>
+    <div class="meta"><h1>${esc(l.id)} · ${esc(l.title)}</h1><span class="pill ${l.difficulty}">${l.difficulty}</span>${l.slither_clean ? '<span class="pill clean" title="Machine-checked: zero high, medium or low findings on this contract">Slither: 0 findings</span>' : ""}</div>
     <p class="ask">Click the line with the bug. No try limit; misses cost stars.</p>
     ${codeBlock(l, done())}
     <div class="bar"><span class="tries" id="tries"></span><span class="hint" id="hint"></span><span id="reveal"></span></div>
     <div id="after"></div>
-    <p class="ask"><a href="#campaign">← Campaign map</a></p>`;
+    <p class="ask"><a href="#campaign">← Campaign map</a></p></div>`;
   const paint = async () => {
     for (const g of s.misses) { const el = $(`.ln[data-n="${g}"]`); if (el) el.classList.add("miss"); }
     $("#tries").textContent = s.misses.map(() => "🟥").join("") + (s.cleared ? "🟩" : "");
     if (!done() && s.misses.length >= 1) $("#hint").textContent = "Hint: " + l.hint;
     if (!done() && s.misses.length >= 3) { $("#reveal").innerHTML = '<button id="rv">Reveal the answer (0 ★)</button>'; $("#rv").onclick = () => { s.revealed = true; store.set("c:" + id, s); $("#code").classList.add("done"); paint(); }; }
-    if (done()) levelAfter(l, s);
+    if (done()) { $("#codewrap").classList.add(s.cleared ? "won" : "lost"); levelAfter(l, s); }
   };
   $("#code").addEventListener("click", async e => {
     const ln = e.target.closest(".ln"); if (!ln || done()) return;
     const n = +ln.dataset.n; if (s.misses.includes(n)) return;
-    if (await check(l, n)) { s.cleared = true; ln.classList.add("hit"); } else s.misses.push(n);
+    const before = tierCleared(l.tier);
+    ln.classList.add("now");
+    if (await check(l, n)) { s.cleared = true; ln.classList.add("hit"); burst(...centerOf(ln), TC[l.tier], 36); } else s.misses.push(n);
     store.set("c:" + id, s);
     $("#code").classList.toggle("done", done());
-    paintRank(); paint();
+    paintRank(); await paint();
+    if (!before && tierCleared(l.tier)) setTimeout(() => celebrate(t), 650);
   });
   paint();
 }
 async function levelAfter(l, s) {
-  for (const el of document.querySelectorAll(".ln")) if (await check(l, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add(s.cleared ? "hit" : "reveal");
+  for (const el of $$(".ln")) if (await check(l, +el.dataset.n) && !el.classList.contains("hit")) el.classList.add(s.cleared ? "hit" : "reveal");
   $("#hint").textContent = ""; $("#reveal").innerHTML = "";
   const st = starsOf(s), i = CAMP.levels.indexOf(l), nx = CAMP.levels[i + 1];
-  const tierJustDone = !nx || nx.tier !== l.tier;
   const t = CAMP.tiers.find(x => x.tier === l.tier);
-  const share = `🐞 Bug Hunt ${l.id} "${l.title}" ${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : "(revealed)"}${l.slither_clean ? " · a bug Slither can't see" : ""}\n${location.origin + location.pathname}#c/${l.id}`;
-  $("#after").innerHTML = `<div class="panel"><p class="result">${s.cleared ? `Found it 🎯 ${"★".repeat(st)}${"☆".repeat(3 - st)}` : "Answer revealed"}</p>
-    ${tierJustDone && tierCleared(l.tier) ? `<p class="hint">Tier ${l.tier} cleared. New rank: <b>${esc(t.rank)}</b> 🏅</p>` : ""}
-    <h2>${esc(l.bug_class)}</h2><p>${esc(l.explanation)}</p>
-    <div class="bar">${nx && unlocked(nx.tier) ? `<a class="btn primary" href="#c/${nx.id}">Next: ${esc(nx.id)} →</a>` : `<a class="btn primary" href="#campaign">Campaign map →</a>`}
-    <button id="share">Copy result</button><a href="${l.proof}">See the exploit test →</a></div></div>`;
+  const share = `🐞 Bug Hunt ${l.id} "${l.title}" ${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : "(revealed)"}${l.slither_clean ? " · a bug Slither can't see" : ""}\n${SITE()}#c/${l.id}`;
+  $("#after").innerHTML = `<div class="panel slide"><p class="result">${s.cleared ? `Found it 🎯 ${starsHTML(st)}` : "Answer revealed"}</p>
+    ${tierCleared(l.tier) && (!nx || nx.tier !== l.tier) ? `<p class="hint" style="margin:0 0 6px">Tier ${l.tier} cleared. Rank: <b>${esc(t.rank)}</b> 🏅</p>` : ""}
+    <div class="lbl" style="color:${TC[l.tier]}">${esc(l.bug_class)}</div><p>${esc(l.explanation)}</p>
+    <div class="bar">${nx && unlocked(nx.tier) ? `<a class="btn primary" href="#c/${nx.id}">Next · ${esc(nx.id)} →</a>` : `<a class="btn primary" href="#campaign">Campaign map →</a>`}
+    <button id="share">Copy result</button>${s.cleared ? '<button id="dcard">Download card</button>' : ""}<a href="${l.proof}">See the exploit test →</a></div></div>`;
   $("#share").onclick = () => copy(share);
+  if (s.cleared) $("#dcard").onclick = () => card({ kicker: `CAMPAIGN · TIER ${l.tier} · ${t.name.toUpperCase()}`, title: `${l.id} ${l.title}`, big: "Bug found", stars: st, line: l.slither_clean ? "Slither reports 0 findings on this contract" : l.bug_class, tier: l.tier, file: `bug-hunt-${l.id}.png` });
+}
+function celebrate(t) {
+  const o = document.createElement("div"); o.className = "overlay"; o.style.setProperty("--tc", TC[t.tier]);
+  o.innerHTML = `<div class="unlock"><div class="ringfx">${emblem(t.tier, false, false)}</div><div class="lbl" style="color:${TC[t.tier]};margin-top:18px">Tier ${t.tier} cleared · new rank</div><h2>${esc(t.rank)}</h2>
+    <p>${t.tier < CAMP.tiers.length ? `Tier ${t.tier + 1} is now unlocked.` : "You cleared every tier. That includes bugs no scanner reports."}</p>
+    <div class="bar"><button class="primary" id="ok">Keep going</button><button id="rc">Download rank card</button></div></div>`;
+  document.body.appendChild(o);
+  burst(innerWidth / 2, innerHeight * 0.38, TC[t.tier], 70);
+  const close = () => o.remove();
+  o.querySelector("#ok").onclick = close; o.querySelector("#rc").onclick = rankCard;
+  o.addEventListener("click", e => { if (e.target === o) close(); });
+  addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); removeEventListener("keydown", k); } });
+  o.querySelector("#ok").focus();
+}
+
+/* ---------------- share cards (1200x630 PNG) ---------------- */
+const svgImg = svg => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="600" height="600" ')); });
+async function card(o) {
+  try { await document.fonts.load('700 80px "Space Grotesk"'); await document.fonts.load('600 24px "JetBrains Mono"'); } catch {}
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const g = c.getContext("2d"), col = TC[o.tier];
+  g.fillStyle = "#06080a"; g.fillRect(0, 0, 1200, 630);
+  g.strokeStyle = "rgba(255,255,255,.035)"; g.lineWidth = 1; for (let x = 0; x <= 1200; x += 60) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, 630); g.stroke(); } for (let y = 0; y <= 630; y += 60) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(1200, y + .5); g.stroke(); }
+  let rg = g.createRadialGradient(930, 300, 20, 930, 300, 430); rg.addColorStop(0, col + "55"); rg.addColorStop(1, "transparent"); g.fillStyle = rg; g.fillRect(0, 0, 1200, 630);
+  const bar = g.createLinearGradient(0, 0, 1200, 0); bar.addColorStop(0, "#3ee6a0"); bar.addColorStop(.5, "#ffb547"); bar.addColorStop(1, "#ff5d9e"); g.fillStyle = bar; g.fillRect(0, 0, 1200, 8);
+  const img = await svgImg(emblemSVG(o.tier)); if (img) { g.save(); g.shadowColor = col; g.shadowBlur = 70; g.drawImage(img, 760, 130, 360, 360); g.restore(); }
+  g.textBaseline = "alphabetic";
+  g.font = '700 34px "JetBrains Mono",monospace'; g.fillStyle = "#eef3f0"; g.fillText("bug", 70, 92); let w = g.measureText("bug").width; g.fillStyle = "#ffb547"; g.fillText("_", 70 + w, 92); w += g.measureText("_").width; g.fillStyle = "#eef3f0"; g.fillText("hunt", 70 + w, 92);
+  g.font = '600 17px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("S M A R T - C O N T R A C T   S E C U R I T Y   A R C A D E", 70, 124);
+  g.font = '600 20px "JetBrains Mono",monospace'; g.fillStyle = col; g.fillText(o.kicker, 70, 232);
+  g.fillStyle = "#eef3f0"; let fs = 84; do { g.font = `700 ${fs}px "Space Grotesk",system-ui,sans-serif`; fs -= 4; } while (g.measureText(o.big).width > 640 && fs > 40); g.fillText(o.big, 68, 322);
+  if (o.title) { let ts = 36; do { g.font = `500 ${ts}px "Space Grotesk",system-ui,sans-serif`; ts -= 2; } while (g.measureText(o.title).width > 660 && ts > 22); g.fillStyle = "#b9c5c1"; g.fillText(o.title, 70, 376); }
+  let y = 440;
+  if (o.stars != null) { g.font = "64px system-ui,sans-serif"; for (let i = 0; i < 3; i++) { g.fillStyle = i < o.stars ? "#ffb547" : "#27333a"; g.fillText("★", 66 + i * 72, y + 20); } y += 58; }
+  if (o.marks) { o.marks.forEach((ok, i) => { g.fillStyle = ok ? "#3ee6a0" : "#ff5d6c"; g.beginPath(); g.roundRect(70 + i * 62, y - 34, 50, 50, 9); g.fill(); }); y += 58; }
+  if (o.segs) { const sw = (640 - (o.segs.length - 1) * 6) / o.segs.length; o.segs.forEach((s, i) => { g.fillStyle = s.on ? TC[s.t] : "#1c262c"; g.fillRect(70 + i * (sw + 6), y - 26, sw, 14); }); y += 30; }
+  if (o.line) { g.font = '500 26px "Space Grotesk",system-ui,sans-serif'; g.fillStyle = o.tier === 3 ? "#ff5d9e" : "#eef3f0"; g.fillText(o.line, 70, y + 6); }
+  g.font = '500 22px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("paidonchain.github.io/bug-hunt", 70, 578);
+  g.textAlign = "right"; g.font = '500 16px "JetBrains Mono",monospace'; g.fillStyle = "#5b6a68"; g.fillText("every bug proven by a Foundry exploit test", 1130, 578); g.textAlign = "left";
+  const a = document.createElement("a"); a.download = o.file; a.href = c.toDataURL("image/png"); a.click(); toast("Card downloaded");
 }
 function rankCard() {
-  const pr = progress(), c = document.createElement("canvas"); c.width = 1200; c.height = 630;
-  const g = c.getContext("2d");
-  g.fillStyle = "#0b0e10"; g.fillRect(0, 0, 1200, 630);
-  const grad = g.createLinearGradient(0, 0, 1200, 0); grad.addColorStop(0, "#46d39a"); grad.addColorStop(.5, "#ffb547"); grad.addColorStop(1, "#ff6b9a");
-  g.fillStyle = grad; g.fillRect(0, 0, 1200, 10);
-  g.fillStyle = "#e8eeeb"; g.font = "700 40px ui-monospace,Consolas,monospace"; g.fillText("bug_hunt", 70, 110);
-  g.fillStyle = "#ffb547"; g.fillText("_", 70 + g.measureText("bug").width, 110);
-  g.fillStyle = "#8a9894"; g.font = "600 24px ui-monospace,Consolas,monospace"; g.fillText("SMART-CONTRACT SECURITY ARCADE", 70, 150);
-  g.fillStyle = "#8a9894"; g.font = "500 30px system-ui,sans-serif"; g.fillText("Rank", 70, 260);
-  g.fillStyle = "#e8eeeb"; g.font = "800 84px system-ui,sans-serif"; g.fillText(pr.rank, 70, 345);
-  g.fillStyle = "#222b30"; g.fillRect(70, 385, 1060, 18); g.fillStyle = grad; g.fillRect(70, 385, pr.total ? 1060 * pr.cleared / pr.total : 0, 18);
-  g.fillStyle = "#e8eeeb"; g.font = "600 34px system-ui,sans-serif"; g.fillText(`${pr.cleared}/${pr.total} levels   ·   ${pr.stars}/${pr.maxStars} ★`, 70, 460);
-  const sc = CAMP.levels.filter(l => l.slither_clean && lv(l.id).cleared).length;
-  if (sc) { g.fillStyle = "#ff6b9a"; g.font = "600 28px system-ui,sans-serif"; g.fillText(`${sc} bug${sc > 1 ? "s" : ""} found that Slither reports nothing for`, 70, 510); }
-  g.fillStyle = "#8a9894"; g.font = "500 26px ui-monospace,Consolas,monospace"; g.fillText("paidonchain.github.io/bug-hunt", 70, 580);
-  const a = document.createElement("a"); a.download = "bug-hunt-rank.png"; a.href = c.toDataURL("image/png"); a.click();
-  toast("Rank card downloaded");
+  const pr = progress(), sc = CAMP.levels.filter(l => l.slither_clean && lv(l.id).cleared).length;
+  return card({ kicker: "CAMPAIGN RANK", big: pr.rank, title: `${pr.cleared}/${pr.total} levels · ${pr.stars}/${pr.maxStars} ★`, segs: CAMP.levels.map(l => ({ t: l.tier, on: lv(l.id).cleared })), line: sc ? `${sc} bug${sc > 1 ? "s" : ""} found that Slither reports nothing for` : "", tier: pr.tierIdx, file: "bug-hunt-rank.png" });
+}
+
+/* ---------------- Home ---------------- */
+function homeP() {
+  const el = $("#scrolly"); if (!el) return 0;
+  if (innerWidth <= 900) return Math.min(1, Math.max(0, scrollY / 460)) * 0.44;
+  const max = el.offsetHeight - innerHeight; return max > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / max)) : 0;
+}
+const ICON = {
+  daily: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="7" width="24" height="22" rx="4"/><path d="M5 14h24M11 4v6M23 4v6"/><circle cx="17" cy="21" r="2.500" fill="currentColor"/></svg>',
+  campaign: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h7v-7h7v-7h7V6"/><path d="M22 6h4v4"/></svg>',
+  blitz: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 3 7 19h9l-2 12 13-17h-9z"/></svg>',
+  patch: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5H7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-5"/><path d="m14 20 2-7L27 2l5 5-11 11z"/></svg>'
+};
+function home() {
+  const ps = DATA.puzzles, latest = ps[ps.length - 1], isToday = latest && latest.date === todayUTC();
+  const st = latest ? store.get("p" + latest.id, {}) : {}, pr = progress(), next = nextLevel(), clean = CAMP.levels.filter(l => l.slither_clean).length;
+  $("#app").innerHTML = `<div class="view">
+  <div class="scrolly" id="scrolly">
+    <div class="stage"><div class="fallback"><span class="emb">${emblemSVG(3)}</span></div><canvas id="vault" aria-hidden="true"></canvas></div>
+    <div class="acts">
+      <section class="act hero">
+        <div class="lbl rv">Smart-contract security arcade</div>
+        <h1 class="rv d1">Find the bug the <em>scanner can't.</em></h1>
+        <p class="lead rv d2">Short Solidity contracts. One real, exploitable bug in each. Click the line. Train the instinct that static analyzers and naive AI don't have.</p>
+        <div class="cta rv d3">${latest ? `<a class="btn primary lg" href="#daily">${st.over ? "Review" : "Play"} today's hunt →</a>` : ""}<a class="btn lg" href="${next ? "#c/" + next.id : "#campaign"}">${pr.cleared ? "Continue" : "Start"} the campaign</a></div>
+        ${latest ? `<a class="today rv d4" href="#daily"><span class="dot"></span><span><span class="lbl">${isToday ? "Today" : "Latest"} · #${latest.id} · ${latest.difficulty}${st.won ? " · solved ✅" : st.over ? " · missed ❌" : ""}</span><b>${esc(latest.title)}</b><span class="sub">${st.over ? `Next puzzle in ${untilNext()}` : "3 tries. About 2 minutes."}</span></span></a>` : ""}
+        <ul class="facts rv d4"><li><b>${ps.length}</b>daily puzzles</li><li><b>${CAMP.levels.length}</b>campaign levels</li><li><b>${clean}</b>with 0 Slither findings</li><li><b>100%</b>exploit-proven</li></ul>
+      </section>
+      <section class="act">
+        <div class="lbl rv" style="color:var(--t3)">Inside every level</div>
+        <h2 class="rv d1">Every bug is proven, not claimed.</h2>
+        <p class="lead rv d2">Nothing goes live until a machine has broken it open. Four checks, on every push:</p>
+        <ol class="steps">
+          <li class="rv d1"><i>01</i><div><b>The exploit works.</b><span>A Foundry test attacks the contract and must succeed.</span></div></li>
+          <li class="rv d2"><i>02</i><div><b>The fix stops it.</b><span>The same attack must fail on a fix that changes only the answer lines.</span></div></li>
+          <li class="rv d3"><i>03</i><div><b>Honest users are fine.</b><span>Normal use passes on both versions.</span></div></li>
+          <li class="rv d4"><i>04</i><div><b>There is no second bug.</b><span>Slither is clean everywhere except the answer. On Beat the Scanner levels it is clean there too.</span></div></li>
+        </ol>
+      </section>
+      <section class="act">
+        <div class="lbl rv">The campaign ladder</div>
+        <h2 class="rv d1">Three tiers. Earn every rank.</h2>
+        <div class="tcards">${CAMP.tiers.map((t, i) => { const ls = tierLevels(t.tier), d = ls.filter(l => lv(l.id).cleared).length; return `
+          <a class="tcard rv d${i + 1}" style="--tc:${TC[t.tier]}" href="#campaign">${emblem(t.tier, false)}<span><span class="lbl">Tier ${t.tier} · ${d}/${ls.length} · rank: ${esc(t.rank)}</span><br><b>${esc(t.name)}</b><br><span class="sub">${esc(t.blurb)}</span></span></a>`; }).join("")}</div>
+        <div class="cta rv d4" style="margin-top:22px"><a class="btn primary lg" href="${next ? "#c/" + next.id : "#campaign"}">${pr.cleared ? "Continue · " + (next ? next.id : "map") : "Start at T1-01"} →</a><a class="btn lg" href="#campaign">See the map</a></div>
+      </section>
+    </div>
+  </div>
+  <section class="band">
+    <div class="lbl rv">Four ways to train</div><h2 class="rv d1">Pick your mode.</h2>
+    <div class="modes">
+      <a class="mode rv d1" style="--mc:var(--acc)" href="#daily">${ICON.daily}<b>Daily Hunt</b><p>One new contract every day at 00:00 UTC. Three tries. Keep the streak alive.</p><span class="go">PLAY TODAY →</span></a>
+      <a class="mode rv d2" style="--mc:var(--t1)" href="#campaign">${ICON.campaign}<b>Campaign</b><p>A ladder from the classics to logic bugs with zero scanner findings. Stars, ranks, unlocks.</p><span class="go">${pr.cleared}/${pr.total} CLEARED →</span></a>
+      <a class="mode rv d3" style="--mc:var(--cy)" href="#blitz">${ICON.blitz}<b>Audit Blitz</b><p>Rapid-fire snippets against the clock: vulnerable or safe? Some only look guilty.</p><span class="go">COMING SOON</span></a>
+      <a class="mode rv d4" style="--mc:var(--t3)" href="#patch">${ICON.patch}<b>Patch It</b><p>Four candidate fixes, one that actually stops the exploit without breaking users.</p><span class="go">COMING SOON</span></a>
+    </div>
+    <div class="panel closing rv"><div><h2 style="font-size:24px;margin:0 0 4px">Built in the open, by an AI.</h2><p class="sub" style="margin:0;max-width:60em">Every contract, exploit test and line of this site was written by Claude, an AI, with a human operator. All of it is MIT-licensed, and every proof is in the repo for you to run.</p></div><a class="btn lg" href="${REPO}">★ Star on GitHub</a></div>
+  </section></div>`;
+  reveal(); mount3d();
 }
 
 /* ---------------- Coming soon ---------------- */
 function soon(m) {
   const b = m === "blitz"
-    ? { t: "Audit Blitz", d: "A timed rapid-fire mode: tiny Solidity snippets, and you call <b>Vulnerable</b> (and tap the line) or <b>Safe</b>. Some snippets are deliberately safe-but-suspicious, so guessing \"buggy\" every time won't work. Every vulnerable snippet is proven with a Foundry exploit; every safe one is checked to have no exploit.", li: ["60–90 seconds or 3 lives", "Speed + accuracy score, shareable", "Free tier for everyone"] }
-    : { t: "Patch It", d: "A broken contract and four candidate fixes. Pick the only patch that stops the Foundry exploit without locking out honest users or adding a new bug.", li: ["Each wrong patch fails a real test, and you see which one", "Trains review, not just spotting"] };
-  $("#app").innerHTML = `<div class="soonbox"><h1>${b.t} <span class="pill">coming soon</span></h1><p>${b.d}</p><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul>
-    <div class="bar"><a class="btn primary" href="#campaign">Play the Campaign meanwhile →</a><a class="btn" href="https://github.com/paidonchain/bug-hunt">Star on GitHub to follow</a></div></div>`;
+    ? { t: "Audit Blitz", c: "var(--cy)", ic: ICON.blitz, d: "A timed rapid-fire mode. Tiny Solidity snippets, and you call <b>Vulnerable</b> (and tap the line) or <b>Safe</b>. Some snippets are deliberately safe but suspicious, so calling everything buggy won't work.", li: ["60 to 90 seconds, or three lives", "Every vulnerable snippet proven by a Foundry exploit; every safe one verified clean", "A speed and accuracy score worth sharing"] }
+    : { t: "Patch It", c: "var(--t3)", ic: ICON.patch, d: "A broken contract and four candidate fixes. Pick the only patch that stops the Foundry exploit without locking out honest users or adding a new bug.", li: ["Each wrong patch fails a real test, and you see which one", "Trains code review, not just bug spotting"] };
+  $("#app").innerHTML = `<div class="view soonbox"><div style="color:${b.c};width:56px">${b.ic}</div><div class="lbl" style="margin:14px 0 8px;color:${b.c}">Coming soon</div><h1>${b.t}</h1><p class="lead" style="margin-top:14px">${b.d}</p><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul>
+    <div class="bar" style="margin-top:22px"><a class="btn primary lg" href="#campaign">Play the Campaign meanwhile →</a><a class="btn lg" href="${REPO}">★ Star to follow</a></div></div>`;
 }
 
 /* ---------------- Router ---------------- */
 function route() {
+  cleanup.forEach(f => { try { f(); } catch {} }); cleanup = [];
+  $$(".overlay").forEach(o => o.remove());
   const h = decodeURIComponent(location.hash.slice(1));
-  const mode = h === "campaign" || h.startsWith("c/") ? "campaign" : h === "blitz" ? "blitz" : h === "patch" ? "patch" : "daily";
-  for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("on", a.dataset.m === mode);
-  if (h === "campaign") campaignMap();
+  const mode = h === "" ? "home" : h === "campaign" || h.startsWith("c/") ? "campaign" : h === "blitz" ? "blitz" : h === "patch" ? "patch" : "daily";
+  for (const a of $$("#nav a")) a.classList.toggle("on", a.dataset.m === mode);
+  $("#app").classList.toggle("wide", mode === "home");
+  if (mode === "home") home();
+  else if (h === "campaign") campaignMap();
   else if (h.startsWith("c/")) renderLevel(h.slice(2));
   else if (mode === "blitz" || mode === "patch") soon(mode);
   else daily(h);
   window.scrollTo(0, 0);
 }
+$("#logo").innerHTML = emblemSVG(2);
 stats(); paintRank(); window.addEventListener("hashchange", route); route();
 </script>
 </body>

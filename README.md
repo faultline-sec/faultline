@@ -39,7 +39,7 @@ campaign/levels/T<tier>-<nn>-name/   same layout (test/Level.t.sol); permanent l
 campaign/tiers.json                   tier names, ranks, access
 ```
 
-Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md).
+Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). The site is static: one HTML file plus `site/assets/` (a lazy-loaded three.js bundle built from `site/src/scene.js`, and self-hosted fonts).
 
 Run locally: `pip install slither-analyzer && python3 scripts/verify.py`
 

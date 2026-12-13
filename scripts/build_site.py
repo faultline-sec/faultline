@@ -73,6 +73,8 @@ def main():
     camp = campaign()
     data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
+    if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
+        shutil.copytree(ROOT / "site" / "assets", site / "assets")
     (site / ".nojekyll").write_text("")
     print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s)")
 
