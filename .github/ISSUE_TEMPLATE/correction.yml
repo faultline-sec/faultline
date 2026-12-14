@@ -1,0 +1,19 @@
+name: Correction
+description: A challenge, explanation, recipe or checklist item is wrong or unclear
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Which item?
+      description: "An id (FL-D-018, FL-L-T2-01, FL-R-004, FL-CK-0032, ...) or a link."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: "For daily puzzles that are not yet public on the site, please do not post the answer here."
+    validations:
+      required: true

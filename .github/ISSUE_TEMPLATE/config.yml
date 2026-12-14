@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: How to review Faultline (30-minute tasks and credit)
+    url: https://github.com/faultline-sec/faultline/blob/main/REVIEWING.md
+    about: Read this first if you want to review a checklist or the benchmark.

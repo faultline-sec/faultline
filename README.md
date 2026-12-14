@@ -48,6 +48,8 @@ campaign/tiers.json                   tier names, ranks, access
 
 **PoC Cookbook:** [reusable Foundry harnesses](reference/cookbook/README.md) for proving a finding: re-entrancy, flash loans, price manipulation, signature replay, access control, invariant fuzzing and fork tests. Browse: https://faultline-sec.github.io/faultline/#cookbook
 
+**Review it:** if you audit smart contracts, a 30-minute review of a checklist or the benchmark method is the most useful contribution right now. See [REVIEWING.md](REVIEWING.md).
+
 **Audit checklists:** [questions for lending, AMMs, vaults, bridges and governance](reference/checklists/README.md), each linked to bug classes, PoC recipes and Solodit (version 0.x, community review open). Browse: https://faultline-sec.github.io/faultline/#checklists
 
 **Benchmark:** [Beat the Scanner](benchmark/README.md) runs open-source analysis tools on every released challenge and reports detection and false-alarm rates ([results](benchmark/results/v0.1.0/RESULTS.md), [how to cite](CITATION.cff)). Archived on Zenodo: [doi:10.5281/zenodo.25171768](https://doi.org/10.5281/zenodo.25171768) (this version), [doi:10.5281/zenodo.25171767](https://doi.org/10.5281/zenodo.25171767) (all versions).

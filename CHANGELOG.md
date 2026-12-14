@@ -7,6 +7,7 @@ Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Cor
 - Audit checklists, version 0.x (community review open): 50 questions for lending, AMMs, vaults, bridges and governance in `reference/checklists/`. Each says why it matters and what to look for, and links to bug classes, PoC recipes and a Solodit search. Items that name the bug class of a daily puzzle not yet released appear on the site from that puzzle's day.
 - New Audit checklists page (menu, footer, shortcut `L`): filter by protocol, search by keyword, class id, recipe id or item id, tick questions, per-checklist progress and reset. Ticks are saved in this browser as `bh:ck:<checklist>` and are included in progress export and import (merge keeps the union).
 - Field Guide entries and Cookbook recipes link to the checklist questions that use them.
+- `REVIEWING.md`: three 30-minute review tasks and how reviewers are credited; issue templates for reviews and corrections.
 - `scripts/check_checklists.py`, run by `verify.py` in CI: schema, append-only ids, valid class and recipe references, Solodit link format, release gating, and no old names.
 
 ## 0.8.0 (2026-12-14)

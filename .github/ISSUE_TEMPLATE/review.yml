@@ -1,0 +1,36 @@
+name: Review
+description: Review a checklist, the benchmark method, or benchmark cases (about 30 minutes)
+title: "Review: "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for reviewing. See [REVIEWING.md](https://github.com/faultline-sec/faultline/blob/main/REVIEWING.md) for the three tasks. Short notes are fine."
+  - type: dropdown
+    id: what
+    attributes:
+      label: What did you review?
+      options:
+        - Lending checklist
+        - AMM checklist
+        - Vault checklist
+        - Bridge checklist
+        - Governance checklist
+        - Benchmark method (scoring rule, selection, limitations)
+        - Benchmark cases (ground truth and fixes)
+    validations:
+      required: true
+  - type: textarea
+    id: findings
+    attributes:
+      label: Findings
+      description: "Item ids (FL-CK-0001, FL-D-001, ...) with: correct / missing something / wrong, and why. Include important questions or cases that are missing entirely."
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: "A name or handle for provenance.reviewers, or leave empty to stay uncredited."
+    validations:
+      required: false

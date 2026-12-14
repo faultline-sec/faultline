@@ -2,6 +2,8 @@
 
 Corrections, reviews and new material are welcome. Open an issue for anything wrong or unclear, or a pull request for a change.
 
+To review the benchmark or a checklist, start with [REVIEWING.md](REVIEWING.md): three tasks of about 30 minutes each, and how reviewers are credited.
+
 ## What a contribution needs
 
 - **A challenge, snippet or patch:** the vulnerable code, a reference fix, and Foundry tests that prove both. `python3 scripts/verify.py` must pass.
