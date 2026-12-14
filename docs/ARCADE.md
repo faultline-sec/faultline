@@ -1,6 +1,6 @@
 # Faultline: architecture and roadmap
 
-One static GitHub Pages site, several training modes, one verification engine. The repository name and URL (`bug-hunt`) predate the Faultline name and stay as they are, so existing links keep working.
+One static GitHub Pages site, several training modes, one verification engine. The site is served from `faultline-sec.github.io/faultline`.
 
 ## Modes
 
@@ -25,7 +25,7 @@ One static GitHub Pages site, several training modes, one verification engine. T
 
 ## Keeping the daily drip safe
 
-- Daily puzzles still come only from `paidonchain/bug-hunt-bank` via `scripts/release.py`, which copies `puzzles/` and nothing else. The 4-day window is unchanged.
+- Daily puzzles still come only from the private `faultline-sec/faultline-bank` repository via `scripts/release.py`, which copies `puzzles/` and nothing else. The 4-day window is unchanged.
 - Campaign levels are permanent, public content. They never reuse the bug class of an unreleased daily puzzle.
 - `scripts/build_site.py` still hides daily puzzles until their date. Campaign levels are bundled only if their tier is `"access": "free"` in `campaign/tiers.json`.
 

@@ -5,11 +5,11 @@ title: "Faultline: exploit-proven smart-contract security challenges and the Bea
 abstract: "Faultline is an open-source training platform for smart-contract security. Every challenge is a vulnerable Solidity contract with a Foundry exploit test and a fixed twin on which the exploit fails. The Beat the Scanner benchmark (v0.1.0) runs open-source analysis tools on these pairs and reports detection and false-alarm rates against executable ground truth."
 authors:
   - name: "Faultline contributors"
-version: "0.7.0"
+version: "0.7.1"
 date-released: "2026-12-14"
 license: MIT
-repository-code: "https://github.com/paidonchain/bug-hunt"
-url: "https://paidonchain.github.io/bug-hunt/#benchmark"
+repository-code: "https://github.com/faultline-sec/faultline"
+url: "https://faultline-sec.github.io/faultline/#benchmark"
 keywords:
   - smart contracts
   - Solidity

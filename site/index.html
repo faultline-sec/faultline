@@ -6,14 +6,14 @@
 <title>Faultline · Smart-contract security training</title>
 <meta name="description" content="Faultline is an independent smart-contract security training platform. Four free browser modes for Solidity auditing: a daily puzzle, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz and Patch It. Every bug is proven by a Foundry exploit test.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://paidonchain.github.io/bug-hunt/">
+<meta property="og:url" content="https://faultline-sec.github.io/faultline/">
 <meta property="og:title" content="Faultline · Smart-contract security training">
 <meta property="og:site_name" content="Faultline">
 <meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, Campaign, Audit Blitz and Patch It. Every bug proven by an exploit test.">
-<meta property="og:image" content="https://paidonchain.github.io/bug-hunt/assets/og.jpg">
+<meta property="og:image" content="https://faultline-sec.github.io/faultline/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06080a" id="themecolor">
-<link rel="canonical" href="https://paidonchain.github.io/bug-hunt/">
+<link rel="canonical" href="https://faultline-sec.github.io/faultline/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb547'/%3E%3Cstop offset='1' stop-color='%23ff5d9e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230c1114'/%3E%3Cg transform='translate(12 12) scale(2.375)' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M16 2 4 9v14l12 7-3-13 6-5Z' transform='translate(-1.7 -1.3)' fill='%23eef3f0' stroke='%23eef3f0'/%3E%3Cpath d='M16 2 28 9v14l-12 7-3-13 6-5Z' transform='translate(1.7 1.3)' fill='url(%23g)' stroke='url(%23g)'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
@@ -350,17 +350,17 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
       <div class="lbl">Resources</div>
       <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
     </div>
-    <div class="dfoot"><button class="btn" type="button" id="dtheme">Theme: <span class="themename">Dark</span></button><a class="btn" href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></div>
+    <div class="dfoot"><button class="btn" type="button" id="dtheme">Theme: <span class="themename">Dark</span></button><a class="btn" href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></div>
   </aside>
 </div>
 <main id="app"></main>
 <footer><div class="fwrap">
   <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
   <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
-  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></li></ul></div>
-  <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/paidonchain/bug-hunt/issues" rel="noopener">Report an issue</a></li></ul></div>
+  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
+  <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/faultline-sec/faultline/issues" rel="noopener">Report an issue</a></li></ul></div>
 </div>
-<div class="fbar"><span>© 2026 Faultline contributors. Released under the <a href="https://github.com/paidonchain/bug-hunt/blob/main/LICENSE" rel="noopener">MIT License</a>.</span><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party notices</a></div></footer>
+<div class="fbar"><span>© 2026 Faultline contributors. Released under the <a href="https://github.com/faultline-sec/faultline/blob/main/LICENSE" rel="noopener">MIT License</a>.</span><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party notices</a></div></footer>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -368,7 +368,7 @@ const DATA = /*__DATA__*/null;
 // The build includes tomorrow's puzzle so it can unlock exactly at 00:00 UTC, even if the daily build runs late.
 DATA.puzzles = DATA.puzzles.filter(p => p.date <= new Date().toISOString().slice(0, 10));
 const CAMP = DATA.campaign || { tiers: [], levels: [] }, BLITZ = DATA.blitz || [], PATCH = DATA.patch || [], GUIDE = DATA.guide || [];
-const MAX_TRIES = 3, REPO = "https://github.com/paidonchain/bug-hunt";
+const MAX_TRIES = 3, REPO = "https://github.com/faultline-sec/faultline";
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const store = {
@@ -673,7 +673,7 @@ async function card(o) {
   if (o.marks) { o.marks.forEach((ok, i) => { g.fillStyle = ok ? "#3ee6a0" : "#ff5d6c"; g.beginPath(); g.roundRect(70 + i * 62, y - 34, 50, 50, 9); g.fill(); }); y += 58; }
   if (o.segs) { const sw = (640 - (o.segs.length - 1) * 6) / o.segs.length; o.segs.forEach((s, i) => { g.fillStyle = s.on ? TCH[s.t] : "#1c262c"; g.fillRect(70 + i * (sw + 6), y - 26, sw, 14); }); y += 30; }
   if (o.line) { g.font = '500 26px "Geist",system-ui,sans-serif'; g.fillStyle = o.tier === 3 ? "#ff5d9e" : "#eef3f0"; g.fillText(o.line, 70, y + 6); }
-  g.font = '500 22px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("paidonchain.github.io/bug-hunt", 70, 578);
+  g.font = '500 22px "JetBrains Mono",monospace'; g.fillStyle = "#8b9995"; g.fillText("faultline-sec.github.io/faultline", 70, 578);
   g.textAlign = "right"; g.font = '500 16px "JetBrains Mono",monospace'; g.fillStyle = "#5b6a68"; g.fillText("every bug proven by a Foundry exploit test", 1130, 578); g.textAlign = "left";
   const a = document.createElement("a"); a.download = o.file; a.href = c.toDataURL("image/png"); a.click(); toast("Card downloaded");
 }
@@ -895,7 +895,7 @@ function profile() {
 const BENCH = DATA.bench;
 const REPRO = `pip install slither-analyzer==0.11.6 solc-select
 solc-select install 0.8.24 && solc-select use 0.8.24
-git clone https://github.com/paidonchain/bug-hunt && cd bug-hunt
+git clone https://github.com/faultline-sec/faultline && cd faultline
 python3 benchmark/build_manifest.py --check   # the case list matches the repository
 python3 benchmark/run.py --check slither      # re-run Slither, compare with the published raw output
 python3 benchmark/score.py --check            # re-score the raw outputs, compare with the published results`;

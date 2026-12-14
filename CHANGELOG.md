@@ -2,6 +2,11 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.7.1 (2026-12-14)
+
+- New home: the repository is now `faultline-sec/faultline` and the site is https://faultline-sec.github.io/faultline/. All links, the citation file and the address on share cards are updated. Saved progress is stored per site address, so progress from the previous address has to be carried over with Export and Import on the profile page.
+- No change to challenges, the benchmark data or its results.
+
 ## 0.7.0 (2026-12-14)
 
 - Beat the Scanner benchmark v0.1.0: open-source analysis tools run on every released vulnerable/fixed pair, scored against exploit-proven ground truth. Case list, pinned tools, runner, scorer, raw outputs and results are in `benchmark/`; method and limits in `benchmark/README.md`.

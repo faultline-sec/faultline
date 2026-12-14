@@ -11,7 +11,7 @@ Faultline is an independent, open-source training platform for Solidity auditing
 
 Plus a spoiler-free **Field Guide** to every bug class, a profile with badges, and dark and light themes. No account, no wallet, no tracking.
 
-**Play: https://paidonchain.github.io/bug-hunt/** · [Campaign](https://paidonchain.github.io/bug-hunt/#campaign) · [Audit Blitz](https://paidonchain.github.io/bug-hunt/#blitz) · [Patch It](https://paidonchain.github.io/bug-hunt/#patch)
+**Play: https://faultline-sec.github.io/faultline/** · [Campaign](https://faultline-sec.github.io/faultline/#campaign) · [Audit Blitz](https://faultline-sec.github.io/faultline/#blitz) · [Patch It](https://faultline-sec.github.io/faultline/#patch)
 
 ## Every challenge is machine-verified
 
@@ -52,4 +52,4 @@ Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). Licence: [MIT](LICEN
 
 Run locally: `pip install slither-analyzer && python3 scripts/verify.py`
 
-Play: **https://paidonchain.github.io/bug-hunt/** (new puzzle daily at 00:00 UTC; `scripts/build_site.py` only publishes puzzles released so far).
+Play: **https://faultline-sec.github.io/faultline/** (new puzzle daily at 00:00 UTC; `scripts/build_site.py` only publishes puzzles released so far).

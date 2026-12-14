@@ -13,8 +13,8 @@ import datetime as dt, difflib, hashlib, json, os, re, shutil, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-START = dt.date.fromisoformat(os.environ.get("BUGHUNT_START", "2026-11-26"))
-REPO = "https://github.com/paidonchain/bug-hunt"
+START = dt.date.fromisoformat(os.environ.get("FAULTLINE_START", "2026-11-26"))
+REPO = "https://github.com/faultline-sec/faultline"
 
 
 def released(today):
@@ -26,7 +26,7 @@ def released(today):
             continue
         # Puzzles written before the rename carry the old name in their header comment.
         code = (p / m["file"]).read_text().replace("/// Bug Hunt #", "/// Faultline #")
-        salt = hashlib.sha256(f"bughunt-{m['id']}".encode()).hexdigest()[:16]
+        salt = hashlib.sha256(f"fl-d-{m['id']}".encode()).hexdigest()[:16]
         out.append({
             "id": m["id"], "title": m["title"], "difficulty": m["difficulty"],
             "date": (START + dt.timedelta(days=m["id"] - 1)).isoformat(),
@@ -52,7 +52,7 @@ def campaign():
         if m["tier"] not in free:
             continue
         code = (p / m["file"]).read_text()
-        salt, answers = hashed("bughunt-c", m, code)
+        salt, answers = hashed("fl-c", m, code)
         levels.append({
             "id": m["id"], "tier": m["tier"], "title": m["title"], "difficulty": m["difficulty"],
             "code": code, "salt": salt, "answers": answers, "hint": m["hint"],
@@ -72,7 +72,7 @@ def blitz():
         lines = (p / m["file"]).read_text().splitlines()
         start = next(i for i, l in enumerate(lines) if l.startswith("contract "))
         spec = next((l[3:].strip() for l in lines[:start] if l.startswith("///")), "")
-        salt = hashlib.sha256(f"bughunt-b-{m['id']}".encode()).hexdigest()[:16]
+        salt = hashlib.sha256(f"fl-b-{m['id']}".encode()).hexdigest()[:16]
         keys = ["safe"] if is_safe else [n - start for n in m["answer_lines"]]
         out.append({
             "id": m["id"], "title": m["title"], "spec": spec, "code": "\n".join(lines[start:]), "salt": salt,
@@ -92,7 +92,7 @@ def patches():
         src = (p / m["file"]).read_text()
         lines = src.splitlines()
         start = next(i for i, l in enumerate(lines) if l.startswith("contract "))
-        salt = hashlib.sha256(f"bughunt-p-{m['id']}".encode()).hexdigest()[:16]
+        salt = hashlib.sha256(f"fl-p-{m['id']}".encode()).hexdigest()[:16]
         cands = []
         for c in m["candidates"]:
             diff = [l for l in difflib.unified_diff(norm(src), norm((p / c["file"]).read_text()), n=1, lineterm="")][2:]

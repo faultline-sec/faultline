@@ -1,6 +1,6 @@
 # Beat the Scanner: a benchmark of automated tools on exploit-proven bugs
 
-**Version 0.1.0.** Results: [results/v0.1.0/RESULTS.md](results/v0.1.0/RESULTS.md). Live page: https://paidonchain.github.io/bug-hunt/#benchmark
+**Version 0.1.0.** Results: [results/v0.1.0/RESULTS.md](results/v0.1.0/RESULTS.md). Live page: https://faultline-sec.github.io/faultline/#benchmark
 
 This benchmark runs open-source smart-contract analysis tools on Faultline's challenges and reports how many of the bugs each tool finds, and how often it raises an alarm on code that is safe.
 
