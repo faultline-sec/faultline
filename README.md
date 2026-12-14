@@ -1,5 +1,7 @@
 # Faultline
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25171767.svg)](https://doi.org/10.5281/zenodo.25171767)
+
 **Smart-contract security training, proven by exploit tests.** Find the line with the bug, in your browser, with nothing to install.
 
 Faultline is an independent, open-source training platform for Solidity auditing. Four modes:
@@ -44,7 +46,7 @@ campaign/levels/T<tier>-<nn>-name/   same layout (test/Level.t.sol); permanent l
 campaign/tiers.json                   tier names, ranks, access
 ```
 
-**Benchmark:** [Beat the Scanner](benchmark/README.md) runs open-source analysis tools on every released challenge and reports detection and false-alarm rates ([results](benchmark/results/v0.1.0/RESULTS.md), [how to cite](CITATION.cff)).
+**Benchmark:** [Beat the Scanner](benchmark/README.md) runs open-source analysis tools on every released challenge and reports detection and false-alarm rates ([results](benchmark/results/v0.1.0/RESULTS.md), [how to cite](CITATION.cff)). Archived on Zenodo: [doi:10.5281/zenodo.25171768](https://doi.org/10.5281/zenodo.25171768) (this version), [doi:10.5281/zenodo.25171767](https://doi.org/10.5281/zenodo.25171767) (all versions).
 
 Standards (ids, bug-class taxonomy, severity scale, test conventions): [docs/STANDARDS.md](docs/STANDARDS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 

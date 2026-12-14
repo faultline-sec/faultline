@@ -74,7 +74,24 @@ Those studies use far larger corpora with labelled vulnerabilities. This benchma
 
 ## Cite
 
-See [CITATION.cff](../CITATION.cff) at the repository root. Cite the benchmark version (0.1.0) and the corpus date from `manifest.json`.
+Benchmark v0.1.0 is archived on Zenodo as part of Faultline 0.7.1:
+
+- **This version:** [doi:10.5281/zenodo.25171768](https://doi.org/10.5281/zenodo.25171768)
+- **All versions** (resolves to the latest): [doi:10.5281/zenodo.25171767](https://doi.org/10.5281/zenodo.25171767)
+
+```bibtex
+@software{faultline_beat_the_scanner_v0_1_0,
+  author    = {{Faultline contributors}},
+  title     = {Faultline: exploit-proven smart-contract security challenges and the Beat the Scanner benchmark},
+  version   = {0.7.1 (benchmark v0.1.0, corpus as of 2026-12-13)},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25171768},
+  url       = {https://doi.org/10.5281/zenodo.25171768}
+}
+```
+
+[CITATION.cff](../CITATION.cff) at the repository root has the same details. Cite the version DOI when you report numbers, so readers get exactly the corpus and results you used.
 
 ## Licence
 

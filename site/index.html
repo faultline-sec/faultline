@@ -280,6 +280,7 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}.pips i{width:9px;height:9px;border-radius:2px;background:var(--line2)}.pips i.y{background:var(--ok)}
 .bscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}.bfilter .gsearch{margin:0;flex:1 1 220px}.bfilter label{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);white-space:nowrap}
 .copybox{position:relative;border:1px solid var(--line2);border-radius:12px;background:var(--code);margin:10px 0}.copybox pre{margin:0;padding:14px 14px 14px;overflow-x:auto;font:12.5px/1.65 var(--mono);color:var(--ink);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}.copybox button{position:absolute;top:8px;right:8px;min-height:30px;padding:0 10px;font-size:12px}
+.lbl a.doi{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent);text-transform:none;letter-spacing:.04em}.lbl a.doi:hover{border-bottom-color:currentColor}
 .gids{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gids span{font:500 11.5px var(--mono);color:var(--mut);padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap}
 .xfer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xfer+.xfer{margin-top:10px}#impbox{margin-top:14px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}#impbox[hidden]{display:none}#impbox.err{border-color:var(--bad)}#impbox h3{margin:0 0 6px;font-size:16px}#impbox p{margin:0 0 10px}#impbox table{border-collapse:collapse;margin:0 0 12px;font-size:13.5px;max-width:100%}#impbox th,#impbox td{text-align:left;padding:3px 16px 3px 0;font-weight:500}#impbox th{color:var(--mut);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}#impbox td.num{font-family:var(--mono)}
 .refs{display:flex;flex-wrap:wrap;gap:6px}.refs a,.refs span{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink)}.refs span{color:var(--mut);border-style:dashed}
@@ -892,7 +893,7 @@ function profile() {
 }
 
 /* ---------------- Benchmark ---------------- */
-const BENCH = DATA.bench;
+const BENCH = DATA.bench, BENCH_DOI = "10.5281/zenodo.25171768", ALL_DOI = "10.5281/zenodo.25171767"; // Zenodo: benchmark v0.1.0 (Faultline 0.7.1) and all versions
 const REPRO = `pip install slither-analyzer==0.11.6 solc-select
 solc-select install 0.8.24 && solc-select use 0.8.24
 git clone https://github.com/faultline-sec/faultline && cd faultline
@@ -903,15 +904,17 @@ function benchmark() {
   if (!BENCH) return notFound();
   const B = BENCH, n = B.counts, pc = (a, b) => b ? Math.round(100 * a / b) : 0, short = t => t.name.split(" +")[0], base = `${REPO}/blob/main/benchmark`;
   const best = B.tools.slice().sort((a, b) => b.detected - a.detected)[0];
-  const cite = `@misc{faultline_beat_the_scanner,
-  author = {{Faultline contributors}},
-  title  = {Faultline: Beat the Scanner benchmark},
-  year   = {${B.as_of.slice(0, 4)}},
-  note   = {Version ${B.version}, corpus as of ${B.as_of}},
-  url    = {${REPO}}
+  const cite = `@software{faultline_beat_the_scanner_v0_1_0,
+  author    = {{Faultline contributors}},
+  title     = {Faultline: exploit-proven smart-contract security challenges and the Beat the Scanner benchmark},
+  version   = {0.7.1 (benchmark v${B.version}, corpus as of ${B.as_of})},
+  year      = {${B.as_of.slice(0, 4)}},
+  publisher = {Zenodo},
+  doi       = {${BENCH_DOI}},
+  url       = {https://doi.org/${BENCH_DOI}}
 }`;
   $("#app").innerHTML = `<div class="view">
-    <div class="lbl" style="color:var(--acct);margin-bottom:8px">Benchmark v${B.version} · corpus as of ${B.as_of}</div>
+    <div class="lbl" style="color:var(--acct);margin-bottom:8px">Benchmark v${B.version} · corpus as of ${B.as_of} · <a class="doi" href="https://doi.org/${BENCH_DOI}">doi:${BENCH_DOI}</a></div>
     <h1 class="big">Beat the Scanner.</h1>
     <p class="lead" style="margin-top:14px;max-width:44em">${n.cases} bugs, each proven by an exploit test and paired with a fixed twin. We ran open-source analysis tools on both versions. The best of them, ${esc(short(best))}, found ${best.detected} of ${n.cases}. Together they found ${B.any_tool_detected}.</p>
     <div class="bcards">${B.tools.map(t => `<div class="bcard"><h3>${esc(short(t))}<small>v${esc(t.version)}</small></h3>
@@ -954,7 +957,7 @@ function benchmark() {
     <p>Full method: <a href="${base}/README.md">benchmark/README.md</a>. Cases: <a href="${base}/manifest.json">manifest.json</a>. Raw outputs: <a href="${REPO}/tree/main/benchmark/results/v${B.version}/raw">raw/</a>.</p>
     <h2>Cite it</h2>
     <div class="copybox"><button data-copy="cite">Copy</button><pre id="cite">${esc(cite)}</pre></div>
-    <p>A <a href="${REPO}/blob/main/CITATION.cff">CITATION.cff</a> is in the repository. Cite the version and the corpus date.</p>
+    <p>Archived on Zenodo. This version: <a href="https://doi.org/${BENCH_DOI}">doi:${BENCH_DOI}</a>. All versions, resolving to the latest: <a href="https://doi.org/${ALL_DOI}">doi:${ALL_DOI}</a>. Cite the version DOI when you report numbers. The repository also has a <a href="${REPO}/blob/main/CITATION.cff">CITATION.cff</a>.</p>
     </div></div>`;
   const filt = () => { const q = $("#bq").value.trim().toLowerCase(), miss = $("#bmiss").checked; let k = 0; $$(".btable tbody tr").forEach(r => { const on = (!q || r.dataset.t.includes(q)) && (!miss || r.dataset.any === "0"); r.hidden = !on; k += on; }); $("#bnone").hidden = k > 0; };
   $("#bq").oninput = filt; $("#bmiss").onchange = filt;

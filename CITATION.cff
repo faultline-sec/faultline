@@ -8,6 +8,14 @@ authors:
 version: "0.7.1"
 date-released: "2026-12-14"
 license: MIT
+doi: "10.5281/zenodo.25171767"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25171767"
+    description: "All versions of Faultline (resolves to the latest)."
+  - type: doi
+    value: "10.5281/zenodo.25171768"
+    description: "Faultline 0.7.1, which contains the Beat the Scanner benchmark v0.1.0."
 repository-code: "https://github.com/faultline-sec/faultline"
 url: "https://faultline-sec.github.io/faultline/#benchmark"
 keywords:

@@ -2,6 +2,10 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.7.2 (2026-12-14)
+
+- Faultline 0.7.1 is archived on Zenodo. Benchmark v0.1.0: doi:10.5281/zenodo.25171768. All versions: doi:10.5281/zenodo.25171767. The DOIs are in `CITATION.cff`, the README, `benchmark/README.md` and the Benchmark page, which now gives a BibTeX entry with the DOI.
+
 ## 0.7.1 (2026-12-14)
 
 - New home: the repository is now `faultline-sec/faultline` and the site is https://faultline-sec.github.io/faultline/. All links, the citation file and the address on share cards are updated. Saved progress is stored per site address, so progress from the previous address has to be carried over with Export and Import on the profile page.
