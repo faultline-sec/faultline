@@ -1,0 +1,19 @@
+{
+ "fixed": {
+  "errors": [],
+  "results": [],
+  "version": "1.189.0"
+ },
+ "vulnerable": {
+  "errors": [],
+  "results": [
+   {
+    "check_id": "missing-assignment",
+    "end_line": 12,
+    "severity": "WARNING",
+    "start_line": 12
+   }
+  ],
+  "version": "1.189.0"
+ }
+}

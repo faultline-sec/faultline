@@ -1,0 +1,120 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxTreasuryPatchB.sweep() (patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol#17-21):\n\t- (ok,None) = address(owner).call{value: address(this).balance}() (patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol#19)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol",
+      "lines": [
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "name": "sweep",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol",
+      "lines": [
+       19
+      ],
+      "name": "(ok,None) = address(owner).call{value: address(this).balance}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "PxTreasuryPatchB.setOwner(address).newOwner (patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol#12) lacks a zero-check on :\n\t\t- owner = newOwner (patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol#14)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol",
+      "lines": [
+       12
+      ],
+      "name": "newOwner",
+      "type": "variable"
+     },
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol",
+      "lines": [
+       14
+      ],
+      "name": "owner = newOwner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxTreasury.sweep() (patch/challenges/P02-treasury/src/PxTreasury.sol#16-20):\n\t- (ok,None) = address(owner).call{value: address(this).balance}() (patch/challenges/P02-treasury/src/PxTreasury.sol#18)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasury.sol",
+      "lines": [
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "name": "sweep",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasury.sol",
+      "lines": [
+       18
+      ],
+      "name": "(ok,None) = address(owner).call{value: address(this).balance}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "PxTreasury.setOwner(address).newOwner (patch/challenges/P02-treasury/src/PxTreasury.sol#12) lacks a zero-check on :\n\t\t- owner = newOwner (patch/challenges/P02-treasury/src/PxTreasury.sol#13)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasury.sol",
+      "lines": [
+       12
+      ],
+      "name": "newOwner",
+      "type": "variable"
+     },
+     {
+      "file": "patch/challenges/P02-treasury/src/PxTreasury.sol",
+      "lines": [
+       13
+      ],
+      "name": "owner = newOwner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

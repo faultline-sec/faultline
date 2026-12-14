@@ -1,0 +1,32 @@
+{
+ "fixed": {
+  "errors": [],
+  "results": [
+   {
+    "check_id": "basic-arithmetic-underflow",
+    "end_line": 20,
+    "severity": "INFO",
+    "start_line": 20
+   },
+   {
+    "check_id": "basic-arithmetic-underflow",
+    "end_line": 21,
+    "severity": "INFO",
+    "start_line": 21
+   }
+  ],
+  "version": "1.189.0"
+ },
+ "vulnerable": {
+  "errors": [],
+  "results": [
+   {
+    "check_id": "basic-arithmetic-underflow",
+    "end_line": 20,
+    "severity": "INFO",
+    "start_line": 20
+   }
+  ],
+  "version": "1.189.0"
+ }
+}

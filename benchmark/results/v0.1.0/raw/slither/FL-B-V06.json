@@ -1,0 +1,171 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzClubFixed.setup(address)._admin (blitz/snippets/V06-club/src/BzClubFixed.sol#9) lacks a zero-check on :\n\t\t- admin = _admin (blitz/snippets/V06-club/src/BzClubFixed.sol#11)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClubFixed.sol",
+      "lines": [
+       9
+      ],
+      "name": "_admin",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V06-club/src/BzClubFixed.sol",
+      "lines": [
+       11
+      ],
+      "name": "admin = _admin",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "naming-convention",
+    "confidence": "High",
+    "description": "Parameter BzClubFixed.setup(address)._admin (blitz/snippets/V06-club/src/BzClubFixed.sol#9) is not in mixedCase\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClubFixed.sol",
+      "lines": [
+       9
+      ],
+      "name": "_admin",
+      "type": "variable"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "boolean-equal",
+    "confidence": "High",
+    "description": "BzClub.setup(address) (blitz/snippets/V06-club/src/BzClub.sol#9-13) compares to a boolean constant:\n\t-ready == true (blitz/snippets/V06-club/src/BzClub.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "name": "setup",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       12
+      ],
+      "name": "ready == true",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#boolean-equality"
+   },
+   {
+    "check": "constable-states",
+    "confidence": "High",
+    "description": "BzClub.ready (blitz/snippets/V06-club/src/BzClub.sol#7) should be constant \n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       7
+      ],
+      "name": "ready",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzClub.setup(address)._admin (blitz/snippets/V06-club/src/BzClub.sol#9) lacks a zero-check on :\n\t\t- admin = _admin (blitz/snippets/V06-club/src/BzClub.sol#11)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       9
+      ],
+      "name": "_admin",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       11
+      ],
+      "name": "admin = _admin",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "naming-convention",
+    "confidence": "High",
+    "description": "Parameter BzClub.setup(address)._admin (blitz/snippets/V06-club/src/BzClub.sol#9) is not in mixedCase\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       9
+      ],
+      "name": "_admin",
+      "type": "variable"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions"
+   },
+   {
+    "check": "uninitialized-state",
+    "confidence": "High",
+    "description": "BzClub.ready (blitz/snippets/V06-club/src/BzClub.sol#7) is never initialized. It is used in:\n\t- BzClub.setup(address) (blitz/snippets/V06-club/src/BzClub.sol#9-13)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       7
+      ],
+      "name": "ready",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V06-club/src/BzClub.sol",
+      "lines": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "name": "setup",
+      "type": "function"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-state-variables"
+   }
+  ],
+  "success": true
+ }
+}

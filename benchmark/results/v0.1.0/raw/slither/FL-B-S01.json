@@ -1,0 +1,37 @@
+{
+ "file": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzGiftJar.collect() (blitz/snippets/S01-safejar/src/BzGiftJar.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (blitz/snippets/S01-safejar/src/BzGiftJar.sol#15)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S01-safejar/src/BzGiftJar.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "collect",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/S01-safejar/src/BzGiftJar.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

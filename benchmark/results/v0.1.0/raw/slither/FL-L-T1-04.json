@@ -1,0 +1,212 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "FamilyWalletFixed.owner (campaign/levels/T1-04-family/src/FamilyWalletFixed.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in FamilyWalletFixed.send(address,uint256) (campaign/levels/T1-04-family/src/FamilyWalletFixed.sol#14-18):\n\t- (ok,None) = to.call{value: amount}() (campaign/levels/T1-04-family/src/FamilyWalletFixed.sol#16)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+      "lines": [
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "send",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = to.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "FamilyWalletFixed.send(address,uint256).to (campaign/levels/T1-04-family/src/FamilyWalletFixed.sol#14) lacks a zero-check on :\n\t\t- (ok,None) = to.call{value: amount}() (campaign/levels/T1-04-family/src/FamilyWalletFixed.sol#16)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+      "lines": [
+       14
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = to.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "arbitrary-send-eth",
+    "confidence": "Medium",
+    "description": "FamilyWallet.send(address,uint256) (campaign/levels/T1-04-family/src/FamilyWallet.sol#14-18) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = to.call{value: amount}() (campaign/levels/T1-04-family/src/FamilyWallet.sol#16)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "send",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = to.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations"
+   },
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "FamilyWallet.owner (campaign/levels/T1-04-family/src/FamilyWallet.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in FamilyWallet.send(address,uint256) (campaign/levels/T1-04-family/src/FamilyWallet.sol#14-18):\n\t- (ok,None) = to.call{value: amount}() (campaign/levels/T1-04-family/src/FamilyWallet.sol#16)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "send",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = to.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "FamilyWallet.send(address,uint256).to (campaign/levels/T1-04-family/src/FamilyWallet.sol#14) lacks a zero-check on :\n\t\t- (ok,None) = to.call{value: amount}() (campaign/levels/T1-04-family/src/FamilyWallet.sol#16)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       14
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = to.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "tx-origin",
+    "confidence": "Medium",
+    "description": "FamilyWallet.send(address,uint256) (campaign/levels/T1-04-family/src/FamilyWallet.sol#14-18) uses tx.origin for authorization: require(bool,string)(tx.origin == owner,not the owner) (campaign/levels/T1-04-family/src/FamilyWallet.sol#15)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "send",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+      "lines": [
+       15
+      ],
+      "name": "require(bool,string)(tx.origin == owner,not the owner)",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin"
+   }
+  ],
+  "success": true
+ }
+}

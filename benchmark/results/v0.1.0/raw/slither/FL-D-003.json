@@ -1,0 +1,89 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "events-access",
+    "confidence": "Medium",
+    "description": "TreasuryFixed.setOwner(address) (puzzles/003-treasury/src/TreasuryFixed.sol#17-19) should emit an event for: \n\t- owner = newOwner (puzzles/003-treasury/src/TreasuryFixed.sol#18) \n",
+    "elements": [
+     {
+      "file": "puzzles/003-treasury/src/TreasuryFixed.sol",
+      "lines": [
+       17,
+       18,
+       19
+      ],
+      "name": "setOwner",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/003-treasury/src/TreasuryFixed.sol",
+      "lines": [
+       18
+      ],
+      "name": "owner = newOwner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-events-access-control"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "TreasuryFixed.setOwner(address).newOwner (puzzles/003-treasury/src/TreasuryFixed.sol#17) lacks a zero-check on :\n\t\t- owner = newOwner (puzzles/003-treasury/src/TreasuryFixed.sol#18)\n",
+    "elements": [
+     {
+      "file": "puzzles/003-treasury/src/TreasuryFixed.sol",
+      "lines": [
+       17
+      ],
+      "name": "newOwner",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/003-treasury/src/TreasuryFixed.sol",
+      "lines": [
+       18
+      ],
+      "name": "owner = newOwner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Treasury.setOwner(address).newOwner (puzzles/003-treasury/src/Treasury.sol#17) lacks a zero-check on :\n\t\t- owner = newOwner (puzzles/003-treasury/src/Treasury.sol#18)\n",
+    "elements": [
+     {
+      "file": "puzzles/003-treasury/src/Treasury.sol",
+      "lines": [
+       17
+      ],
+      "name": "newOwner",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/003-treasury/src/Treasury.sol",
+      "lines": [
+       18
+      ],
+      "name": "owner = newOwner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

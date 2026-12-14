@@ -1,0 +1,37 @@
+{
+ "file": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzSplit.withdraw() (blitz/snippets/S05-split/src/BzSplit.sol#17-22):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (blitz/snippets/S05-split/src/BzSplit.sol#20)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S05-split/src/BzSplit.sol",
+      "lines": [
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/S05-split/src/BzSplit.sol",
+      "lines": [
+       20
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

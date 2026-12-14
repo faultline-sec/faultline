@@ -1,0 +1,152 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "WalletFixed.owner (puzzles/002-wallet/src/WalletFixed.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "puzzles/002-wallet/src/WalletFixed.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "WalletFixed.pay(address,uint256).to (puzzles/002-wallet/src/WalletFixed.sol#12) lacks a zero-check on :\n\t\t- to.transfer(amount) (puzzles/002-wallet/src/WalletFixed.sol#14)\n",
+    "elements": [
+     {
+      "file": "puzzles/002-wallet/src/WalletFixed.sol",
+      "lines": [
+       12
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/002-wallet/src/WalletFixed.sol",
+      "lines": [
+       14
+      ],
+      "name": "to.transfer(amount)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "arbitrary-send-eth",
+    "confidence": "Medium",
+    "description": "Wallet.pay(address,uint256) (puzzles/002-wallet/src/Wallet.sol#12-15) sends eth to arbitrary user\n\tDangerous calls:\n\t- to.transfer(amount) (puzzles/002-wallet/src/Wallet.sol#14)\n",
+    "elements": [
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "pay",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       14
+      ],
+      "name": "to.transfer(amount)",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations"
+   },
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "Wallet.owner (puzzles/002-wallet/src/Wallet.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Wallet.pay(address,uint256).to (puzzles/002-wallet/src/Wallet.sol#12) lacks a zero-check on :\n\t\t- to.transfer(amount) (puzzles/002-wallet/src/Wallet.sol#14)\n",
+    "elements": [
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       12
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       14
+      ],
+      "name": "to.transfer(amount)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "tx-origin",
+    "confidence": "Medium",
+    "description": "Wallet.pay(address,uint256) (puzzles/002-wallet/src/Wallet.sol#12-15) uses tx.origin for authorization: require(bool,string)(tx.origin == owner,not owner) (puzzles/002-wallet/src/Wallet.sol#13)\n",
+    "elements": [
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "pay",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/002-wallet/src/Wallet.sol",
+      "lines": [
+       13
+      ],
+      "name": "require(bool,string)(tx.origin == owner,not owner)",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin"
+   }
+  ],
+  "success": true
+ }
+}

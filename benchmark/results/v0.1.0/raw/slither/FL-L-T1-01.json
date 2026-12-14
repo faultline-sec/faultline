@@ -1,0 +1,113 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PiggyBankFixed.withdraw() (campaign/levels/T1-01-piggy/src/PiggyBankFixed.sol#12-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (campaign/levels/T1-01-piggy/src/PiggyBankFixed.sol#16)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBankFixed.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBankFixed.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PiggyBank.withdraw() (campaign/levels/T1-01-piggy/src/PiggyBank.sol#12-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (campaign/levels/T1-01-piggy/src/PiggyBank.sol#15)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBank.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBank.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "reentrancy-eth",
+    "confidence": "Medium",
+    "description": "Reentrancy in PiggyBank.withdraw() (campaign/levels/T1-01-piggy/src/PiggyBank.sol#12-18):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (campaign/levels/T1-01-piggy/src/PiggyBank.sol#15)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (campaign/levels/T1-01-piggy/src/PiggyBank.sol#17)\n\tPiggyBank.balances (campaign/levels/T1-01-piggy/src/PiggyBank.sol#6) can be used in cross function reentrancies:\n\t- PiggyBank.balances (campaign/levels/T1-01-piggy/src/PiggyBank.sol#6)\n\t- PiggyBank.deposit() (campaign/levels/T1-01-piggy/src/PiggyBank.sol#8-10)\n\t- PiggyBank.withdraw() (campaign/levels/T1-01-piggy/src/PiggyBank.sol#12-18)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBank.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBank.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     },
+     {
+      "file": "campaign/levels/T1-01-piggy/src/PiggyBank.sol",
+      "lines": [
+       17
+      ],
+      "name": "balances[msg.sender] = 0",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1"
+   }
+  ],
+  "success": true
+ }
+}

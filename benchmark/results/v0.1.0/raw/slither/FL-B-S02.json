@@ -1,0 +1,32 @@
+{
+ "file": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzHandover.offer(address).to (blitz/snippets/S02-handover/src/BzHandover.sol#9) lacks a zero-check on :\n\t\t- pendingOwner = to (blitz/snippets/S02-handover/src/BzHandover.sol#11)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S02-handover/src/BzHandover.sol",
+      "lines": [
+       9
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/S02-handover/src/BzHandover.sol",
+      "lines": [
+       11
+      ],
+      "name": "pendingOwner = to",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

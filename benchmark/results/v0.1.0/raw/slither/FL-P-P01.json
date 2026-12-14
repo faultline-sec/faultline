@@ -1,0 +1,110 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxBankPatchC.withdraw() (patch/challenges/P01-bank/src/PxBankPatchC.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (patch/challenges/P01-bank/src/PxBankPatchC.sol#15)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P01-bank/src/PxBankPatchC.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P01-bank/src/PxBankPatchC.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxBank.withdraw() (patch/challenges/P01-bank/src/PxBank.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (patch/challenges/P01-bank/src/PxBank.sol#14)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P01-bank/src/PxBank.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P01-bank/src/PxBank.sol",
+      "lines": [
+       14
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "reentrancy-eth",
+    "confidence": "Medium",
+    "description": "Reentrancy in PxBank.withdraw() (patch/challenges/P01-bank/src/PxBank.sol#12-17):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (patch/challenges/P01-bank/src/PxBank.sol#14)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (patch/challenges/P01-bank/src/PxBank.sol#16)\n\tPxBank.balances (patch/challenges/P01-bank/src/PxBank.sol#6) can be used in cross function reentrancies:\n\t- PxBank.balances (patch/challenges/P01-bank/src/PxBank.sol#6)\n\t- PxBank.deposit() (patch/challenges/P01-bank/src/PxBank.sol#8-10)\n\t- PxBank.withdraw() (patch/challenges/P01-bank/src/PxBank.sol#12-17)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P01-bank/src/PxBank.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P01-bank/src/PxBank.sol",
+      "lines": [
+       14
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     },
+     {
+      "file": "patch/challenges/P01-bank/src/PxBank.sol",
+      "lines": [
+       16
+      ],
+      "name": "balances[msg.sender] = 0",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in LoyaltyShopFixed.redeem(uint256) (campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol#34-39):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol#37)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+      "lines": [
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ],
+      "name": "redeem",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+      "lines": [
+       37
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in LoyaltyShopFixed.refund() (campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol#25-32):\n\t- (ok,None) = address(msg.sender).call{value: PRICE}() (campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol#30)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+      "lines": [
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32
+      ],
+      "name": "refund",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+      "lines": [
+       30
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: PRICE}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in LoyaltyShopFixed.withdrawSales() (campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol#41-47):\n\t- (ok,None) = address(owner).call{value: amount}() (campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol#45)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+      "lines": [
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47
+      ],
+      "name": "withdrawSales",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+      "lines": [
+       45
+      ],
+      "name": "(ok,None) = address(owner).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in LoyaltyShop.redeem(uint256) (campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol#33-38):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol#36)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+      "lines": [
+       33,
+       34,
+       35,
+       36,
+       37,
+       38
+      ],
+      "name": "redeem",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+      "lines": [
+       36
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in LoyaltyShop.refund() (campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol#25-31):\n\t- (ok,None) = address(msg.sender).call{value: PRICE}() (campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol#29)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+      "lines": [
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "name": "refund",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+      "lines": [
+       29
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: PRICE}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in LoyaltyShop.withdrawSales() (campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol#40-46):\n\t- (ok,None) = address(owner).call{value: amount}() (campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol#44)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+      "lines": [
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46
+      ],
+      "name": "withdrawSales",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+      "lines": [
+       44
+      ],
+      "name": "(ok,None) = address(owner).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

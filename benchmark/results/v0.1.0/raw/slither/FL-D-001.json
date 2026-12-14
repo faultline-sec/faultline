@@ -1,0 +1,113 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in VaultFixed.withdraw() (puzzles/001-vault/src/VaultFixed.sol#12-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (puzzles/001-vault/src/VaultFixed.sol#16)\n",
+    "elements": [
+     {
+      "file": "puzzles/001-vault/src/VaultFixed.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/001-vault/src/VaultFixed.sol",
+      "lines": [
+       16
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in Vault.withdraw() (puzzles/001-vault/src/Vault.sol#12-18):\n\t- (ok,None) = msg.sender.call{value: amount}() (puzzles/001-vault/src/Vault.sol#15)\n",
+    "elements": [
+     {
+      "file": "puzzles/001-vault/src/Vault.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/001-vault/src/Vault.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "reentrancy-eth",
+    "confidence": "Medium",
+    "description": "Reentrancy in Vault.withdraw() (puzzles/001-vault/src/Vault.sol#12-18):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (puzzles/001-vault/src/Vault.sol#15)\n\tState variables written after the call(s):\n\t- balances[msg.sender] = 0 (puzzles/001-vault/src/Vault.sol#17)\n\tVault.balances (puzzles/001-vault/src/Vault.sol#6) can be used in cross function reentrancies:\n\t- Vault.balances (puzzles/001-vault/src/Vault.sol#6)\n\t- Vault.deposit() (puzzles/001-vault/src/Vault.sol#8-10)\n\t- Vault.withdraw() (puzzles/001-vault/src/Vault.sol#12-18)\n",
+    "elements": [
+     {
+      "file": "puzzles/001-vault/src/Vault.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/001-vault/src/Vault.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     },
+     {
+      "file": "puzzles/001-vault/src/Vault.sol",
+      "lines": [
+       17
+      ],
+      "name": "balances[msg.sender] = 0",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1"
+   }
+  ],
+  "success": true
+ }
+}

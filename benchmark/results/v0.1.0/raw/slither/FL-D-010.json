@@ -1,0 +1,190 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in KingFixed.claimThrone() (puzzles/010-king/src/KingFixed.sol#11-21):\n\t- (ok,None) = address(previous).call{gas: 30_000,value: refund}() (puzzles/010-king/src/KingFixed.sol#18)\n",
+    "elements": [
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "name": "claimThrone",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       18
+      ],
+      "name": "(ok,None) = address(previous).call{gas: 30_000,value: refund}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in KingFixed.withdrawRefund() (puzzles/010-king/src/KingFixed.sol#23-28):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (puzzles/010-king/src/KingFixed.sol#26)\n",
+    "elements": [
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "withdrawRefund",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       26
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "reentrancy-benign",
+    "confidence": "Medium",
+    "description": "Reentrancy in KingFixed.claimThrone() (puzzles/010-king/src/KingFixed.sol#11-21):\n\tExternal calls:\n\t- (ok,None) = address(previous).call{gas: 30_000,value: refund}() (puzzles/010-king/src/KingFixed.sol#18)\n\tState variables written after the call(s):\n\t- pendingRefunds[previous] += refund (puzzles/010-king/src/KingFixed.sol#19)\n",
+    "elements": [
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "name": "claimThrone",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       18
+      ],
+      "name": "(ok,None) = address(previous).call{gas: 30_000,value: refund}()",
+      "type": "node"
+     },
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       19
+      ],
+      "name": "pendingRefunds[previous] += refund",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3"
+   },
+   {
+    "check": "return-bomb",
+    "confidence": "Medium",
+    "description": "KingFixed.claimThrone() (puzzles/010-king/src/KingFixed.sol#11-21) tries to limit the gas of an external call that controls implicit decoding\n\t(ok,None) = address(previous).call{gas: 30_000,value: refund}() (puzzles/010-king/src/KingFixed.sol#18)\n",
+    "elements": [
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "name": "claimThrone",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/010-king/src/KingFixed.sol",
+      "lines": [
+       18
+      ],
+      "name": "(ok,None) = address(previous).call{gas: 30_000,value: refund}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#return-bomb"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in King.claimThrone() (puzzles/010-king/src/King.sol#10-20):\n\t- (ok,None) = address(previous).call{value: refund}() (puzzles/010-king/src/King.sol#17)\n",
+    "elements": [
+     {
+      "file": "puzzles/010-king/src/King.sol",
+      "lines": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "name": "claimThrone",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/010-king/src/King.sol",
+      "lines": [
+       17
+      ],
+      "name": "(ok,None) = address(previous).call{value: refund}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "PoolFixed.initialize(address)._owner (puzzles/008-pool/src/PoolFixed.sol#9) lacks a zero-check on :\n\t\t- owner = _owner (puzzles/008-pool/src/PoolFixed.sol#12)\n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/PoolFixed.sol",
+      "lines": [
+       9
+      ],
+      "name": "_owner",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/008-pool/src/PoolFixed.sol",
+      "lines": [
+       12
+      ],
+      "name": "owner = _owner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "naming-convention",
+    "confidence": "High",
+    "description": "Parameter PoolFixed.initialize(address)._owner (puzzles/008-pool/src/PoolFixed.sol#9) is not in mixedCase\n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/PoolFixed.sol",
+      "lines": [
+       9
+      ],
+      "name": "_owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "boolean-equal",
+    "confidence": "High",
+    "description": "Pool.initialize(address) (puzzles/008-pool/src/Pool.sol#9-13) compares to a boolean constant:\n\t-initialized == true (puzzles/008-pool/src/Pool.sol#11)\n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "name": "initialize",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       11
+      ],
+      "name": "initialized == true",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#boolean-equality"
+   },
+   {
+    "check": "constable-states",
+    "confidence": "High",
+    "description": "Pool.initialized (puzzles/008-pool/src/Pool.sol#7) should be constant \n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       7
+      ],
+      "name": "initialized",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Pool.initialize(address)._owner (puzzles/008-pool/src/Pool.sol#9) lacks a zero-check on :\n\t\t- owner = _owner (puzzles/008-pool/src/Pool.sol#12)\n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       9
+      ],
+      "name": "_owner",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       12
+      ],
+      "name": "owner = _owner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "naming-convention",
+    "confidence": "High",
+    "description": "Parameter Pool.initialize(address)._owner (puzzles/008-pool/src/Pool.sol#9) is not in mixedCase\n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       9
+      ],
+      "name": "_owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions"
+   },
+   {
+    "check": "uninitialized-state",
+    "confidence": "High",
+    "description": "Pool.initialized (puzzles/008-pool/src/Pool.sol#7) is never initialized. It is used in:\n\t- Pool.initialize(address) (puzzles/008-pool/src/Pool.sol#9-13)\n",
+    "elements": [
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       7
+      ],
+      "name": "initialized",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/008-pool/src/Pool.sol",
+      "lines": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "name": "initialize",
+      "type": "function"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-state-variables"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "fixed": {
+  "detectors": [],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "incorrect-equality",
+    "confidence": "High",
+    "description": "SevenGame.play() (puzzles/012-game/src/SevenGame.sol#9-15) uses a dangerous strict equality:\n\t- total == TARGET (puzzles/012-game/src/SevenGame.sol#14)\n",
+    "elements": [
+     {
+      "file": "puzzles/012-game/src/SevenGame.sol",
+      "lines": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "play",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/012-game/src/SevenGame.sol",
+      "lines": [
+       14
+      ],
+      "name": "total == TARGET",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities"
+   }
+  ],
+  "success": true
+ }
+}

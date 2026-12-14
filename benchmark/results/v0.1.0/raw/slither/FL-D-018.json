@@ -1,0 +1,110 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in GuardedBankFixed.withdraw() (puzzles/018-guarded/src/GuardedBankFixed.sol#26-31):\n\t- (ok,None) = msg.sender.call{value: amount}() (puzzles/018-guarded/src/GuardedBankFixed.sol#29)\n",
+    "elements": [
+     {
+      "file": "puzzles/018-guarded/src/GuardedBankFixed.sol",
+      "lines": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/018-guarded/src/GuardedBankFixed.sol",
+      "lines": [
+       29
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in GuardedBank.withdraw() (puzzles/018-guarded/src/GuardedBank.sol#26-31):\n\t- (ok,None) = msg.sender.call{value: amount}() (puzzles/018-guarded/src/GuardedBank.sol#28)\n",
+    "elements": [
+     {
+      "file": "puzzles/018-guarded/src/GuardedBank.sol",
+      "lines": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/018-guarded/src/GuardedBank.sol",
+      "lines": [
+       28
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "reentrancy-eth",
+    "confidence": "Medium",
+    "description": "Reentrancy in GuardedBank.withdraw() (puzzles/018-guarded/src/GuardedBank.sol#26-31):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: amount}() (puzzles/018-guarded/src/GuardedBank.sol#28)\n\tState variables written after the call(s):\n\t- balanceOf[msg.sender] = 0 (puzzles/018-guarded/src/GuardedBank.sol#30)\n\tGuardedBank.balanceOf (puzzles/018-guarded/src/GuardedBank.sol#6) can be used in cross function reentrancies:\n\t- GuardedBank.balanceOf (puzzles/018-guarded/src/GuardedBank.sol#6)\n\t- GuardedBank.deposit() (puzzles/018-guarded/src/GuardedBank.sol#16-18)\n\t- GuardedBank.give(address,uint256) (puzzles/018-guarded/src/GuardedBank.sol#20-24)\n",
+    "elements": [
+     {
+      "file": "puzzles/018-guarded/src/GuardedBank.sol",
+      "lines": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       31
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/018-guarded/src/GuardedBank.sol",
+      "lines": [
+       28
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     },
+     {
+      "file": "puzzles/018-guarded/src/GuardedBank.sol",
+      "lines": [
+       30
+      ],
+      "name": "balanceOf[msg.sender] = 0",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1"
+   }
+  ],
+  "success": true
+ }
+}

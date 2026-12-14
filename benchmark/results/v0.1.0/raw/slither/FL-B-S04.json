@@ -1,0 +1,104 @@
+{
+ "file": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzVesting.claim() (blitz/snippets/S04-vesting/src/BzVesting.sol#17-24):\n\t- (ok,None) = address(beneficiary).call{value: amount}() (blitz/snippets/S04-vesting/src/BzVesting.sol#22)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       22
+      ],
+      "name": "(ok,None) = address(beneficiary).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzVesting.constructor(address)._beneficiary (blitz/snippets/S04-vesting/src/BzVesting.sol#12) lacks a zero-check on :\n\t\t- beneficiary = _beneficiary (blitz/snippets/S04-vesting/src/BzVesting.sol#13)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       12
+      ],
+      "name": "_beneficiary",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       13
+      ],
+      "name": "beneficiary = _beneficiary",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "BzVesting.claim() (blitz/snippets/S04-vesting/src/BzVesting.sol#17-24) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(ok,claim failed) (blitz/snippets/S04-vesting/src/BzVesting.sol#23)\n\t- elapsed >= DURATION (blitz/snippets/S04-vesting/src/BzVesting.sol#19)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       23
+      ],
+      "name": "require(bool,string)(ok,claim failed)",
+      "type": "node"
+     },
+     {
+      "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+      "lines": [
+       19
+      ],
+      "name": "elapsed >= DURATION",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ }
+}

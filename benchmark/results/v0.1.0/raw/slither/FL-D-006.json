@@ -1,0 +1,62 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "FaucetFixed.constructor(address)._signer (puzzles/006-faucet/src/FaucetFixed.sol#10) lacks a zero-check on :\n\t\t- signer = _signer (puzzles/006-faucet/src/FaucetFixed.sol#11)\n",
+    "elements": [
+     {
+      "file": "puzzles/006-faucet/src/FaucetFixed.sol",
+      "lines": [
+       10
+      ],
+      "name": "_signer",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/006-faucet/src/FaucetFixed.sol",
+      "lines": [
+       11
+      ],
+      "name": "signer = _signer",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Faucet.constructor(address)._signer (puzzles/006-faucet/src/Faucet.sol#10) lacks a zero-check on :\n\t\t- signer = _signer (puzzles/006-faucet/src/Faucet.sol#11)\n",
+    "elements": [
+     {
+      "file": "puzzles/006-faucet/src/Faucet.sol",
+      "lines": [
+       10
+      ],
+      "name": "_signer",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/006-faucet/src/Faucet.sol",
+      "lines": [
+       11
+      ],
+      "name": "signer = _signer",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

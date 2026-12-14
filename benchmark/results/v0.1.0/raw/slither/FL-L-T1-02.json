@@ -1,0 +1,278 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "events-maths",
+    "confidence": "Medium",
+    "description": "FeeCollectorFixed.setFee(uint256) (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#20-23) should emit an event for: \n\t- feeBps = bps (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#22) \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       20,
+       21,
+       22,
+       23
+      ],
+      "name": "setFee",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       22
+      ],
+      "name": "feeBps = bps",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-events-arithmetic"
+   },
+   {
+    "check": "events-maths",
+    "confidence": "Medium",
+    "description": "FeeCollectorFixed.withdrawFees(uint256) (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#38-43) should emit an event for: \n\t- feesCollected -= amount (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#40) \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       38,
+       39,
+       40,
+       41,
+       42,
+       43
+      ],
+      "name": "withdrawFees",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       40
+      ],
+      "name": "feesCollected -= amount",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-events-arithmetic"
+   },
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "FeeCollectorFixed.owner (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in FeeCollectorFixed.withdrawFees(uint256) (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#38-43):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#41)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       38,
+       39,
+       40,
+       41,
+       42,
+       43
+      ],
+      "name": "withdrawFees",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       41
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in FeeCollectorFixed.withdrawSales() (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#31-36):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol#34)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       31,
+       32,
+       33,
+       34,
+       35,
+       36
+      ],
+      "name": "withdrawSales",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+      "lines": [
+       34
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "arbitrary-send-eth",
+    "confidence": "Medium",
+    "description": "FeeCollector.withdrawFees(uint256) (campaign/levels/T1-02-fees/src/FeeCollector.sol#36-39) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T1-02-fees/src/FeeCollector.sol#37)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       36,
+       37,
+       38,
+       39
+      ],
+      "name": "withdrawFees",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       37
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations"
+   },
+   {
+    "check": "events-maths",
+    "confidence": "Medium",
+    "description": "FeeCollector.setFee(uint256) (campaign/levels/T1-02-fees/src/FeeCollector.sol#19-22) should emit an event for: \n\t- feeBps = bps (campaign/levels/T1-02-fees/src/FeeCollector.sol#21) \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       19,
+       20,
+       21,
+       22
+      ],
+      "name": "setFee",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       21
+      ],
+      "name": "feeBps = bps",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-events-arithmetic"
+   },
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "FeeCollector.owner (campaign/levels/T1-02-fees/src/FeeCollector.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in FeeCollector.withdrawFees(uint256) (campaign/levels/T1-02-fees/src/FeeCollector.sol#36-39):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T1-02-fees/src/FeeCollector.sol#37)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       36,
+       37,
+       38,
+       39
+      ],
+      "name": "withdrawFees",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       37
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in FeeCollector.withdrawSales() (campaign/levels/T1-02-fees/src/FeeCollector.sol#29-34):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T1-02-fees/src/FeeCollector.sol#32)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       29,
+       30,
+       31,
+       32,
+       33,
+       34
+      ],
+      "name": "withdrawSales",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+      "lines": [
+       32
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

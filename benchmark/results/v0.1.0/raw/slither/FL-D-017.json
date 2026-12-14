@@ -1,0 +1,112 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "ChequesFixed.cash(address,uint256,uint256,uint8,bytes32,bytes32).to (puzzles/017-cheques/src/ChequesFixed.sol#13) lacks a zero-check on :\n\t\t- to.transfer(amount) (puzzles/017-cheques/src/ChequesFixed.sol#20)\n",
+    "elements": [
+     {
+      "file": "puzzles/017-cheques/src/ChequesFixed.sol",
+      "lines": [
+       13
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/017-cheques/src/ChequesFixed.sol",
+      "lines": [
+       20
+      ],
+      "name": "to.transfer(amount)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "ChequesFixed.constructor(address)._signer (puzzles/017-cheques/src/ChequesFixed.sol#9) lacks a zero-check on :\n\t\t- signer = _signer (puzzles/017-cheques/src/ChequesFixed.sol#10)\n",
+    "elements": [
+     {
+      "file": "puzzles/017-cheques/src/ChequesFixed.sol",
+      "lines": [
+       9
+      ],
+      "name": "_signer",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/017-cheques/src/ChequesFixed.sol",
+      "lines": [
+       10
+      ],
+      "name": "signer = _signer",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Cheques.cash(address,uint256,uint256,uint8,bytes32,bytes32).to (puzzles/017-cheques/src/Cheques.sol#13) lacks a zero-check on :\n\t\t- to.transfer(amount) (puzzles/017-cheques/src/Cheques.sol#20)\n",
+    "elements": [
+     {
+      "file": "puzzles/017-cheques/src/Cheques.sol",
+      "lines": [
+       13
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/017-cheques/src/Cheques.sol",
+      "lines": [
+       20
+      ],
+      "name": "to.transfer(amount)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Cheques.constructor(address)._signer (puzzles/017-cheques/src/Cheques.sol#9) lacks a zero-check on :\n\t\t- signer = _signer (puzzles/017-cheques/src/Cheques.sol#10)\n",
+    "elements": [
+     {
+      "file": "puzzles/017-cheques/src/Cheques.sol",
+      "lines": [
+       9
+      ],
+      "name": "_signer",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/017-cheques/src/Cheques.sol",
+      "lines": [
+       10
+      ],
+      "name": "signer = _signer",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

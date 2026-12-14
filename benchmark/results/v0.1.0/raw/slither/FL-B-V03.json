@@ -1,0 +1,96 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "BzFeeConfigFixed.owner (blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzFeeConfigFixed.setFeeTo(address).to (blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol#16) lacks a zero-check on :\n\t\t- feeTo = to (blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol#18)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol",
+      "lines": [
+       16
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol",
+      "lines": [
+       18
+      ],
+      "name": "feeTo = to",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "BzFeeConfig.owner (blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol",
+      "lines": [
+       6
+      ],
+      "name": "owner",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzFeeConfig.setFeeTo(address).to (blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol#16) lacks a zero-check on :\n\t\t- feeTo = to (blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol#17)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol",
+      "lines": [
+       16
+      ],
+      "name": "to",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol",
+      "lines": [
+       17
+      ],
+      "name": "feeTo = to",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

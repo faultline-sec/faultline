@@ -1,0 +1,192 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in EscrowFixed.withdraw() (campaign/levels/T2-03-escrow/src/EscrowFixed.sol#37-42):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T2-03-escrow/src/EscrowFixed.sol#40)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+      "lines": [
+       40
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "EscrowFixed.refund(uint256) (campaign/levels/T2-03-escrow/src/EscrowFixed.sol#30-35) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(msg.sender == d.buyer && ! d.refunded && ! d.released && block.timestamp > d.deadline,not allowed) (campaign/levels/T2-03-escrow/src/EscrowFixed.sol#32)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+      "lines": [
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "refund",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+      "lines": [
+       32
+      ],
+      "name": "require(bool,string)(msg.sender == d.buyer && ! d.refunded && ! d.released && block.timestamp > d.deadline,not allowed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "EscrowFixed.release(uint256) (campaign/levels/T2-03-escrow/src/EscrowFixed.sol#23-28) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(msg.sender == d.buyer && ! d.released && ! d.refunded,not allowed) (campaign/levels/T2-03-escrow/src/EscrowFixed.sol#25)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+      "lines": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "release",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+      "lines": [
+       25
+      ],
+      "name": "require(bool,string)(msg.sender == d.buyer && ! d.released && ! d.refunded,not allowed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in Escrow.withdraw() (campaign/levels/T2-03-escrow/src/Escrow.sol#37-42):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T2-03-escrow/src/Escrow.sol#40)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+      "lines": [
+       40
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "Escrow.refund(uint256) (campaign/levels/T2-03-escrow/src/Escrow.sol#30-35) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(msg.sender == d.buyer && ! d.refunded && block.timestamp > d.deadline,not allowed) (campaign/levels/T2-03-escrow/src/Escrow.sol#32)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+      "lines": [
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "refund",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+      "lines": [
+       32
+      ],
+      "name": "require(bool,string)(msg.sender == d.buyer && ! d.refunded && block.timestamp > d.deadline,not allowed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "Escrow.release(uint256) (campaign/levels/T2-03-escrow/src/Escrow.sol#23-28) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(msg.sender == d.buyer && ! d.released,not allowed) (campaign/levels/T2-03-escrow/src/Escrow.sol#25)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+      "lines": [
+       23,
+       24,
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "release",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+      "lines": [
+       25
+      ],
+      "name": "require(bool,string)(msg.sender == d.buyer && ! d.released,not allowed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ }
+}

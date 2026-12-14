@@ -1,0 +1,212 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "BzPocketMoneyFixed.parent (blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol",
+      "lines": [
+       6
+      ],
+      "name": "parent",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzPocketMoneyFixed.give(address,uint256) (blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol#10-14):\n\t- (ok,None) = kid.call{value: amount}() (blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol",
+      "lines": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "name": "give",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol",
+      "lines": [
+       12
+      ],
+      "name": "(ok,None) = kid.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzPocketMoneyFixed.give(address,uint256).kid (blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol#10) lacks a zero-check on :\n\t\t- (ok,None) = kid.call{value: amount}() (blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol",
+      "lines": [
+       10
+      ],
+      "name": "kid",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol",
+      "lines": [
+       12
+      ],
+      "name": "(ok,None) = kid.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "arbitrary-send-eth",
+    "confidence": "Medium",
+    "description": "BzPocketMoney.give(address,uint256) (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#10-14) sends eth to arbitrary user\n\tDangerous calls:\n\t- (ok,None) = kid.call{value: amount}() (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "name": "give",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       12
+      ],
+      "name": "(ok,None) = kid.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations"
+   },
+   {
+    "check": "immutable-states",
+    "confidence": "High",
+    "description": "BzPocketMoney.parent (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#6) should be immutable \n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       6
+      ],
+      "name": "parent",
+      "type": "variable"
+     }
+    ],
+    "impact": "Optimization",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzPocketMoney.give(address,uint256) (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#10-14):\n\t- (ok,None) = kid.call{value: amount}() (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "name": "give",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       12
+      ],
+      "name": "(ok,None) = kid.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzPocketMoney.give(address,uint256).kid (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#10) lacks a zero-check on :\n\t\t- (ok,None) = kid.call{value: amount}() (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       10
+      ],
+      "name": "kid",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       12
+      ],
+      "name": "(ok,None) = kid.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   },
+   {
+    "check": "tx-origin",
+    "confidence": "Medium",
+    "description": "BzPocketMoney.give(address,uint256) (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#10-14) uses tx.origin for authorization: require(bool,string)(tx.origin == parent,parent only) (blitz/snippets/V02-pocket/src/BzPocketMoney.sol#11)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "name": "give",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+      "lines": [
+       11
+      ],
+      "name": "require(bool,string)(tx.origin == parent,parent only)",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin"
+   }
+  ],
+  "success": true
+ }
+}

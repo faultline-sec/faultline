@@ -1,0 +1,20 @@
+{
+ "file": {
+  "errors": [],
+  "results": [
+   {
+    "check_id": "basic-arithmetic-underflow",
+    "end_line": 18,
+    "severity": "INFO",
+    "start_line": 18
+   },
+   {
+    "check_id": "basic-arithmetic-underflow",
+    "end_line": 19,
+    "severity": "INFO",
+    "start_line": 19
+   }
+  ],
+  "version": "1.189.0"
+ }
+}

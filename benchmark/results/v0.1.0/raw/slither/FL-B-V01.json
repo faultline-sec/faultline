@@ -1,0 +1,108 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzTipJarFixed.collect() (blitz/snippets/V01-tipjar/src/BzTipJarFixed.sol#12-17):\n\t- (ok,None) = msg.sender.call{value: amount}() (blitz/snippets/V01-tipjar/src/BzTipJarFixed.sol#15)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJarFixed.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "collect",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJarFixed.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = msg.sender.call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzTipJar.collect() (blitz/snippets/V01-tipjar/src/BzTipJar.sol#12-16):\n\t- (ok,None) = msg.sender.call{value: tips[msg.sender]}() (blitz/snippets/V01-tipjar/src/BzTipJar.sol#13)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJar.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      "name": "collect",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJar.sol",
+      "lines": [
+       13
+      ],
+      "name": "(ok,None) = msg.sender.call{value: tips[msg.sender]}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "reentrancy-eth",
+    "confidence": "Medium",
+    "description": "Reentrancy in BzTipJar.collect() (blitz/snippets/V01-tipjar/src/BzTipJar.sol#12-16):\n\tExternal calls:\n\t- (ok,None) = msg.sender.call{value: tips[msg.sender]}() (blitz/snippets/V01-tipjar/src/BzTipJar.sol#13)\n\tState variables written after the call(s):\n\t- tips[msg.sender] = 0 (blitz/snippets/V01-tipjar/src/BzTipJar.sol#15)\n\tBzTipJar.tips (blitz/snippets/V01-tipjar/src/BzTipJar.sol#6) can be used in cross function reentrancies:\n\t- BzTipJar.collect() (blitz/snippets/V01-tipjar/src/BzTipJar.sol#12-16)\n\t- BzTipJar.tip(address) (blitz/snippets/V01-tipjar/src/BzTipJar.sol#8-10)\n\t- BzTipJar.tips (blitz/snippets/V01-tipjar/src/BzTipJar.sol#6)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJar.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      "name": "collect",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJar.sol",
+      "lines": [
+       13
+      ],
+      "name": "(ok,None) = msg.sender.call{value: tips[msg.sender]}()",
+      "type": "node"
+     },
+     {
+      "file": "blitz/snippets/V01-tipjar/src/BzTipJar.sol",
+      "lines": [
+       15
+      ],
+      "name": "tips[msg.sender] = 0",
+      "type": "node"
+     }
+    ],
+    "impact": "High",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1"
+   }
+  ],
+  "success": true
+ }
+}

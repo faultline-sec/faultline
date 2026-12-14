@@ -1,0 +1,256 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxStakingPatchA.claim() (patch/challenges/P04-staking/src/PxStakingPatchA.sol#37-44):\n\t- (ok,None) = address(msg.sender).call{value: reward}() (patch/challenges/P04-staking/src/PxStakingPatchA.sol#42)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+      "lines": [
+       42
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: reward}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxStakingPatchA.unstake(uint256) (patch/challenges/P04-staking/src/PxStakingPatchA.sol#30-35):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (patch/challenges/P04-staking/src/PxStakingPatchA.sol#33)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+      "lines": [
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "unstake",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+      "lines": [
+       33
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "PxStakingPatchA.claim() (patch/challenges/P04-staking/src/PxStakingPatchA.sol#37-44) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(ok,claim failed) (patch/challenges/P04-staking/src/PxStakingPatchA.sol#43)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+      "lines": [
+       43
+      ],
+      "name": "require(bool,string)(ok,claim failed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "incorrect-equality",
+    "confidence": "High",
+    "description": "PxStaking.stake() (patch/challenges/P04-staking/src/PxStaking.sol#25-28) uses a dangerous strict equality:\n\t- lastUpdate[msg.sender] == 0 (patch/challenges/P04-staking/src/PxStaking.sol#26)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "stake",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       26
+      ],
+      "name": "lastUpdate[msg.sender] == 0",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxStaking.claim() (patch/challenges/P04-staking/src/PxStaking.sol#37-44):\n\t- (ok,None) = address(msg.sender).call{value: reward}() (patch/challenges/P04-staking/src/PxStaking.sol#42)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       42
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: reward}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PxStaking.unstake(uint256) (patch/challenges/P04-staking/src/PxStaking.sol#30-35):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (patch/challenges/P04-staking/src/PxStaking.sol#33)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "unstake",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       33
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "PxStaking.claim() (patch/challenges/P04-staking/src/PxStaking.sol#37-44) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(ok,claim failed) (patch/challenges/P04-staking/src/PxStaking.sol#43)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       43
+      ],
+      "name": "require(bool,string)(ok,claim failed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "PxStaking.stake() (patch/challenges/P04-staking/src/PxStaking.sol#25-28) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- lastUpdate[msg.sender] == 0 (patch/challenges/P04-staking/src/PxStaking.sol#26)\n",
+    "elements": [
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "stake",
+      "type": "function"
+     },
+     {
+      "file": "patch/challenges/P04-staking/src/PxStaking.sol",
+      "lines": [
+       26
+      ],
+      "name": "lastUpdate[msg.sender] == 0",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ }
+}

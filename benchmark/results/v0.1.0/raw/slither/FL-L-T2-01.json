@@ -1,0 +1,256 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in StakingPoolFixed.claim() (campaign/levels/T2-01-staking/src/StakingPoolFixed.sol#37-44):\n\t- (ok,None) = address(msg.sender).call{value: reward}() (campaign/levels/T2-01-staking/src/StakingPoolFixed.sol#42)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+      "lines": [
+       42
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: reward}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in StakingPoolFixed.unstake(uint256) (campaign/levels/T2-01-staking/src/StakingPoolFixed.sol#30-35):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T2-01-staking/src/StakingPoolFixed.sol#33)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+      "lines": [
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "unstake",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+      "lines": [
+       33
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "StakingPoolFixed.claim() (campaign/levels/T2-01-staking/src/StakingPoolFixed.sol#37-44) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(ok,claim failed) (campaign/levels/T2-01-staking/src/StakingPoolFixed.sol#43)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+      "lines": [
+       43
+      ],
+      "name": "require(bool,string)(ok,claim failed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "incorrect-equality",
+    "confidence": "High",
+    "description": "StakingPool.stake() (campaign/levels/T2-01-staking/src/StakingPool.sol#25-28) uses a dangerous strict equality:\n\t- lastUpdate[msg.sender] == 0 (campaign/levels/T2-01-staking/src/StakingPool.sol#26)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "stake",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       26
+      ],
+      "name": "lastUpdate[msg.sender] == 0",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in StakingPool.claim() (campaign/levels/T2-01-staking/src/StakingPool.sol#37-44):\n\t- (ok,None) = address(msg.sender).call{value: reward}() (campaign/levels/T2-01-staking/src/StakingPool.sol#42)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       42
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: reward}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in StakingPool.unstake(uint256) (campaign/levels/T2-01-staking/src/StakingPool.sol#30-35):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T2-01-staking/src/StakingPool.sol#33)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ],
+      "name": "unstake",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       33
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "StakingPool.claim() (campaign/levels/T2-01-staking/src/StakingPool.sol#37-44) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(ok,claim failed) (campaign/levels/T2-01-staking/src/StakingPool.sol#43)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44
+      ],
+      "name": "claim",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       43
+      ],
+      "name": "require(bool,string)(ok,claim failed)",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   },
+   {
+    "check": "timestamp",
+    "confidence": "Medium",
+    "description": "StakingPool.stake() (campaign/levels/T2-01-staking/src/StakingPool.sol#25-28) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- lastUpdate[msg.sender] == 0 (campaign/levels/T2-01-staking/src/StakingPool.sol#26)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       25,
+       26,
+       27,
+       28
+      ],
+      "name": "stake",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+      "lines": [
+       26
+      ],
+      "name": "lastUpdate[msg.sender] == 0",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp"
+   }
+  ],
+  "success": true
+ }
+}

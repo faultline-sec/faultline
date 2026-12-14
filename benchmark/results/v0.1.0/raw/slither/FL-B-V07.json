@@ -1,0 +1,99 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzGoalFixed.finish() (blitz/snippets/V07-goal/src/BzGoalFixed.sol#11-15):\n\t- (ok,None) = address(organiser).call{value: address(this).balance}() (blitz/snippets/V07-goal/src/BzGoalFixed.sol#13)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V07-goal/src/BzGoalFixed.sol",
+      "lines": [
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "finish",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V07-goal/src/BzGoalFixed.sol",
+      "lines": [
+       13
+      ],
+      "name": "(ok,None) = address(organiser).call{value: address(this).balance}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "incorrect-equality",
+    "confidence": "High",
+    "description": "BzGoal.finish() (blitz/snippets/V07-goal/src/BzGoal.sol#11-15) uses a dangerous strict equality:\n\t- require(bool,string)(address(this).balance == GOAL,goal not reached) (blitz/snippets/V07-goal/src/BzGoal.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V07-goal/src/BzGoal.sol",
+      "lines": [
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "finish",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V07-goal/src/BzGoal.sol",
+      "lines": [
+       12
+      ],
+      "name": "require(bool,string)(address(this).balance == GOAL,goal not reached)",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzGoal.finish() (blitz/snippets/V07-goal/src/BzGoal.sol#11-15):\n\t- (ok,None) = address(organiser).call{value: address(this).balance}() (blitz/snippets/V07-goal/src/BzGoal.sol#13)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V07-goal/src/BzGoal.sol",
+      "lines": [
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "finish",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V07-goal/src/BzGoal.sol",
+      "lines": [
+       13
+      ],
+      "name": "(ok,None) = address(organiser).call{value: address(this).balance}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

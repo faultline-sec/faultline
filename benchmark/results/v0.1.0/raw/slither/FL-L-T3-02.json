@@ -1,0 +1,134 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PresaleFixed.finalize() (campaign/levels/T3-02-presale/src/PresaleFixed.sol#34-39):\n\t- (ok,None) = address(owner).call{value: address(this).balance}() (campaign/levels/T3-02-presale/src/PresaleFixed.sol#37)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-02-presale/src/PresaleFixed.sol",
+      "lines": [
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ],
+      "name": "finalize",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-02-presale/src/PresaleFixed.sol",
+      "lines": [
+       37
+      ],
+      "name": "(ok,None) = address(owner).call{value: address(this).balance}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in PresaleFixed.refund() (campaign/levels/T3-02-presale/src/PresaleFixed.sol#26-32):\n\t- (ok,None) = address(msg.sender).call{value: paid[msg.sender]}() (campaign/levels/T3-02-presale/src/PresaleFixed.sol#30)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-02-presale/src/PresaleFixed.sol",
+      "lines": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32
+      ],
+      "name": "refund",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-02-presale/src/PresaleFixed.sol",
+      "lines": [
+       30
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: paid[msg.sender]}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in Presale.finalize() (campaign/levels/T3-02-presale/src/Presale.sol#32-37):\n\t- (ok,None) = address(owner).call{value: address(this).balance}() (campaign/levels/T3-02-presale/src/Presale.sol#35)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-02-presale/src/Presale.sol",
+      "lines": [
+       32,
+       33,
+       34,
+       35,
+       36,
+       37
+      ],
+      "name": "finalize",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-02-presale/src/Presale.sol",
+      "lines": [
+       35
+      ],
+      "name": "(ok,None) = address(owner).call{value: address(this).balance}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in Presale.refund() (campaign/levels/T3-02-presale/src/Presale.sol#24-30):\n\t- (ok,None) = address(msg.sender).call{value: price()}() (campaign/levels/T3-02-presale/src/Presale.sol#28)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-02-presale/src/Presale.sol",
+      "lines": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30
+      ],
+      "name": "refund",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-02-presale/src/Presale.sol",
+      "lines": [
+       28
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: price()}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

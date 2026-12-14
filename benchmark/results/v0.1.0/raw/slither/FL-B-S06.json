@@ -1,0 +1,65 @@
+{
+ "file": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzVoucher.redeem(uint256,uint256,uint8,bytes32,bytes32) (blitz/snippets/S06-voucher/src/BzVoucher.sol#13-21):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (blitz/snippets/S06-voucher/src/BzVoucher.sol#19)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+      "lines": [
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "name": "redeem",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+      "lines": [
+       19
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "BzVoucher.constructor(address)._signer (blitz/snippets/S06-voucher/src/BzVoucher.sol#9) lacks a zero-check on :\n\t\t- signer = _signer (blitz/snippets/S06-voucher/src/BzVoucher.sol#10)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+      "lines": [
+       9
+      ],
+      "name": "_signer",
+      "type": "variable"
+     },
+     {
+      "file": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+      "lines": [
+       10
+      ],
+      "name": "signer = _signer",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "fixed": {
+  "detectors": [],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [],
+  "success": true
+ }
+}

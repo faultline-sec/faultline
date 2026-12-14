@@ -1,0 +1,135 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in AuctionFixed.close() (campaign/levels/T3-01-auction/src/AuctionFixed.sol#28-34):\n\t- (ok,None) = address(seller).call{value: leadingBid}() (campaign/levels/T3-01-auction/src/AuctionFixed.sol#32)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+      "lines": [
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34
+      ],
+      "name": "close",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+      "lines": [
+       32
+      ],
+      "name": "(ok,None) = address(seller).call{value: leadingBid}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in AuctionFixed.withdraw() (campaign/levels/T3-01-auction/src/AuctionFixed.sol#20-26):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T3-01-auction/src/AuctionFixed.sol#24)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+      "lines": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+      "lines": [
+       24
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in Auction.close() (campaign/levels/T3-01-auction/src/Auction.sol#27-33):\n\t- (ok,None) = address(seller).call{value: leadingBid}() (campaign/levels/T3-01-auction/src/Auction.sol#31)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-01-auction/src/Auction.sol",
+      "lines": [
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33
+      ],
+      "name": "close",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-01-auction/src/Auction.sol",
+      "lines": [
+       31
+      ],
+      "name": "(ok,None) = address(seller).call{value: leadingBid}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   },
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in Auction.withdraw() (campaign/levels/T3-01-auction/src/Auction.sol#20-25):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (campaign/levels/T3-01-auction/src/Auction.sol#23)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T3-01-auction/src/Auction.sol",
+      "lines": [
+       20,
+       21,
+       22,
+       23,
+       24,
+       25
+      ],
+      "name": "withdraw",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T3-01-auction/src/Auction.sol",
+      "lines": [
+       23
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

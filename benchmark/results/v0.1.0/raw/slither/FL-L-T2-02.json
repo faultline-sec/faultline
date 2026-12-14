@@ -1,0 +1,72 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in TokenShopFixed.sell(uint256) (campaign/levels/T2-02-shop/src/TokenShopFixed.sol#17-22):\n\t- (ok,None) = address(msg.sender).call{value: payout}() (campaign/levels/T2-02-shop/src/TokenShopFixed.sol#20)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-02-shop/src/TokenShopFixed.sol",
+      "lines": [
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ],
+      "name": "sell",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-02-shop/src/TokenShopFixed.sol",
+      "lines": [
+       20
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: payout}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in TokenShop.sell(uint256) (campaign/levels/T2-02-shop/src/TokenShop.sol#17-22):\n\t- (ok,None) = address(msg.sender).call{value: payout}() (campaign/levels/T2-02-shop/src/TokenShop.sol#20)\n",
+    "elements": [
+     {
+      "file": "campaign/levels/T2-02-shop/src/TokenShop.sol",
+      "lines": [
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ],
+      "name": "sell",
+      "type": "function"
+     },
+     {
+      "file": "campaign/levels/T2-02-shop/src/TokenShop.sol",
+      "lines": [
+       20
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: payout}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "fixed": {
+  "detectors": [],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "divide-before-multiply",
+    "confidence": "Medium",
+    "description": "Exchange.swap() (puzzles/011-exchange/src/Exchange.sol#9-14) performs a multiplication on the result of a division:\n\t- fee = msg.value / 10_000 * FEE_BPS (puzzles/011-exchange/src/Exchange.sol#10)\n",
+    "elements": [
+     {
+      "file": "puzzles/011-exchange/src/Exchange.sol",
+      "lines": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "name": "swap",
+      "type": "function"
+     },
+     {
+      "file": "puzzles/011-exchange/src/Exchange.sol",
+      "lines": [
+       10
+      ],
+      "name": "fee = msg.value / 10_000 * FEE_BPS",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply"
+   }
+  ],
+  "success": true
+ }
+}

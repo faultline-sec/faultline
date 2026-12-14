@@ -1,0 +1,62 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "VoucherFixed.setSigner(address).newSigner (puzzles/007-voucher/src/VoucherFixed.sol#15) lacks a zero-check on :\n\t\t- signer = newSigner (puzzles/007-voucher/src/VoucherFixed.sol#17)\n",
+    "elements": [
+     {
+      "file": "puzzles/007-voucher/src/VoucherFixed.sol",
+      "lines": [
+       15
+      ],
+      "name": "newSigner",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/007-voucher/src/VoucherFixed.sol",
+      "lines": [
+       17
+      ],
+      "name": "signer = newSigner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "missing-zero-check",
+    "confidence": "Medium",
+    "description": "Voucher.setSigner(address).newSigner (puzzles/007-voucher/src/Voucher.sol#15) lacks a zero-check on :\n\t\t- signer = newSigner (puzzles/007-voucher/src/Voucher.sol#17)\n",
+    "elements": [
+     {
+      "file": "puzzles/007-voucher/src/Voucher.sol",
+      "lines": [
+       15
+      ],
+      "name": "newSigner",
+      "type": "variable"
+     },
+     {
+      "file": "puzzles/007-voucher/src/Voucher.sol",
+      "lines": [
+       17
+      ],
+      "name": "signer = newSigner",
+      "type": "node"
+     }
+    ],
+    "impact": "Low",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation"
+   }
+  ],
+  "success": true
+ }
+}

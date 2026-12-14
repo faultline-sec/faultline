@@ -1,0 +1,71 @@
+{
+ "fixed": {
+  "detectors": [
+   {
+    "check": "low-level-calls",
+    "confidence": "High",
+    "description": "Low level call in BzRefundsFixed.collect() (blitz/snippets/V04-refunds/src/BzRefundsFixed.sol#12-17):\n\t- (ok,None) = address(msg.sender).call{value: amount}() (blitz/snippets/V04-refunds/src/BzRefundsFixed.sol#15)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V04-refunds/src/BzRefundsFixed.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "name": "collect",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V04-refunds/src/BzRefundsFixed.sol",
+      "lines": [
+       15
+      ],
+      "name": "(ok,None) = address(msg.sender).call{value: amount}()",
+      "type": "node"
+     }
+    ],
+    "impact": "Informational",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "unchecked-send",
+    "confidence": "Medium",
+    "description": "BzRefunds.collect() (blitz/snippets/V04-refunds/src/BzRefunds.sol#12-16) ignores return value by address(msg.sender).send(amount) (blitz/snippets/V04-refunds/src/BzRefunds.sol#15)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V04-refunds/src/BzRefunds.sol",
+      "lines": [
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      "name": "collect",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V04-refunds/src/BzRefunds.sol",
+      "lines": [
+       15
+      ],
+      "name": "address(msg.sender).send(amount)",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#unchecked-send"
+   }
+  ],
+  "success": true
+ }
+}

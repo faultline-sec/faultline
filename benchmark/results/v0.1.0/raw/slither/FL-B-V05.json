@@ -1,0 +1,41 @@
+{
+ "fixed": {
+  "detectors": [],
+  "success": true
+ },
+ "vulnerable": {
+  "detectors": [
+   {
+    "check": "divide-before-multiply",
+    "confidence": "Medium",
+    "description": "BzRoyalty.recordSale(address,address,uint256) (blitz/snippets/V05-royalty/src/BzRoyalty.sol#10-15) performs a multiplication on the result of a division:\n\t- royalty = price / 100 * ROYALTY_PERCENT (blitz/snippets/V05-royalty/src/BzRoyalty.sol#12)\n",
+    "elements": [
+     {
+      "file": "blitz/snippets/V05-royalty/src/BzRoyalty.sol",
+      "lines": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "name": "recordSale",
+      "type": "function"
+     },
+     {
+      "file": "blitz/snippets/V05-royalty/src/BzRoyalty.sol",
+      "lines": [
+       12
+      ],
+      "name": "royalty = price / 100 * ROYALTY_PERCENT",
+      "type": "node"
+     }
+    ],
+    "impact": "Medium",
+    "reference": "https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply"
+   }
+  ],
+  "success": true
+ }
+}
