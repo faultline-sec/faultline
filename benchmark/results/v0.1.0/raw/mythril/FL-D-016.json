@@ -1,0 +1,126 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 621,
+    "contract": "TokenVaultFixed",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "puzzles/016-vault/src/TokenVaultFixed.sol",
+    "function": "deposit(uint256)",
+    "lineno": 20,
+    "max_gas_used": 63199,
+    "min_gas_used": 8067,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 800,
+    "contract": "TokenVaultFixed",
+    "description": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.",
+    "filename": "puzzles/016-vault/src/TokenVaultFixed.sol",
+    "function": "deposit(uint256)",
+    "lineno": 21,
+    "max_gas_used": 63199,
+    "min_gas_used": 8067,
+    "severity": "Medium",
+    "sourceMap": ":30",
+    "swc-id": "107",
+    "title": "State access after external call"
+   },
+   {
+    "address": 816,
+    "contract": "TokenVaultFixed",
+    "description": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.",
+    "filename": "puzzles/016-vault/src/TokenVaultFixed.sol",
+    "function": "deposit(uint256)",
+    "lineno": 21,
+    "max_gas_used": 63199,
+    "min_gas_used": 8067,
+    "severity": "Medium",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "State access after external call"
+   },
+   {
+    "address": 398,
+    "contract": "TokenVaultFixed",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "puzzles/016-vault/src/TokenVaultFixed.sol",
+    "function": "withdraw(uint256)",
+    "lineno": 26,
+    "max_gas_used": 62933,
+    "min_gas_used": 7896,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 621,
+    "contract": "TokenVault",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "puzzles/016-vault/src/TokenVault.sol",
+    "function": "deposit(uint256)",
+    "lineno": 20,
+    "max_gas_used": 63187,
+    "min_gas_used": 8055,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 738,
+    "contract": "TokenVault",
+    "description": "Read of persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.",
+    "filename": "puzzles/016-vault/src/TokenVault.sol",
+    "function": "deposit(uint256)",
+    "lineno": 21,
+    "max_gas_used": 63187,
+    "min_gas_used": 8055,
+    "severity": "Medium",
+    "sourceMap": ":30",
+    "swc-id": "107",
+    "title": "State access after external call"
+   },
+   {
+    "address": 754,
+    "contract": "TokenVault",
+    "description": "Write to persistent state following external call\nThe contract account state is accessed after an external call to a user defined address. To prevent reentrancy issues, consider accessing the state only before the call, especially if the callee is untrusted. Alternatively, a reentrancy lock can be used to prevent untrusted callees from re-entering the contract in an intermediate state.",
+    "filename": "puzzles/016-vault/src/TokenVault.sol",
+    "function": "deposit(uint256)",
+    "lineno": 21,
+    "max_gas_used": 63187,
+    "min_gas_used": 8055,
+    "severity": "Medium",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "State access after external call"
+   },
+   {
+    "address": 398,
+    "contract": "TokenVault",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "puzzles/016-vault/src/TokenVault.sol",
+    "function": "withdraw(uint256)",
+    "lineno": 26,
+    "max_gas_used": 62933,
+    "min_gas_used": 7896,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ }
+}

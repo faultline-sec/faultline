@@ -1,0 +1,9 @@
+{
+ "about": "Ground-truth lines for cases whose challenge file does not carry answer_lines. Patch It challenges are solved by choosing a patch, not a line, so the bug lines are stated here.",
+ "answer_lines": {
+  "FL-P-P01": {"lines": [14, 16], "why": "The external call (14) happens before the balance is zeroed (16)."},
+  "FL-P-P02": {"lines": [12, 13], "why": "setOwner (12) changes the owner (13) with no check on the caller."},
+  "FL-P-P03": {"lines": [12], "why": "The cost is rounded down, in the buyer's favour."},
+  "FL-P-P04": {"lines": [26], "why": "The reward clock is only started on the first deposit, so a later top-up is paid as if it had been staked all along."}
+ }
+}

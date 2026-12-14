@@ -1,0 +1,2018 @@
+{
+ "benchmark": "Faultline Beat the Scanner",
+ "version": "0.1.0",
+ "as_of": "2026-12-13",
+ "solc": "0.8.24",
+ "counts": {
+  "cases": 40,
+  "standard": 37,
+  "scanner_clean": 3,
+  "decoys": 8,
+  "classes": 23
+ },
+ "any_tool_detected": 21,
+ "tools": [
+  {
+   "id": "slither",
+   "name": "Slither",
+   "version": "0.11.6",
+   "kind": "static analysis",
+   "ci": "rerun",
+   "cases": 40,
+   "detected": 20,
+   "detected_line_level": 17,
+   "flagged_both": 5,
+   "missed": 15,
+   "standard": {
+    "cases": 37,
+    "detected": 20
+   },
+   "scanner_clean": {
+    "cases": 3,
+    "detected": 0
+   },
+   "safe_contracts": 48,
+   "false_alarm_contracts": 21,
+   "fixed_with_alarm": 18,
+   "decoys_with_alarm": 3,
+   "off_target_cases": 11
+  },
+  {
+   "id": "semgrep",
+   "name": "Semgrep + Decurity smart-contract rules",
+   "version": "1.189.0",
+   "kind": "pattern matching",
+   "ci": "published-outputs",
+   "cases": 40,
+   "detected": 4,
+   "detected_line_level": 4,
+   "flagged_both": 0,
+   "missed": 36,
+   "standard": {
+    "cases": 37,
+    "detected": 4
+   },
+   "scanner_clean": {
+    "cases": 3,
+    "detected": 0
+   },
+   "safe_contracts": 48,
+   "false_alarm_contracts": 0,
+   "fixed_with_alarm": 0,
+   "decoys_with_alarm": 0,
+   "off_target_cases": 0
+  },
+  {
+   "id": "mythril",
+   "name": "Mythril",
+   "version": "0.24.8",
+   "kind": "symbolic execution",
+   "ci": "published-outputs",
+   "cases": 40,
+   "detected": 11,
+   "detected_line_level": 11,
+   "flagged_both": 3,
+   "missed": 26,
+   "standard": {
+    "cases": 37,
+    "detected": 11
+   },
+   "scanner_clean": {
+    "cases": 3,
+    "detected": 0
+   },
+   "safe_contracts": 48,
+   "false_alarm_contracts": 33,
+   "fixed_with_alarm": 28,
+   "decoys_with_alarm": 5,
+   "off_target_cases": 22
+  }
+ ],
+ "not_run": [
+  {
+   "id": "aderyn",
+   "name": "Aderyn",
+   "version": "0.3.4",
+   "why": "Not run in this version. It could not be installed in the environment used for this release: building it and running it both download Solidity compiler lists from a host that environment blocks, and its release binaries were blocked too. Planned for the next version."
+  }
+ ],
+ "classes": [
+  {
+   "id": "FL-CL-0001",
+   "slug": "cross-reentrancy",
+   "name": "Cross-function reentrancy",
+   "cases": 1,
+   "detected": {
+    "slither": 1,
+    "semgrep": 0,
+    "mythril": 1
+   },
+   "any_tool": 1
+  },
+  {
+   "id": "FL-CL-0002",
+   "slug": "reentrancy-basic",
+   "name": "Reentrancy",
+   "cases": 4,
+   "detected": {
+    "slither": 4,
+    "semgrep": 0,
+    "mythril": 4
+   },
+   "any_tool": 4
+  },
+  {
+   "id": "FL-CL-0003",
+   "slug": "tx-origin",
+   "name": "tx.origin authentication",
+   "cases": 3,
+   "detected": {
+    "slither": 3,
+    "semgrep": 0,
+    "mythril": 3
+   },
+   "any_tool": 3
+  },
+  {
+   "id": "FL-CL-0004",
+   "slug": "access-control",
+   "name": "Missing access control",
+   "cases": 4,
+   "detected": {
+    "slither": 1,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 1
+  },
+  {
+   "id": "FL-CL-0005",
+   "slug": "initializer",
+   "name": "Broken initializer",
+   "cases": 2,
+   "detected": {
+    "slither": 2,
+    "semgrep": 2,
+    "mythril": 0
+   },
+   "any_tool": 2
+  },
+  {
+   "id": "FL-CL-0006",
+   "slug": "private-data",
+   "name": "Private data on-chain",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0007",
+   "slug": "memory-storage",
+   "name": "Memory vs storage",
+   "cases": 2,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0008",
+   "slug": "stale-cache",
+   "name": "Stale cached values",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0009",
+   "slug": "payment-check",
+   "name": "Incorrect payment check",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0010",
+   "slug": "precision",
+   "name": "Divide before multiply",
+   "cases": 2,
+   "detected": {
+    "slither": 2,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 2
+  },
+  {
+   "id": "FL-CL-0011",
+   "slug": "rounding",
+   "name": "Rounding in the user's favour",
+   "cases": 2,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0012",
+   "slug": "downcast",
+   "name": "Unsafe downcast",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 1
+   },
+   "any_tool": 1
+  },
+  {
+   "id": "FL-CL-0013",
+   "slug": "checkpoint",
+   "name": "Missing reward checkpoint",
+   "cases": 2,
+   "detected": {
+    "slither": 2,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 2
+  },
+  {
+   "id": "FL-CL-0014",
+   "slug": "allowance",
+   "name": "Allowance not decreased",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0015",
+   "slug": "unchecked-send",
+   "name": "Unchecked send or call result",
+   "cases": 2,
+   "detected": {
+    "slither": 2,
+    "semgrep": 0,
+    "mythril": 2
+   },
+   "any_tool": 2
+  },
+  {
+   "id": "FL-CL-0016",
+   "slug": "unchecked-erc20",
+   "name": "Unchecked ERC-20 return value",
+   "cases": 1,
+   "detected": {
+    "slither": 1,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 1
+  },
+  {
+   "id": "FL-CL-0017",
+   "slug": "dos-refund",
+   "name": "Denial of service by a failing recipient",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0018",
+   "slug": "balance-reliance",
+   "name": "Relying on address(this).balance",
+   "cases": 2,
+   "detected": {
+    "slither": 2,
+    "semgrep": 2,
+    "mythril": 0
+   },
+   "any_tool": 2
+  },
+  {
+   "id": "FL-CL-0019",
+   "slug": "sig-replay",
+   "name": "Signature replay",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0020",
+   "slug": "ecrecover-zero",
+   "name": "ecrecover returning address(0)",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0021",
+   "slug": "sig-malleability",
+   "name": "Signature malleability",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0022",
+   "slug": "state-machine",
+   "name": "State machine gaps",
+   "cases": 1,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  },
+  {
+   "id": "FL-CL-0023",
+   "slug": "business-logic",
+   "name": "Business logic flaws",
+   "cases": 3,
+   "detected": {
+    "slither": 0,
+    "semgrep": 0,
+    "mythril": 0
+   },
+   "any_tool": 0
+  }
+ ],
+ "cases": [
+  {
+   "id": "FL-D-001",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "The Generous Vault",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "reentrancy-eth"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-107 State access after external call"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-002",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Owner's Orders",
+   "class": "FL-CL-0003",
+   "class_slug": "tx-origin",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "arbitrary-send-eth",
+      "tx-origin"
+     ],
+     "line_level": true,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-115 Dependence on tx.origin"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-003",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Change of Ownership",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "tools": {
+    "slither": {
+     "outcome": "flagged-both",
+     "checks": [
+      "missing-zero-check"
+     ],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "events-access",
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-004",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Groundhog Withdrawal",
+   "class": "FL-CL-0007",
+   "class_slug": "memory-storage",
+   "tools": {
+    "slither": {
+     "outcome": "flagged-both",
+     "checks": [
+      "timestamp"
+     ],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "timestamp"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-114 Transaction Order Dependence",
+      "SWC-116 Dependence on predictable environment variable"
+     ],
+     "fixed_alarms": [
+      "SWC-114 Transaction Order Dependence",
+      "SWC-116 Dependence on predictable environment variable"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-005",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Bulk Discount",
+   "class": "FL-CL-0009",
+   "class_slug": "payment-check",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-006",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Copy-Paste Signature",
+   "class": "FL-CL-0019",
+   "class_slug": "sig-replay",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-113 Multiple Calls in a Single Transaction"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-113 Multiple Calls in a Single Transaction"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-007",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Nobody Signed This",
+   "class": "FL-CL-0020",
+   "class_slug": "ecrecover-zero",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-113 Multiple Calls in a Single Transaction"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-113 Multiple Calls in a Single Transaction"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-008",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Initialize Me Again",
+   "class": "FL-CL-0005",
+   "class_slug": "initializer",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "uninitialized-state"
+     ],
+     "line_level": false,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "detected",
+     "checks": [
+      "missing-assignment"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-009",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Money Printer",
+   "class": "FL-CL-0008",
+   "class_slug": "stale-cache",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-010",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "The Eternal King",
+   "class": "FL-CL-0017",
+   "class_slug": "dos-refund",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "reentrancy-benign",
+      "return-bomb"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "flagged-both",
+     "checks": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-011",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Small Change",
+   "class": "FL-CL-0010",
+   "class_slug": "precision",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "divide-before-multiply"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-012",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Seven Never Comes",
+   "class": "FL-CL-0018",
+   "class_slug": "balance-reliance",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "incorrect-equality"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "detected",
+     "checks": [
+      "exact-balance-check"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal"
+     ],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-013",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Lost in the Mail",
+   "class": "FL-CL-0015",
+   "class_slug": "unchecked-send",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "unchecked-send"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-104 Unchecked return value from external call"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-014",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Trust the DEX",
+   "class": "FL-CL-0014",
+   "class_slug": "allowance",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-015",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Sixty-Four Bits of Trust",
+   "class": "FL-CL-0012",
+   "class_slug": "downcast",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-105 Unprotected Ether Withdrawal"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-D-016",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Promises, Promises",
+   "class": "FL-CL-0016",
+   "class_slug": "unchecked-erc20",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "unchecked-transfer"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "reentrancy-benign"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "flagged-both",
+     "checks": [
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "line_level": false,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-107 State access after external call"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-107 State access after external call"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-017",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Cashed Twice",
+   "class": "FL-CL-0021",
+   "class_slug": "sig-malleability",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-113 Multiple Calls in a Single Transaction"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-113 Multiple Calls in a Single Transaction"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-D-018",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "The Guard Had a Gap",
+   "class": "FL-CL-0001",
+   "class_slug": "cross-reentrancy",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "reentrancy-eth"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-107 State access after external call"
+     ],
+     "line_level": true,
+     "off_target": [
+      "SWC-107 State access after external call"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-107 State access after external call",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T1-01",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Piggy Bank",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "reentrancy-eth"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-107 State access after external call"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T1-02",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Fee Collector",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "arbitrary-send-eth"
+     ],
+     "line_level": false,
+     "off_target": [
+      "events-maths"
+     ],
+     "fixed_alarms": [
+      "events-maths"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T1-03",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Lost Keys",
+   "class": "FL-CL-0006",
+   "class_slug": "private-data",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T1-04",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Family Wallet",
+   "class": "FL-CL-0003",
+   "class_slug": "tx-origin",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "arbitrary-send-eth",
+      "tx-origin"
+     ],
+     "line_level": true,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-115 Dependence on tx.origin"
+     ],
+     "line_level": true,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T2-01",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Ten Percent",
+   "class": "FL-CL-0013",
+   "class_slug": "checkpoint",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "incorrect-equality",
+      "timestamp"
+     ],
+     "line_level": true,
+     "off_target": [
+      "timestamp"
+     ],
+     "fixed_alarms": [
+      "timestamp"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-116 Dependence on predictable environment variable"
+     ],
+     "fixed_alarms": [
+      "SWC-116 Dependence on predictable environment variable"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T2-02",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Token Shop",
+   "class": "FL-CL-0011",
+   "class_slug": "rounding",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T2-03",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Safe Hands",
+   "class": "FL-CL-0022",
+   "class_slug": "state-machine",
+   "tools": {
+    "slither": {
+     "outcome": "flagged-both",
+     "checks": [
+      "timestamp"
+     ],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "timestamp"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "flagged-both",
+     "checks": [
+      "SWC-116 Dependence on predictable environment variable"
+     ],
+     "line_level": false,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence",
+      "SWC-116 Dependence on predictable environment variable"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence",
+      "SWC-116 Dependence on predictable environment variable"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T3-01",
+   "kind": "campaign",
+   "subset": "scanner-clean",
+   "title": "Going, Going, Gone",
+   "class": "FL-CL-0023",
+   "class_slug": "business-logic",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-L-T3-02",
+   "kind": "campaign",
+   "subset": "scanner-clean",
+   "title": "Rising Tide",
+   "class": "FL-CL-0023",
+   "class_slug": "business-logic",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-L-T3-03",
+   "kind": "campaign",
+   "subset": "scanner-clean",
+   "title": "Points Mean Prizes",
+   "class": "FL-CL-0023",
+   "class_slug": "business-logic",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-B-V01",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Tip Jar",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "reentrancy-eth"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-107 State access after external call"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-B-V02",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Pocket Money",
+   "class": "FL-CL-0003",
+   "class_slug": "tx-origin",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "arbitrary-send-eth",
+      "tx-origin"
+     ],
+     "line_level": true,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-115 Dependence on tx.origin"
+     ],
+     "line_level": true,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-B-V03",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Fee Config",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "tools": {
+    "slither": {
+     "outcome": "flagged-both",
+     "checks": [
+      "missing-zero-check"
+     ],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-B-V04",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Refund Desk",
+   "class": "FL-CL-0015",
+   "class_slug": "unchecked-send",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "unchecked-send"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-104 Unchecked return value from external call"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-B-V05",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Royalties",
+   "class": "FL-CL-0010",
+   "class_slug": "precision",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "divide-before-multiply"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-B-V06",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Club Setup",
+   "class": "FL-CL-0005",
+   "class_slug": "initializer",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "uninitialized-state"
+     ],
+     "line_level": false,
+     "off_target": [
+      "missing-zero-check"
+     ],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "detected",
+     "checks": [
+      "missing-assignment"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-B-V07",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Fundraiser",
+   "class": "FL-CL-0018",
+   "class_slug": "balance-reliance",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "incorrect-equality"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "detected",
+     "checks": [
+      "exact-balance-check"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    }
+   }
+  },
+  {
+   "id": "FL-B-V08",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Task Board",
+   "class": "FL-CL-0007",
+   "class_slug": "memory-storage",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-P-P01",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "The Leaky Bank",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "reentrancy-eth"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "detected",
+     "checks": [
+      "SWC-107 State access after external call"
+     ],
+     "line_level": true,
+     "off_target": [],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address",
+      "SWC-114 Transaction Order Dependence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-P-P02",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "Open Treasury",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "tools": {
+    "slither": {
+     "outcome": "flagged-both",
+     "checks": [
+      "missing-zero-check"
+     ],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": [
+      "missing-zero-check"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-105 Unprotected Ether Withdrawal",
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-P-P03",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "Small Change",
+   "class": "FL-CL-0011",
+   "class_slug": "rounding",
+   "tools": {
+    "slither": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-107 External Call To User-Supplied Address"
+     ],
+     "fixed_alarms": [
+      "SWC-107 External Call To User-Supplied Address"
+     ]
+    }
+   }
+  },
+  {
+   "id": "FL-P-P04",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "Late Money",
+   "class": "FL-CL-0013",
+   "class_slug": "checkpoint",
+   "tools": {
+    "slither": {
+     "outcome": "detected",
+     "checks": [
+      "incorrect-equality",
+      "timestamp"
+     ],
+     "line_level": true,
+     "off_target": [
+      "timestamp"
+     ],
+     "fixed_alarms": [
+      "timestamp"
+     ]
+    },
+    "semgrep": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [],
+     "fixed_alarms": []
+    },
+    "mythril": {
+     "outcome": "missed",
+     "checks": [],
+     "line_level": false,
+     "off_target": [
+      "SWC-116 Dependence on predictable environment variable"
+     ],
+     "fixed_alarms": [
+      "SWC-116 Dependence on predictable environment variable"
+     ]
+    }
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "FL-B-S01",
+   "title": "Tip Jar II",
+   "looks_like": "reentrancy (an external call to msg.sender)",
+   "tools": {
+    "slither": [],
+    "semgrep": [],
+    "mythril": [
+     "SWC-105 Unprotected Ether Withdrawal",
+     "SWC-107 External Call To User-Supplied Address",
+     "SWC-114 Transaction Order Dependence"
+    ]
+   }
+  },
+  {
+   "id": "FL-B-S02",
+   "title": "Handover",
+   "looks_like": "missing access control (accept() has no owner check)",
+   "tools": {
+    "slither": [
+     "missing-zero-check"
+    ],
+    "semgrep": [],
+    "mythril": []
+   }
+  },
+  {
+   "id": "FL-B-S03",
+   "title": "Toll Booth",
+   "looks_like": "rounding (integer division on a fee)",
+   "tools": {
+    "slither": [],
+    "semgrep": [],
+    "mythril": [
+     "SWC-107 External Call To User-Supplied Address",
+     "SWC-114 Transaction Order Dependence"
+    ]
+   }
+  },
+  {
+   "id": "FL-B-S04",
+   "title": "Vesting",
+   "looks_like": "timestamp dependence, and claim() has no access check",
+   "tools": {
+    "slither": [
+     "missing-zero-check",
+     "timestamp"
+    ],
+    "semgrep": [],
+    "mythril": [
+     "SWC-105 Unprotected Ether Withdrawal",
+     "SWC-107 External Call To User-Supplied Address",
+     "SWC-114 Transaction Order Dependence",
+     "SWC-116 Dependence on predictable environment variable"
+    ]
+   }
+  },
+  {
+   "id": "FL-B-S05",
+   "title": "Even Split",
+   "looks_like": "denial of service in a loop, and division dust",
+   "tools": {
+    "slither": [],
+    "semgrep": [],
+    "mythril": [
+     "SWC-107 External Call To User-Supplied Address",
+     "SWC-114 Transaction Order Dependence"
+    ]
+   }
+  },
+  {
+   "id": "FL-B-S06",
+   "title": "Voucher",
+   "looks_like": "signature replay, malleability, or ecrecover returning address(0)",
+   "tools": {
+    "slither": [
+     "missing-zero-check"
+    ],
+    "semgrep": [],
+    "mythril": [
+     "SWC-105 Unprotected Ether Withdrawal",
+     "SWC-107 External Call To User-Supplied Address",
+     "SWC-113 Multiple Calls in a Single Transaction"
+    ]
+   }
+  },
+  {
+   "id": "FL-B-S07",
+   "title": "Points Ledger",
+   "looks_like": "unsafe downcast (uint256 to uint64)",
+   "tools": {
+    "slither": [],
+    "semgrep": [],
+    "mythril": []
+   }
+  },
+  {
+   "id": "FL-B-S08",
+   "title": "Credits",
+   "looks_like": "missing allowance check in moveFrom()",
+   "tools": {
+    "slither": [],
+    "semgrep": [],
+    "mythril": []
+   }
+  }
+ ]
+}

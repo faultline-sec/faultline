@@ -1,0 +1,977 @@
+{
+ "benchmark": "Faultline Beat the Scanner",
+ "version": "0.1.0",
+ "as_of": "2026-12-13",
+ "about": "Every case is a vulnerable contract with an exploit test and a fixed twin on which the same exploit fails. answer_lines are the bug's lines in the vulnerable file; fix_lines are the changed lines in the fixed file. Decoys are verified-safe contracts that look vulnerable.",
+ "counts": {
+  "cases": 40,
+  "decoys": 8
+ },
+ "cases": [
+  {
+   "id": "FL-D-001",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "The Generous Vault",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "vulnerable": "puzzles/001-vault/src/Vault.sol",
+   "fixed": "puzzles/001-vault/src/VaultFixed.sol",
+   "answer_lines": [
+    15,
+    17
+   ],
+   "fix_lines": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "sha256": {
+    "vulnerable": "8f1ce4b3401cdd9a01cb74d18904ce64696f535ff69c5cd24b6f310791e0ea0e",
+    "fixed": "6fe2d899051813f72e1dce9622c83ea492070f82b9830f655931a6ffa01811ef"
+   }
+  },
+  {
+   "id": "FL-D-002",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Owner's Orders",
+   "class": "FL-CL-0003",
+   "class_slug": "tx-origin",
+   "vulnerable": "puzzles/002-wallet/src/Wallet.sol",
+   "fixed": "puzzles/002-wallet/src/WalletFixed.sol",
+   "answer_lines": [
+    13
+   ],
+   "fix_lines": [
+    13
+   ],
+   "sha256": {
+    "vulnerable": "7d5cd521a64d6c277ff7420a1f55cc0ec79e507d6c37d756ea693691ef8d9bb7",
+    "fixed": "52952ff4b1159628820b787e9e5e084ca67d4fca668c2c3be46679dcd90b8f7f"
+   }
+  },
+  {
+   "id": "FL-D-003",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Change of Ownership",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "vulnerable": "puzzles/003-treasury/src/Treasury.sol",
+   "fixed": "puzzles/003-treasury/src/TreasuryFixed.sol",
+   "answer_lines": [
+    17,
+    18
+   ],
+   "fix_lines": [
+    17,
+    18
+   ],
+   "sha256": {
+    "vulnerable": "60bd9d75939699905e155a9c6919cf14a7b26517b7a4f1c6c5ce3c8de33c5bd2",
+    "fixed": "96d97f3542f6e4a319c000f0bc740f3189ccbe149626417db272461dd8b482ea"
+   }
+  },
+  {
+   "id": "FL-D-004",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Groundhog Withdrawal",
+   "class": "FL-CL-0007",
+   "class_slug": "memory-storage",
+   "vulnerable": "puzzles/004-rewards/src/Savings.sol",
+   "fixed": "puzzles/004-rewards/src/SavingsFixed.sol",
+   "answer_lines": [
+    18,
+    22
+   ],
+   "fix_lines": [
+    18,
+    22
+   ],
+   "sha256": {
+    "vulnerable": "1677d2ac2c5ef2fbc58159a12a4dd14e6de17c8e37e73a2d7fcf5c247b35efa8",
+    "fixed": "3bd3466df5c0ce94230abf540925552114ffe7fa4168f8526ce346f10bcddcc8"
+   }
+  },
+  {
+   "id": "FL-D-005",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Bulk Discount",
+   "class": "FL-CL-0009",
+   "class_slug": "payment-check",
+   "vulnerable": "puzzles/005-tickets/src/TicketSale.sol",
+   "fixed": "puzzles/005-tickets/src/TicketSaleFixed.sol",
+   "answer_lines": [
+    15
+   ],
+   "fix_lines": [
+    15
+   ],
+   "sha256": {
+    "vulnerable": "58c50e1d14e7273a12209b43064eb814263de8e04da26e1d02160a8dfb291330",
+    "fixed": "4750e03893d04797ae24a89bf695288c0cf996e801e995963fafb12e52d1f4e4"
+   }
+  },
+  {
+   "id": "FL-D-006",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Copy-Paste Signature",
+   "class": "FL-CL-0019",
+   "class_slug": "sig-replay",
+   "vulnerable": "puzzles/006-faucet/src/Faucet.sol",
+   "fixed": "puzzles/006-faucet/src/FaucetFixed.sol",
+   "answer_lines": [
+    14,
+    15
+   ],
+   "fix_lines": [
+    14,
+    15
+   ],
+   "sha256": {
+    "vulnerable": "85aaeacc70644bc620c202cb6a259ede2564530a843717113b9e7cdd5f4cb2b8",
+    "fixed": "6ad32e871f1404eb1d666ee3d053dbd355790d27cab35972fb2843aae647b035"
+   }
+  },
+  {
+   "id": "FL-D-007",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Nobody Signed This",
+   "class": "FL-CL-0020",
+   "class_slug": "ecrecover-zero",
+   "vulnerable": "puzzles/007-voucher/src/Voucher.sol",
+   "fixed": "puzzles/007-voucher/src/VoucherFixed.sol",
+   "answer_lines": [
+    23,
+    24
+   ],
+   "fix_lines": [
+    23,
+    24
+   ],
+   "sha256": {
+    "vulnerable": "60fed56b880779bce20e7f072d1b9ad4866cfb5d719ef05d0384a0dc71e79eca",
+    "fixed": "6e74eb643fa385cf4269c5cd19feb413096a23c1658ef89f70274f54ec93854e"
+   }
+  },
+  {
+   "id": "FL-D-008",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Initialize Me Again",
+   "class": "FL-CL-0005",
+   "class_slug": "initializer",
+   "vulnerable": "puzzles/008-pool/src/Pool.sol",
+   "fixed": "puzzles/008-pool/src/PoolFixed.sol",
+   "answer_lines": [
+    11
+   ],
+   "fix_lines": [
+    11
+   ],
+   "sha256": {
+    "vulnerable": "bfc53c37f7317648b0ed7632ccc81adc0d3c518ed4259952f218c02bcc00d901",
+    "fixed": "e255c294f7892e379f4b7fa7a91be63279b01f69652de692e6d64fbf09613ed5"
+   }
+  },
+  {
+   "id": "FL-D-009",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Money Printer",
+   "class": "FL-CL-0008",
+   "class_slug": "stale-cache",
+   "vulnerable": "puzzles/009-points/src/Points.sol",
+   "fixed": "puzzles/009-points/src/PointsFixed.sol",
+   "answer_lines": [
+    14,
+    17
+   ],
+   "fix_lines": [
+    13,
+    14,
+    16
+   ],
+   "sha256": {
+    "vulnerable": "f4a82c30bb2dc6b6371bc09cd440d592c439badda0a7f238556a6cdc9852cc34",
+    "fixed": "d40229cc581c091920be9986dcbd3e1a386994db8fc9d32f37727f9a031ed95a"
+   }
+  },
+  {
+   "id": "FL-D-010",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "The Eternal King",
+   "class": "FL-CL-0017",
+   "class_slug": "dos-refund",
+   "vulnerable": "puzzles/010-king/src/King.sol",
+   "fixed": "puzzles/010-king/src/KingFixed.sol",
+   "answer_lines": [
+    17,
+    18
+   ],
+   "fix_lines": [
+    9,
+    18,
+    19,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "sha256": {
+    "vulnerable": "fdeb381c9c54ae11c59ba5685bc5e289de97274d6a9c89ea2c9a7eb84512a89e",
+    "fixed": "dd3eabb0a2e7d897d1ccb9a9cbb97c6c6b5a0b41a4ddcb37b8f80ff7bac6a4b8"
+   }
+  },
+  {
+   "id": "FL-D-011",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Small Change",
+   "class": "FL-CL-0010",
+   "class_slug": "precision",
+   "vulnerable": "puzzles/011-exchange/src/Exchange.sol",
+   "fixed": "puzzles/011-exchange/src/ExchangeFixed.sol",
+   "answer_lines": [
+    10
+   ],
+   "fix_lines": [
+    10
+   ],
+   "sha256": {
+    "vulnerable": "dcd15162dcb19d94f8c437c2b2dacdeb418f1d20f2510c1de7d9ae4dadebc46e",
+    "fixed": "81474700788341841b9722157a5f7cef8640fb1d56830acf98c49636db1d6b88"
+   }
+  },
+  {
+   "id": "FL-D-012",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Seven Never Comes",
+   "class": "FL-CL-0018",
+   "class_slug": "balance-reliance",
+   "vulnerable": "puzzles/012-game/src/SevenGame.sol",
+   "fixed": "puzzles/012-game/src/SevenGameFixed.sol",
+   "answer_lines": [
+    12,
+    13,
+    14
+   ],
+   "fix_lines": [
+    7,
+    13,
+    14,
+    15,
+    16
+   ],
+   "sha256": {
+    "vulnerable": "5eb48928ce89c087dde09ce776bdd49e20d0f6267d00276989b7637165a7467f",
+    "fixed": "8101040e9bb99f1db440fc458cd4469057c444f3b4f134af32276c4eacd0f016"
+   }
+  },
+  {
+   "id": "FL-D-013",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Lost in the Mail",
+   "class": "FL-CL-0015",
+   "class_slug": "unchecked-send",
+   "vulnerable": "puzzles/013-payroll/src/Payroll.sol",
+   "fixed": "puzzles/013-payroll/src/PayrollFixed.sol",
+   "answer_lines": [
+    22
+   ],
+   "fix_lines": [
+    22
+   ],
+   "sha256": {
+    "vulnerable": "dc922055c849717ce2e0275019b14269111f57d1e61a6caa3ec11a2627aa44bd",
+    "fixed": "07d71a1c1ecfdb5c828d12e33d3193af382a9fa89f735fc86a616371f23479dd"
+   }
+  },
+  {
+   "id": "FL-D-014",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Trust the DEX",
+   "class": "FL-CL-0014",
+   "class_slug": "allowance",
+   "vulnerable": "puzzles/014-token/src/Token.sol",
+   "fixed": "puzzles/014-token/src/TokenFixed.sol",
+   "answer_lines": [
+    19,
+    20
+   ],
+   "fix_lines": [
+    19,
+    20,
+    21
+   ],
+   "sha256": {
+    "vulnerable": "0c66f0207c0e3ef4747b02a94be878798ada1269160b21d2135de7c511139eee",
+    "fixed": "0f25262b9a9223c4d0ab8671a2435129b57d3ad0bab5c3bd3e7a3480018a1d99"
+   }
+  },
+  {
+   "id": "FL-D-015",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Sixty-Four Bits of Trust",
+   "class": "FL-CL-0012",
+   "class_slug": "downcast",
+   "vulnerable": "puzzles/015-packed/src/PackedVault.sol",
+   "fixed": "puzzles/015-packed/src/PackedVaultFixed.sol",
+   "answer_lines": [
+    14,
+    15,
+    16
+   ],
+   "fix_lines": [
+    14,
+    15,
+    16
+   ],
+   "sha256": {
+    "vulnerable": "ba403fea51ad7b9f50efda367c9a231baaeed1f50343cec12e48485563ff1b9a",
+    "fixed": "3157c35d6f4149d452a3b9ca4bca9db5c4bb8247ca740e0d02fb82934f710fbc"
+   }
+  },
+  {
+   "id": "FL-D-016",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Promises, Promises",
+   "class": "FL-CL-0016",
+   "class_slug": "unchecked-erc20",
+   "vulnerable": "puzzles/016-vault/src/TokenVault.sol",
+   "fixed": "puzzles/016-vault/src/TokenVaultFixed.sol",
+   "answer_lines": [
+    20
+   ],
+   "fix_lines": [
+    20
+   ],
+   "sha256": {
+    "vulnerable": "a95de5201666e89e4076e854c66007446112c1fbf13e5d179a0a5633ffed90c1",
+    "fixed": "0ba19b4cd56796836dd5ecdcc815485420e6f6ddd57a93265a5994a1c103125a"
+   }
+  },
+  {
+   "id": "FL-D-017",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "Cashed Twice",
+   "class": "FL-CL-0021",
+   "class_slug": "sig-malleability",
+   "vulnerable": "puzzles/017-cheques/src/Cheques.sol",
+   "fixed": "puzzles/017-cheques/src/ChequesFixed.sol",
+   "answer_lines": [
+    15,
+    17
+   ],
+   "fix_lines": [
+    15,
+    17
+   ],
+   "sha256": {
+    "vulnerable": "9682f531b5b5e4284feefae9f618b3c0642238354d37ddd1c377cc0b635aa34b",
+    "fixed": "f885cf4b1d21b8d847dde3a0a386801bdbfb8f76f05ea440f404c155535f4485"
+   }
+  },
+  {
+   "id": "FL-D-018",
+   "kind": "daily",
+   "subset": "standard",
+   "title": "The Guard Had a Gap",
+   "class": "FL-CL-0001",
+   "class_slug": "cross-reentrancy",
+   "vulnerable": "puzzles/018-guarded/src/GuardedBank.sol",
+   "fixed": "puzzles/018-guarded/src/GuardedBankFixed.sol",
+   "answer_lines": [
+    20,
+    28,
+    30
+   ],
+   "fix_lines": [
+    20,
+    28,
+    29,
+    30,
+    31
+   ],
+   "sha256": {
+    "vulnerable": "2b052106e5db31e2f59e10ade272047b874f046a45d52f897dc074653ad8c8a0",
+    "fixed": "8d658c1ab9bae76340a0c05e152a8e3c811ba1b501fed12d8f3870608392860d"
+   }
+  },
+  {
+   "id": "FL-L-T1-01",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Piggy Bank",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "vulnerable": "campaign/levels/T1-01-piggy/src/PiggyBank.sol",
+   "fixed": "campaign/levels/T1-01-piggy/src/PiggyBankFixed.sol",
+   "answer_lines": [
+    15,
+    17
+   ],
+   "fix_lines": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "sha256": {
+    "vulnerable": "de13058a1fb25694597f0c0d2288bf94f6139e56d6ba1f9941b9cd53ebbd8468",
+    "fixed": "492597ac42eb99a97069fb92540b932e7a4accce60dfe2b92b079f54edec8288"
+   }
+  },
+  {
+   "id": "FL-L-T1-02",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Fee Collector",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "vulnerable": "campaign/levels/T1-02-fees/src/FeeCollector.sol",
+   "fixed": "campaign/levels/T1-02-fees/src/FeeCollectorFixed.sol",
+   "answer_lines": [
+    36
+   ],
+   "fix_lines": [
+    9,
+    28,
+    38,
+    39,
+    40
+   ],
+   "sha256": {
+    "vulnerable": "25e27850405d9b125ee9ebe323c1273a7b52bc492d60602442a4a907fbb5e5b2",
+    "fixed": "e55a4924ed12b79c27f8822c2c51c5e93affb8ced620b5827351ff1517b60eb0"
+   }
+  },
+  {
+   "id": "FL-L-T1-03",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Lost Keys",
+   "class": "FL-CL-0006",
+   "class_slug": "private-data",
+   "vulnerable": "campaign/levels/T1-03-recovery/src/RecoverableVault.sol",
+   "fixed": "campaign/levels/T1-03-recovery/src/RecoverableVaultFixed.sol",
+   "answer_lines": [
+    7,
+    9,
+    11,
+    15
+   ],
+   "fix_lines": [
+    7,
+    9,
+    11,
+    15,
+    16
+   ],
+   "sha256": {
+    "vulnerable": "58769d50d772ff5b4587a402046e3219520bd35721087b074a3205eae68844ce",
+    "fixed": "543f8732aa42fba7cce1a573d31f532043dab8c06f5937760ac040b6e3fb1744"
+   }
+  },
+  {
+   "id": "FL-L-T1-04",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Family Wallet",
+   "class": "FL-CL-0003",
+   "class_slug": "tx-origin",
+   "vulnerable": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+   "fixed": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+   "answer_lines": [
+    15
+   ],
+   "fix_lines": [
+    15
+   ],
+   "sha256": {
+    "vulnerable": "e4cc110bc7b6a1e116937d71d97162c901a9b8dd382ba3c76ad646fcaa83b032",
+    "fixed": "51898dab4d9545bb7b18be2b36380a4a11665c22901d34b60df37ebcaa7db36f"
+   }
+  },
+  {
+   "id": "FL-L-T2-01",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Ten Percent",
+   "class": "FL-CL-0013",
+   "class_slug": "checkpoint",
+   "vulnerable": "campaign/levels/T2-01-staking/src/StakingPool.sol",
+   "fixed": "campaign/levels/T2-01-staking/src/StakingPoolFixed.sol",
+   "answer_lines": [
+    25,
+    26,
+    27
+   ],
+   "fix_lines": [
+    25,
+    26,
+    27
+   ],
+   "sha256": {
+    "vulnerable": "0e13e19ed2f49790e3e0a2eb0955a2c7036e66167824b691b39d8a3d1335ec36",
+    "fixed": "5fe2b79925d1f4a9ea70f94d0030843feae3daabb4fe874f7537ab51531cf0f2"
+   }
+  },
+  {
+   "id": "FL-L-T2-02",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Token Shop",
+   "class": "FL-CL-0011",
+   "class_slug": "rounding",
+   "vulnerable": "campaign/levels/T2-02-shop/src/TokenShop.sol",
+   "fixed": "campaign/levels/T2-02-shop/src/TokenShopFixed.sol",
+   "answer_lines": [
+    12
+   ],
+   "fix_lines": [
+    12
+   ],
+   "sha256": {
+    "vulnerable": "8cb1ece5d7dd72f5d991c523074c58d60f134c163963126cc400832dcc8067b8",
+    "fixed": "754370af21bf99a514972adcac6c14a721bf33834882666bd6c29cd0642b6031"
+   }
+  },
+  {
+   "id": "FL-L-T2-03",
+   "kind": "campaign",
+   "subset": "standard",
+   "title": "Safe Hands",
+   "class": "FL-CL-0022",
+   "class_slug": "state-machine",
+   "vulnerable": "campaign/levels/T2-03-escrow/src/Escrow.sol",
+   "fixed": "campaign/levels/T2-03-escrow/src/EscrowFixed.sol",
+   "answer_lines": [
+    25,
+    32
+   ],
+   "fix_lines": [
+    25,
+    32
+   ],
+   "sha256": {
+    "vulnerable": "6dabf6e2e808690023d907e45f38b84e120759bc8c8a49c93350bbf134091a80",
+    "fixed": "d394f69326f59dbb248d66171b1ccb15b28a9add3d0ca59e62c1bac378c0f9b0"
+   }
+  },
+  {
+   "id": "FL-L-T3-01",
+   "kind": "campaign",
+   "subset": "scanner-clean",
+   "title": "Going, Going, Gone",
+   "class": "FL-CL-0023",
+   "class_slug": "business-logic",
+   "vulnerable": "campaign/levels/T3-01-auction/src/Auction.sol",
+   "fixed": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+   "answer_lines": [
+    20,
+    21,
+    30,
+    31
+   ],
+   "fix_lines": [
+    20,
+    21,
+    22,
+    31,
+    32
+   ],
+   "sha256": {
+    "vulnerable": "2f73b8b727ba9a95e1ba3ab3f0b5da40981834035f7758c0613dc10d3f0da0f2",
+    "fixed": "47fa8f63ecb0e5b38752345da124a14426b9274a52c9fa81319f427db44941f5"
+   }
+  },
+  {
+   "id": "FL-L-T3-02",
+   "kind": "campaign",
+   "subset": "scanner-clean",
+   "title": "Rising Tide",
+   "class": "FL-CL-0023",
+   "class_slug": "business-logic",
+   "vulnerable": "campaign/levels/T3-02-presale/src/Presale.sol",
+   "fixed": "campaign/levels/T3-02-presale/src/PresaleFixed.sol",
+   "answer_lines": [
+    28
+   ],
+   "fix_lines": [
+    12,
+    22,
+    30
+   ],
+   "sha256": {
+    "vulnerable": "fb331c8111e487072e4a58dc567771394d80906d95b6e02f8801cd91bb68c361",
+    "fixed": "6525bc0a88edb3c0bec1fc628492436b8f75d5af5cd30dbd59d44bada504219e"
+   }
+  },
+  {
+   "id": "FL-L-T3-03",
+   "kind": "campaign",
+   "subset": "scanner-clean",
+   "title": "Points Mean Prizes",
+   "class": "FL-CL-0023",
+   "class_slug": "business-logic",
+   "vulnerable": "campaign/levels/T3-03-loyalty/src/LoyaltyShop.sol",
+   "fixed": "campaign/levels/T3-03-loyalty/src/LoyaltyShopFixed.sol",
+   "answer_lines": [
+    21,
+    25,
+    27
+   ],
+   "fix_lines": [
+    21,
+    25,
+    27,
+    28
+   ],
+   "sha256": {
+    "vulnerable": "eda1e64893f0582d66d8c3f99806efae197b22f3ff9ba4ed385925265601e56d",
+    "fixed": "135d37aa1ccd773b7895e671104c4a8a7c2b68cde28e03a6d568e313528cf1be"
+   }
+  },
+  {
+   "id": "FL-B-V01",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Tip Jar",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "vulnerable": "blitz/snippets/V01-tipjar/src/BzTipJar.sol",
+   "fixed": "blitz/snippets/V01-tipjar/src/BzTipJarFixed.sol",
+   "answer_lines": [
+    13,
+    15
+   ],
+   "fix_lines": [
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "sha256": {
+    "vulnerable": "42e0401858a72ca3be19a6629e50424e0b7ce1b8952983d8b4b8ff0772211a9d",
+    "fixed": "9c14a36f4d0e647696619144d83e147e2b4036e3c2bf20ee2100dbcc1926045d"
+   }
+  },
+  {
+   "id": "FL-B-V02",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Pocket Money",
+   "class": "FL-CL-0003",
+   "class_slug": "tx-origin",
+   "vulnerable": "blitz/snippets/V02-pocket/src/BzPocketMoney.sol",
+   "fixed": "blitz/snippets/V02-pocket/src/BzPocketMoneyFixed.sol",
+   "answer_lines": [
+    11
+   ],
+   "fix_lines": [
+    11
+   ],
+   "sha256": {
+    "vulnerable": "6c5bce0a814559040116de67fe18ed6e07bcc9ffed2fe746a2b2916e5d0ecb4f",
+    "fixed": "677201049f4647ff8bf9771ec7df23ae7e77928fc0d119ffb392d263b7ed56b0"
+   }
+  },
+  {
+   "id": "FL-B-V03",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Fee Config",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "vulnerable": "blitz/snippets/V03-feeconfig/src/BzFeeConfig.sol",
+   "fixed": "blitz/snippets/V03-feeconfig/src/BzFeeConfigFixed.sol",
+   "answer_lines": [
+    16,
+    17
+   ],
+   "fix_lines": [
+    16,
+    17,
+    18
+   ],
+   "sha256": {
+    "vulnerable": "def124ce45959af1bb2ddf1ecfe30c2103d1d3a347d7d1048a4107692ae3794d",
+    "fixed": "e36036d855aec9268c629e6389e4d6bbeb74946cbadf422330548fdd1a49ff93"
+   }
+  },
+  {
+   "id": "FL-B-V04",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Refund Desk",
+   "class": "FL-CL-0015",
+   "class_slug": "unchecked-send",
+   "vulnerable": "blitz/snippets/V04-refunds/src/BzRefunds.sol",
+   "fixed": "blitz/snippets/V04-refunds/src/BzRefundsFixed.sol",
+   "answer_lines": [
+    15
+   ],
+   "fix_lines": [
+    15,
+    16
+   ],
+   "sha256": {
+    "vulnerable": "5a965c15270ee5c4a3e2c08c21657e1d4e706ae0116fba723996529c71ae64ea",
+    "fixed": "8af3ab024a0209f2194651ce60d3f127112e9cd79264bdf16f5b4d5d5e894f47"
+   }
+  },
+  {
+   "id": "FL-B-V05",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Royalties",
+   "class": "FL-CL-0010",
+   "class_slug": "precision",
+   "vulnerable": "blitz/snippets/V05-royalty/src/BzRoyalty.sol",
+   "fixed": "blitz/snippets/V05-royalty/src/BzRoyaltyFixed.sol",
+   "answer_lines": [
+    12
+   ],
+   "fix_lines": [
+    12
+   ],
+   "sha256": {
+    "vulnerable": "b5675a22c24952f5d50ab8ec664747b8fa4ec119657a46703da1ee484f8e0aac",
+    "fixed": "bff8685f1fa44b4c997d184fff57f934f58e773f493d69beeae461bfe16540d5"
+   }
+  },
+  {
+   "id": "FL-B-V06",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Club Setup",
+   "class": "FL-CL-0005",
+   "class_slug": "initializer",
+   "vulnerable": "blitz/snippets/V06-club/src/BzClub.sol",
+   "fixed": "blitz/snippets/V06-club/src/BzClubFixed.sol",
+   "answer_lines": [
+    12
+   ],
+   "fix_lines": [
+    12
+   ],
+   "sha256": {
+    "vulnerable": "cf345201d64d4402d1da61b86355f4f0a6df12ba21aab452c11a2213408bad1f",
+    "fixed": "9abf99123c04a77ec19df7ff76208edd53b8af178c06630f34467d180f1a5f7d"
+   }
+  },
+  {
+   "id": "FL-B-V07",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Fundraiser",
+   "class": "FL-CL-0018",
+   "class_slug": "balance-reliance",
+   "vulnerable": "blitz/snippets/V07-goal/src/BzGoal.sol",
+   "fixed": "blitz/snippets/V07-goal/src/BzGoalFixed.sol",
+   "answer_lines": [
+    12
+   ],
+   "fix_lines": [
+    12
+   ],
+   "sha256": {
+    "vulnerable": "3144427a4f8fc1f2a40e361f25567e1e0b93e0c576258eca3ac799a32715c11c",
+    "fixed": "675a8a8d9c140cc70dd7a25d75bea92b8e6797cdb5ab7dbf5b82694447c9c86a"
+   }
+  },
+  {
+   "id": "FL-B-V08",
+   "kind": "blitz",
+   "subset": "standard",
+   "title": "Task Board",
+   "class": "FL-CL-0007",
+   "class_slug": "memory-storage",
+   "vulnerable": "blitz/snippets/V08-tasks/src/BzTasks.sol",
+   "fixed": "blitz/snippets/V08-tasks/src/BzTasksFixed.sol",
+   "answer_lines": [
+    19,
+    21
+   ],
+   "fix_lines": [
+    19,
+    21
+   ],
+   "sha256": {
+    "vulnerable": "37a51ac0ffa714bb7d1d8805f08259621deec23697c8f21a73722ce9472f0148",
+    "fixed": "b0f40f9cd831275ff207b94a4fd7a0a0159245c05df3f8b6895366fa60b93575"
+   }
+  },
+  {
+   "id": "FL-P-P01",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "The Leaky Bank",
+   "class": "FL-CL-0002",
+   "class_slug": "reentrancy-basic",
+   "vulnerable": "patch/challenges/P01-bank/src/PxBank.sol",
+   "fixed": "patch/challenges/P01-bank/src/PxBankPatchC.sol",
+   "answer_lines": [
+    14,
+    16
+   ],
+   "fix_lines": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "sha256": {
+    "vulnerable": "c2a2f0023119fe8c333fb8caa321aeeb626b8e3ec18846bb08eed0565916fe67",
+    "fixed": "fd5c0be5b57892f224778e73149c75a98468b5cc02fee7424a2b79d649988eba"
+   }
+  },
+  {
+   "id": "FL-P-P02",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "Open Treasury",
+   "class": "FL-CL-0004",
+   "class_slug": "access-control",
+   "vulnerable": "patch/challenges/P02-treasury/src/PxTreasury.sol",
+   "fixed": "patch/challenges/P02-treasury/src/PxTreasuryPatchB.sol",
+   "answer_lines": [
+    12,
+    13
+   ],
+   "fix_lines": [
+    12,
+    13,
+    14
+   ],
+   "sha256": {
+    "vulnerable": "40f501c7bd5fb1e264197f156b0d88cbe70132c9f7e65b6ea84d173951d90f5a",
+    "fixed": "243758c9e23481baf82e383b3ff35543f02a003683910f38b5816efe0e538e55"
+   }
+  },
+  {
+   "id": "FL-P-P03",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "Small Change",
+   "class": "FL-CL-0011",
+   "class_slug": "rounding",
+   "vulnerable": "patch/challenges/P03-shop/src/PxShop.sol",
+   "fixed": "patch/challenges/P03-shop/src/PxShopPatchB.sol",
+   "answer_lines": [
+    12
+   ],
+   "fix_lines": [
+    12
+   ],
+   "sha256": {
+    "vulnerable": "67ee26504df63c9cb4a6409c2be63cba55a763c4ed09d6dd8d4188dc67e689df",
+    "fixed": "63ec7f84dae60f505eef518921ead174c3243c00325aa69b4948d48f8cd54deb"
+   }
+  },
+  {
+   "id": "FL-P-P04",
+   "kind": "patch",
+   "subset": "standard",
+   "title": "Late Money",
+   "class": "FL-CL-0013",
+   "class_slug": "checkpoint",
+   "vulnerable": "patch/challenges/P04-staking/src/PxStaking.sol",
+   "fixed": "patch/challenges/P04-staking/src/PxStakingPatchA.sol",
+   "answer_lines": [
+    26
+   ],
+   "fix_lines": [
+    26
+   ],
+   "sha256": {
+    "vulnerable": "935ba03f2c2884468f4f7848282507d4a4cd74f65eea100e9134cbc89896021c",
+    "fixed": "13300bc1b4226761e6c53f9a6834b2fe48dccd81e7626bf93dbc4d06f1ea4b02"
+   }
+  }
+ ],
+ "decoys": [
+  {
+   "id": "FL-B-S01",
+   "kind": "decoy",
+   "title": "Tip Jar II",
+   "file": "blitz/snippets/S01-safejar/src/BzGiftJar.sol",
+   "looks_like": "reentrancy (an external call to msg.sender)",
+   "sha256": "7a29acc1192e23d6b685074331673105945a41045f4204ce2a3057a7a5dfcbf5"
+  },
+  {
+   "id": "FL-B-S02",
+   "kind": "decoy",
+   "title": "Handover",
+   "file": "blitz/snippets/S02-handover/src/BzHandover.sol",
+   "looks_like": "missing access control (accept() has no owner check)",
+   "sha256": "5ca401c0f1c9f18a426eec2d6107ace7267b250244a3a8b0ab9b9ee6861ed74b"
+  },
+  {
+   "id": "FL-B-S03",
+   "kind": "decoy",
+   "title": "Toll Booth",
+   "file": "blitz/snippets/S03-toll/src/BzToll.sol",
+   "looks_like": "rounding (integer division on a fee)",
+   "sha256": "034fc9c169c2ae1b01ed9689b105f71e09ffe2d209de1983ac02d8f3f6b3f02c"
+  },
+  {
+   "id": "FL-B-S04",
+   "kind": "decoy",
+   "title": "Vesting",
+   "file": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+   "looks_like": "timestamp dependence, and claim() has no access check",
+   "sha256": "784e2913d570bb4fe95a3d6d1594308076d7d742d4201803f290e6a7eafc4684"
+  },
+  {
+   "id": "FL-B-S05",
+   "kind": "decoy",
+   "title": "Even Split",
+   "file": "blitz/snippets/S05-split/src/BzSplit.sol",
+   "looks_like": "denial of service in a loop, and division dust",
+   "sha256": "5d2724b4d67c68b3e7dc4762a43f52c08bdcaf8181bfba07fd4c6c8cf7719714"
+  },
+  {
+   "id": "FL-B-S06",
+   "kind": "decoy",
+   "title": "Voucher",
+   "file": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+   "looks_like": "signature replay, malleability, or ecrecover returning address(0)",
+   "sha256": "bdab03e5c317820517247bd182976ba2970e1e52e4a38077af7fbe52709615ec"
+  },
+  {
+   "id": "FL-B-S07",
+   "kind": "decoy",
+   "title": "Points Ledger",
+   "file": "blitz/snippets/S07-ledger/src/BzLedger.sol",
+   "looks_like": "unsafe downcast (uint256 to uint64)",
+   "sha256": "9727af6d2877702c14dbf6dc057cc470e756b2f9af54e171c06feeb10758cd9b"
+  },
+  {
+   "id": "FL-B-S08",
+   "kind": "decoy",
+   "title": "Credits",
+   "file": "blitz/snippets/S08-credits/src/BzCredits.sol",
+   "looks_like": "missing allowance check in moveFrom()",
+   "sha256": "4b69520563df348d566ad861bfa121f6791c3e4eea5b1fe51ccb21e3d16daef4"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "version": "0.1.0",
+ "solc": "0.8.24",
+ "about": "{file} is the path of one Solidity file, relative to the repository root. Every tool is run on the vulnerable file and on its fixed twin, one file at a time, from the repository root.",
+ "tools": [
+  {
+   "id": "slither",
+   "name": "Slither",
+   "version": "0.11.6",
+   "kind": "static analysis",
+   "install": "pip install slither-analyzer==0.11.6",
+   "command": "slither {file} --compile-force-framework solc --json -",
+   "ci": "rerun",
+   "status": "included",
+   "notes": "All default detectors. Deterministic. CI re-runs it and compares with the published findings."
+  },
+  {
+   "id": "aderyn",
+   "name": "Aderyn",
+   "version": "0.3.4",
+   "kind": "static analysis",
+   "install": "cargo install --git https://github.com/Cyfrin/aderyn --tag v0.3.4 aderyn --locked",
+   "command": "aderyn . --output report.json",
+   "ci": "none",
+   "status": "not-run",
+   "notes": "Not run in this version. It could not be installed in the environment used for this release: building it and running it both download Solidity compiler lists from a host that environment blocks, and its release binaries were blocked too. Planned for the next version."
+  },
+  {
+   "id": "semgrep",
+   "name": "Semgrep + Decurity smart-contract rules",
+   "version": "1.189.0",
+   "kind": "pattern matching",
+   "rules": "https://github.com/Decurity/semgrep-smart-contracts at commit 2e878a89ac7bba1f8435e8a68e3ecb7700096cd5, directory solidity/security",
+   "install": "pip install semgrep==1.189.0 && git clone https://github.com/Decurity/semgrep-smart-contracts && git -C semgrep-smart-contracts checkout 2e878a89ac7bba1f8435e8a68e3ecb7700096cd5",
+   "command": "semgrep scan --config semgrep-smart-contracts/solidity/security --metrics=off --disable-version-check --json {file}",
+   "ci": "published-outputs",
+   "status": "included",
+   "notes": "Deterministic. Not re-run in CI (the rule set is a separate repository under CC BY-NC-SA 4.0); CI re-scores the published outputs. Rule messages and metadata are removed from the published raw outputs because of that licence; rule ids, severities and line numbers are kept."
+  },
+  {
+   "id": "mythril",
+   "name": "Mythril",
+   "version": "0.24.8",
+   "kind": "symbolic execution",
+   "install": "pip install mythril==0.24.8 'setuptools<81'",
+   "command": "myth analyze {file} -o json --execution-timeout 60",
+   "ci": "published-outputs",
+   "status": "included",
+   "notes": "Run once for this release and not re-run in CI: it takes about a minute per contract, and with a 60-second execution limit its results can differ between machines. CI re-scores the published outputs. The transaction sequences (which embed full bytecode) are removed from the published raw outputs."
+  }
+ ]
+}

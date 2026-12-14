@@ -44,6 +44,8 @@ campaign/levels/T<tier>-<nn>-name/   same layout (test/Level.t.sol); permanent l
 campaign/tiers.json                   tier names, ranks, access
 ```
 
+**Benchmark:** [Beat the Scanner](benchmark/README.md) runs open-source analysis tools on every released challenge and reports detection and false-alarm rates ([results](benchmark/results/v0.1.0/RESULTS.md), [how to cite](CITATION.cff)).
+
 Standards (ids, bug-class taxonomy, severity scale, test conventions): [docs/STANDARDS.md](docs/STANDARDS.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md).
 
 Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). Licence: [MIT](LICENSE). The site is static: one HTML file plus `site/assets/` (a lazy-loaded three.js bundle built from `site/src/scene.js`, and self-hosted fonts).

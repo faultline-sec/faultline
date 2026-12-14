@@ -2,6 +2,13 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.7.0 (2026-12-14)
+
+- Beat the Scanner benchmark v0.1.0: open-source analysis tools run on every released vulnerable/fixed pair, scored against exploit-proven ground truth. Case list, pinned tools, runner, scorer, raw outputs and results are in `benchmark/`; method and limits in `benchmark/README.md`.
+- New Benchmark page on the site, linked from the header, menu and footer (shortcut `K`).
+- `CITATION.cff` at the repository root.
+- CI now also checks the benchmark: the case list must match the repository and contain no unreleased puzzle, Slither's output is re-run and compared, and the published scores must follow from the raw outputs.
+
 ## 0.6.0 (2026-12-14)
 
 - Standards: stable ids, bug-class taxonomy with SWC and OWASP Smart Contract Top 10 (2026) mappings, one severity scale, provenance fields, finding schema and grading rubric, and a test convention that separates the win condition from the exploit. See `docs/STANDARDS.md`. Checked in CI by `scripts/check_standards.py`.

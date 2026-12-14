@@ -1,0 +1,70 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 773,
+    "contract": "FaucetFixed",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/006-faucet/src/FaucetFixed.sol",
+    "function": "claim(uint256,uint8,bytes32,bytes32)",
+    "lineno": 22,
+    "max_gas_used": 105208,
+    "min_gas_used": 14003,
+    "severity": "High",
+    "sourceMap": "757:36",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 773,
+    "contract": "FaucetFixed",
+    "description": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).",
+    "filename": "puzzles/006-faucet/src/FaucetFixed.sol",
+    "function": "claim(uint256,uint8,bytes32,bytes32)",
+    "lineno": 22,
+    "max_gas_used": 105208,
+    "min_gas_used": 14003,
+    "severity": "Low",
+    "sourceMap": "757:36",
+    "swc-id": "113",
+    "title": "Multiple Calls in a Single Transaction"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 773,
+    "contract": "Faucet",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/006-faucet/src/Faucet.sol",
+    "function": "claim(uint256,uint8,bytes32,bytes32)",
+    "lineno": 22,
+    "max_gas_used": 104566,
+    "min_gas_used": 13551,
+    "severity": "High",
+    "sourceMap": "792:36",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 773,
+    "contract": "Faucet",
+    "description": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).",
+    "filename": "puzzles/006-faucet/src/Faucet.sol",
+    "function": "claim(uint256,uint8,bytes32,bytes32)",
+    "lineno": 22,
+    "max_gas_used": 104566,
+    "min_gas_used": 13551,
+    "severity": "Low",
+    "sourceMap": "792:36",
+    "swc-id": "113",
+    "title": "Multiple Calls in a Single Transaction"
+   }
+  ],
+  "success": true
+ }
+}

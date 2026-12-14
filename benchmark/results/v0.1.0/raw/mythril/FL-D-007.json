@@ -1,0 +1,70 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 1217,
+    "contract": "VoucherFixed",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/007-voucher/src/VoucherFixed.sol",
+    "function": "redeem(uint8,bytes32,bytes32)",
+    "lineno": 26,
+    "max_gas_used": 105801,
+    "min_gas_used": 14456,
+    "severity": "High",
+    "sourceMap": "834:37",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 1217,
+    "contract": "VoucherFixed",
+    "description": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).",
+    "filename": "puzzles/007-voucher/src/VoucherFixed.sol",
+    "function": "redeem(uint8,bytes32,bytes32)",
+    "lineno": 26,
+    "max_gas_used": 105801,
+    "min_gas_used": 14456,
+    "severity": "Low",
+    "sourceMap": "834:37",
+    "swc-id": "113",
+    "title": "Multiple Calls in a Single Transaction"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 1161,
+    "contract": "Voucher",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/007-voucher/src/Voucher.sol",
+    "function": "redeem(uint8,bytes32,bytes32)",
+    "lineno": 26,
+    "max_gas_used": 105756,
+    "min_gas_used": 14411,
+    "severity": "High",
+    "sourceMap": "890:37",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 1161,
+    "contract": "Voucher",
+    "description": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).",
+    "filename": "puzzles/007-voucher/src/Voucher.sol",
+    "function": "redeem(uint8,bytes32,bytes32)",
+    "lineno": 26,
+    "max_gas_used": 105756,
+    "min_gas_used": 14411,
+    "severity": "Low",
+    "sourceMap": "890:37",
+    "swc-id": "113",
+    "title": "Multiple Calls in a Single Transaction"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 545,
+    "contract": "PackedVault",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/015-packed/src/PackedVault.sol",
+    "function": "withdraw(uint256)",
+    "lineno": 16,
+    "max_gas_used": 64811,
+    "min_gas_used": 9160,
+    "severity": "High",
+    "sourceMap": "548:36",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   }
+  ],
+  "success": true
+ }
+}

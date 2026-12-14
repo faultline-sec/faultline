@@ -268,6 +268,18 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .gcard summary::after{content:"+";font:500 20px var(--mono);color:var(--mut);transition:transform .2s}.gcard[open] summary::after{transform:rotate(45deg)}
 .gcard summary small{font:600 11px var(--mono);color:var(--mut);letter-spacing:.06em;margin-left:auto;white-space:nowrap}
 .gbody{padding:0 18px 16px;display:grid;gap:10px}.gbody p{margin:0}.gbody .lbl{display:block;margin-bottom:2px}
+.bcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:22px 0 10px}
+.bcard{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.bcard h3{margin:0;font:600 15px var(--ui);display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bcard h3 small{font:500 11.5px var(--mono);color:var(--mut);white-space:nowrap}
+.bcard .big2{font:700 44px/1 var(--disp);letter-spacing:-.04em}.bcard .big2 small{font:500 14px var(--mono);color:var(--mut);letter-spacing:0;margin-left:8px}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}.meter i{display:block;height:100%}.meter .d{background:var(--ok)}.meter .b{background:var(--t2)}
+.bcard dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0;font-size:13.5px}.bcard dt{color:var(--mut)}.bcard dd{margin:0;font-family:var(--mono);text-align:right}
+.bcard .kindline{font:500 12px var(--mono);color:var(--mut)}
+.btable{width:100%;border-collapse:collapse;font-size:14px}.btable th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}.btable td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.btable tr[hidden]{display:none}
+.btable td.n{font-family:var(--mono);white-space:nowrap}.btable a{color:var(--ink);text-decoration:none}.btable a:hover{text-decoration:underline}.btable .cid{font:500 11.5px var(--mono);color:var(--mut);display:block}
+.pips{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}.pips i{width:9px;height:9px;border-radius:2px;background:var(--line2)}.pips i.y{background:var(--ok)}
+.bscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}.bfilter .gsearch{margin:0;flex:1 1 220px}.bfilter label{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);white-space:nowrap}
+.copybox{position:relative;border:1px solid var(--line2);border-radius:12px;background:var(--code);margin:10px 0}.copybox pre{margin:0;padding:14px 14px 14px;overflow-x:auto;font:12.5px/1.65 var(--mono);color:var(--ink);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}.copybox button{position:absolute;top:8px;right:8px;min-height:30px;padding:0 10px;font-size:12px}
 .gids{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gids span{font:500 11.5px var(--mono);color:var(--mut);padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap}
 .xfer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xfer+.xfer{margin-top:10px}#impbox{margin-top:14px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}#impbox[hidden]{display:none}#impbox.err{border-color:var(--bad)}#impbox h3{margin:0 0 6px;font-size:16px}#impbox p{margin:0 0 10px}#impbox table{border-collapse:collapse;margin:0 0 12px;font-size:13.5px;max-width:100%}#impbox th,#impbox td{text-align:left;padding:3px 16px 3px 0;font-weight:500}#impbox th{color:var(--mut);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}#impbox td.num{font-family:var(--mono)}
 .refs{display:flex;flex-wrap:wrap;gap:6px}.refs a,.refs span{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink)}.refs span{color:var(--mut);border-style:dashed}
@@ -304,7 +316,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
  .cands{grid-template-columns:1fr}.fwrap{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:36px}.fwrap>div:first-child{grid-column:1/-1}
  .bg svg{width:640px;height:640px;right:-220px;top:-200px}.bg svg.b{display:none}
 }
-@media (max-width:1140px){:root{--hh:56px}nav{display:none}#rankchip{display:none}#menubtn{display:inline-flex}.hbar{gap:10px;justify-content:space-between}.brand{font-size:21px}}
+@media (max-width:1260px){:root{--hh:56px}nav{display:none}#rankchip{display:none}#menubtn{display:inline-flex}.hbar{gap:10px;justify-content:space-between}.brand{font-size:21px}}
 @media (max-width:560px){.fwrap{grid-template-columns:1fr 1fr;gap:30px 20px}.fbar{font-size:12px}.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}.bhud{grid-template-columns:auto 1fr auto}.bhud .lbl{display:none}.pitem{grid-template-columns:auto 1fr}.pitem .pill{display:none}.hud{gap:6px}.chip{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
@@ -318,7 +330,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <header>
   <div class="hbar">
     <a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a>
-    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#about" data-m="about">About</a></nav>
+    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark</a><a href="#about" data-m="about">About</a></nav>
     <div class="hud">
       <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.8 4.6 4.8 9.2A4.8 4.8 0 0 1 7 14a4.8 4.8 0 0 1-4.8-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
       <a class="chip" id="rankchip" href="#profile" data-m="profile" title="Your profile and rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
@@ -336,7 +348,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
       <div class="lbl">Modes</div>
       <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>20 s a snippet</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
       <div class="lbl">Resources</div>
-      <a href="#guide" data-m="guide">Field Guide</a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
+      <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
     </div>
     <div class="dfoot"><button class="btn" type="button" id="dtheme">Theme: <span class="themename">Dark</span></button><a class="btn" href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></div>
   </aside>
@@ -345,7 +357,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <footer><div class="fwrap">
   <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
   <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
-  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></li></ul></div>
+  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/paidonchain/bug-hunt" rel="noopener">GitHub</a></li></ul></div>
   <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/paidonchain/bug-hunt/issues" rel="noopener">Report an issue</a></li></ul></div>
 </div>
 <div class="fbar"><span>© 2026 Faultline contributors. Released under the <a href="https://github.com/paidonchain/bug-hunt/blob/main/LICENSE" rel="noopener">MIT License</a>.</span><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party notices</a></div></footer>
@@ -445,7 +457,7 @@ const flipTheme = () => setTheme(document.documentElement.dataset.theme === "lig
 $("#themebtn").onclick = $("#ftheme").onclick = $("#dtheme").onclick = flipTheme; themeName();
 /* ---------------- header: route indicator and mobile menu ---------------- */
 function navInd() { const n = $("#nav"), a = n.querySelector("a.on"), i = n.querySelector(".navind"); if (!a || !a.offsetWidth) { i.style.opacity = 0; return; } i.style.width = a.offsetWidth + "px"; i.style.transform = `translateX(${a.offsetLeft}px)`; i.style.opacity = 1; }
-addEventListener("resize", () => { navInd(); if (innerWidth > 1140) menu(false); });
+addEventListener("resize", () => { navInd(); if (innerWidth > 1260) menu(false); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(navInd);
 function menu(open) {
   const d = $("#drawer"), b = $("#menubtn"); if (d.hidden === !open) return;
@@ -879,6 +891,76 @@ function profile() {
   mount3d();
 }
 
+/* ---------------- Benchmark ---------------- */
+const BENCH = DATA.bench;
+const REPRO = `pip install slither-analyzer==0.11.6 solc-select
+solc-select install 0.8.24 && solc-select use 0.8.24
+git clone https://github.com/paidonchain/bug-hunt && cd bug-hunt
+python3 benchmark/build_manifest.py --check   # the case list matches the repository
+python3 benchmark/run.py --check slither      # re-run Slither, compare with the published raw output
+python3 benchmark/score.py --check            # re-score the raw outputs, compare with the published results`;
+function benchmark() {
+  if (!BENCH) return notFound();
+  const B = BENCH, n = B.counts, pc = (a, b) => b ? Math.round(100 * a / b) : 0, short = t => t.name.split(" +")[0], base = `${REPO}/blob/main/benchmark`;
+  const best = B.tools.slice().sort((a, b) => b.detected - a.detected)[0];
+  const cite = `@misc{faultline_beat_the_scanner,
+  author = {{Faultline contributors}},
+  title  = {Faultline: Beat the Scanner benchmark},
+  year   = {${B.as_of.slice(0, 4)}},
+  note   = {Version ${B.version}, corpus as of ${B.as_of}},
+  url    = {${REPO}}
+}`;
+  $("#app").innerHTML = `<div class="view">
+    <div class="lbl" style="color:var(--acct);margin-bottom:8px">Benchmark v${B.version} · corpus as of ${B.as_of}</div>
+    <h1 class="big">Beat the Scanner.</h1>
+    <p class="lead" style="margin-top:14px;max-width:44em">${n.cases} bugs, each proven by an exploit test and paired with a fixed twin. We ran open-source analysis tools on both versions. The best of them, ${esc(short(best))}, found ${best.detected} of ${n.cases}. Together they found ${B.any_tool_detected}.</p>
+    <div class="bcards">${B.tools.map(t => `<div class="bcard"><h3>${esc(short(t))}<small>v${esc(t.version)}</small></h3>
+      <div class="big2">${pc(t.detected, t.cases)}%<small>${t.detected}/${t.cases} detected</small></div>
+      <div class="meter" role="img" aria-label="${t.detected} detected, ${t.flagged_both} flagged in both versions, ${t.missed} missed"><i class="d" style="width:${100 * t.detected / t.cases}%"></i><i class="b" style="width:${100 * t.flagged_both / t.cases}%"></i></div>
+      <dl><dt>Exact line</dt><dd>${t.detected_line_level}/${t.cases}</dd><dt>Scanner-clean cases</dt><dd>${t.scanner_clean.detected}/${t.scanner_clean.cases}</dd><dt>Flagged bug and fix alike</dt><dd>${t.flagged_both}</dd><dt>False alarms on safe code</dt><dd>${t.false_alarm_contracts}/${t.safe_contracts}</dd></dl>
+      <div class="kindline">${esc(t.kind)} · ${t.ci === "rerun" ? "re-run in CI" : "published outputs re-scored in CI"}</div></div>`).join("")}</div>
+    <p class="sub" style="margin:0 0 6px"><b style="color:var(--ink)">Detected</b> means a check reports on the bug's lines in the vulnerable contract and stops reporting once the bug is fixed. <b style="color:var(--ink)">Safe code</b> is the ${n.cases} fixed twins plus ${n.decoys} decoys that only look vulnerable. Findings the tool itself rates below Low are ignored.</p>
+    ${B.not_run.length ? `<p class="sub" style="margin:0">Not in this version: ${B.not_run.map(t => `<b style="color:var(--ink)">${esc(t.name)}</b>. ${esc(t.why)}`).join(" ")}</p>` : ""}
+
+    <h2 style="margin:34px 0 0">By bug class</h2>
+    <div class="bfilter"><input class="gsearch" id="bq" type="search" placeholder="Filter classes: reentrancy, FL-CL-0011, signature…" aria-label="Filter bug classes"><label><input type="checkbox" id="bmiss"> Missed by every tool</label></div>
+    <div class="bscroll"><table class="btable"><thead><tr><th>Class</th><th>Cases</th>${B.tools.map(t => `<th>${esc(short(t))}</th>`).join("")}<th>Any tool</th></tr></thead><tbody>
+      ${B.classes.map(c => `<tr data-t="${esc((c.id + " " + c.name + " " + c.slug).toLowerCase())}" data-any="${c.any_tool}"><td><a href="#guide/${c.slug}">${esc(c.name)}</a><span class="cid">${c.id}</span></td><td class="n">${c.cases}</td>${B.tools.map(t => `<td class="n"><span class="pips" aria-hidden="true">${Array.from({ length: c.cases }, (_, i) => `<i class="${i < c.detected[t.id] ? "y" : ""}"></i>`).join("")}</span>${c.detected[t.id]}/${c.cases}</td>`).join("")}<td class="n">${c.any_tool}/${c.cases}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="ask" id="bnone" hidden>No class matches that filter.</p>
+    <p class="sub" style="margin-top:10px">Class names link to the Field Guide. Per-case results name the bug class of every puzzle, so they are kept off this page: see <a href="${base}/results/v${B.version}/RESULTS.md">RESULTS.md</a> (spoilers for the daily archive).</p>
+
+    <div class="prose" style="max-width:none">
+    <h2>How it was measured</h2>
+    <ul>
+      <li><b>Corpus.</b> Every released challenge: ${n.cases} vulnerable/fixed pairs across ${n.classes} bug classes, plus ${n.decoys} verified-safe decoys. None was left out because of how a tool did on it.</li>
+      <li><b>Control group.</b> ${n.standard} standard cases include the classes scanners are known to catch. ${n.scanner_clean} more were written so that Slither reports nothing; a zero there is the design, not a discovery, and they are reported separately.</li>
+      <li><b>One rule for every tool.</b> Any check on the bug's lines counts, whether or not it describes the bug. If the same check still fires on the fix, the tool has not told them apart and it does not count.</li>
+      <li><b>Pinned and reproducible.</b> Tool versions and commands are fixed in <a href="${base}/tools.json">tools.json</a>. Raw outputs are published, and CI re-runs Slither and re-scores everything on every change.</li>
+    </ul>
+    <h2>Limits, stated plainly</h2>
+    <ul>
+      <li><b>It is small.</b> ${n.cases} cases; many classes have one or two. Per-class figures are examples, not estimates.</li>
+      <li><b>Teaching contracts.</b> Short, single-file, one bug each. Real codebases are larger and tools raise far more false alarms on them.</li>
+      <li><b>Slither helped build the corpus.</b> A challenge is only published if Slither is quiet on the fix at Medium and above, which removes most of its false alarms by construction. Its false-alarm figure is a lower bound and is not comparable with the others.</li>
+      <li><b>Line-based scoring is approximate.</b> A check that happens to sit on the bug's line counts. A correct finding on a different line does not.</li>
+      <li><b>Default settings.</b> One file at a time, a 60-second limit for symbolic execution. Tuned runs could do better.</li>
+      <li><b>No outside review yet.</b> Cases and ground truth were written by the project. <a href="${REPO}/issues">Corrections are welcome.</a></li>
+    </ul>
+    <h2>Prior work</h2>
+    <p>Larger studies have measured these tools on thousands of labelled contracts: <a href="https://arxiv.org/abs/1910.10601">Durieux et al., ICSE 2020</a>, the <a href="https://arxiv.org/abs/2007.04771">SmartBugs</a> framework, and <a href="https://doi.org/10.1145/3660772">Li et al., FSE 2024</a>. This benchmark is far smaller. What it adds is executable ground truth: an exploit test and a fixed twin for every case, and bug classes that labels rarely cover.</p>
+    <h2>Run it yourself</h2>
+    <div class="copybox"><button data-copy="repro">Copy</button><pre id="repro">${esc(REPRO)}</pre></div>
+    <p>Full method: <a href="${base}/README.md">benchmark/README.md</a>. Cases: <a href="${base}/manifest.json">manifest.json</a>. Raw outputs: <a href="${REPO}/tree/main/benchmark/results/v${B.version}/raw">raw/</a>.</p>
+    <h2>Cite it</h2>
+    <div class="copybox"><button data-copy="cite">Copy</button><pre id="cite">${esc(cite)}</pre></div>
+    <p>A <a href="${REPO}/blob/main/CITATION.cff">CITATION.cff</a> is in the repository. Cite the version and the corpus date.</p>
+    </div></div>`;
+  const filt = () => { const q = $("#bq").value.trim().toLowerCase(), miss = $("#bmiss").checked; let k = 0; $$(".btable tbody tr").forEach(r => { const on = (!q || r.dataset.t.includes(q)) && (!miss || r.dataset.any === "0"); r.hidden = !on; k += on; }); $("#bnone").hidden = k > 0; };
+  $("#bq").oninput = filt; $("#bmiss").onchange = filt;
+  $$("[data-copy]").forEach(b => b.onclick = () => copy($("#" + b.dataset.copy).textContent));
+}
+
 /* ---------------- Progress export / import ---------------- */
 // File format: { format: "faultline-progress", version: 1, exported_at, data: { "bh:<key>": value } }.
 // Only keys matching a rule below are ever read from a file or written to storage; each value is rebuilt field by field.
@@ -970,7 +1052,7 @@ function profileData() {
 }
 
 /* ---------------- About, methodology, FAQ ---------------- */
-const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
+const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
 const keysHTML = () => `<dl class="keys">${KEYS.map(([k, d]) => `<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join("")}</dl>`;
 function about(sub) {
   const clean = CAMP.levels.filter(l => l.slither_clean).length;
@@ -990,6 +1072,7 @@ function about(sub) {
       <li><b>Patch It</b> runs every candidate patch against the exploit and the normal-use tests. Exactly one may pass both; each wrong patch must demonstrably fail in the way the game says it does.</li>
     </ul>
     <p>After the machine checks, every challenge gets a second, independent review pass that sees only what players see, plus the tests. It checks the wording: is every defensible line accepted, does a hint give too much away, is each explanation accurate? Its findings are fixed before release. Every test is in the <a href="${REPO}">public repository</a> for you to run.</p>
+    <p>How do automated tools do on the same bugs? The <a href="#benchmark">benchmark</a> runs them on every released challenge and publishes the raw results.</p>
     <h2>Independent and open source</h2>
     <p>Faultline is an independent project. It isn't tied to an audit firm, a scanner vendor or a protocol, and it has nothing to sell you. Every contract, exploit test and line of the site is MIT-licensed and public, which is why the verification above is strict: you shouldn't have to trust the author, only the tests.</p>
     <h2>Will it stay free?</h2>
@@ -1089,7 +1172,7 @@ function route() {
   $$(".overlay").forEach(o => o.remove());
   const [head, arg] = h.split("/");
   const isDaily = h === "daily" || /^\d+$/.test(h);
-  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
+  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
   menu(false);
   for (const a of $$("#nav a, #rankchip, #drawer .dnav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
   navInd();
@@ -1102,10 +1185,11 @@ function route() {
   else if (h === "patch") patchHome();
   else if (head === "p") renderPatch(arg);
   else if (head === "guide") guide(arg);
+  else if (h === "benchmark") benchmark();
   else if (h === "profile") profile();
   else if (head === "about") about(arg);
   else notFound();
-  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
+  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
   document.title = names[mode] + (mode === "home" ? "Faultline · Smart-contract security training" : "Faultline");
   window.scrollTo(0, 0);
 }
@@ -1118,7 +1202,7 @@ addEventListener("keydown", e => {
   if (e.key === "?") { keysSheet(); return; }
   const k = e.key.toLowerCase(), inRun = !!$("#safe");
   if (k === "t") return flipTheme();
-  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", u: "profile", a: "about" }[k];
+  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", k: "benchmark", u: "profile", a: "about" }[k];
   if (go !== undefined && !inRun && !$(".overlay")) location.hash = go;
 });
 stats(); paintRank(); window.addEventListener("hashchange", route); route();

@@ -1,0 +1,27 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 370,
+    "contract": "SevenGame",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/012-game/src/SevenGame.sol",
+    "function": "claim()",
+    "lineno": 19,
+    "max_gas_used": 36402,
+    "min_gas_used": 1791,
+    "severity": "High",
+    "sourceMap": "630:51",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   }
+  ],
+  "success": true
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 433,
+    "contract": "SavingsFixed",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "puzzles/004-rewards/src/SavingsFixed.sol",
+    "function": "withdraw()",
+    "lineno": 24,
+    "max_gas_used": 87388,
+    "min_gas_used": 12917,
+    "severity": "Medium",
+    "sourceMap": "709:36",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   },
+   {
+    "address": 237,
+    "contract": "SavingsFixed",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "puzzles/004-rewards/src/SavingsFixed.sol",
+    "function": "withdraw()",
+    "lineno": 19,
+    "max_gas_used": 1499,
+    "min_gas_used": 1214,
+    "severity": "Low",
+    "sourceMap": "471:66",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 465,
+    "contract": "Savings",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "puzzles/004-rewards/src/Savings.sol",
+    "function": "withdraw()",
+    "lineno": 24,
+    "max_gas_used": 38230,
+    "min_gas_used": 3005,
+    "severity": "Medium",
+    "sourceMap": "721:36",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   },
+   {
+    "address": 267,
+    "contract": "Savings",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "puzzles/004-rewards/src/Savings.sol",
+    "function": "withdraw()",
+    "lineno": 19,
+    "max_gas_used": 2848,
+    "min_gas_used": 2092,
+    "severity": "Low",
+    "sourceMap": "483:66",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   }
+  ],
+  "success": true
+ }
+}

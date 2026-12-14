@@ -1,0 +1,56 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 362,
+    "contract": "FamilyWalletFixed",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "campaign/levels/T1-04-family/src/FamilyWalletFixed.sol",
+    "function": "send(address,uint256)",
+    "lineno": 16,
+    "max_gas_used": 37456,
+    "min_gas_used": 2562,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 362,
+    "contract": "FamilyWallet",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+    "function": "send(address,uint256)",
+    "lineno": 16,
+    "max_gas_used": 37456,
+    "min_gas_used": 2562,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 254,
+    "contract": "FamilyWallet",
+    "description": "Use of tx.origin as a part of authorization control.\nThe tx.origin environment variable has been found to influence a control flow decision. Note that using tx.origin as a security control might cause a situation where a user inadvertently authorizes a smart contract to perform an action on their behalf. It is recommended to use msg.sender instead.",
+    "filename": "campaign/levels/T1-04-family/src/FamilyWallet.sol",
+    "function": "send(address,uint256)",
+    "lineno": 15,
+    "max_gas_used": 1887,
+    "min_gas_used": 1462,
+    "severity": "Low",
+    "sourceMap": "351:44",
+    "swc-id": "115",
+    "title": "Dependence on tx.origin"
+   }
+  ],
+  "success": true
+ }
+}

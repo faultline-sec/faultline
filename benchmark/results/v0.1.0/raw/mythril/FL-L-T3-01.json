@@ -1,0 +1,70 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 1218,
+    "contract": "AuctionFixed",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+    "function": "withdraw()",
+    "lineno": 24,
+    "max_gas_used": 64614,
+    "min_gas_used": 9010,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 1218,
+    "contract": "AuctionFixed",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "campaign/levels/T3-01-auction/src/AuctionFixed.sol",
+    "function": "withdraw()",
+    "lineno": 24,
+    "max_gas_used": 64614,
+    "min_gas_used": 9010,
+    "severity": "Medium",
+    "sourceMap": ":::-",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 1054,
+    "contract": "Auction",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "campaign/levels/T3-01-auction/src/Auction.sol",
+    "function": "withdraw()",
+    "lineno": 23,
+    "max_gas_used": 62228,
+    "min_gas_used": 7284,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 1054,
+    "contract": "Auction",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "campaign/levels/T3-01-auction/src/Auction.sol",
+    "function": "withdraw()",
+    "lineno": 23,
+    "max_gas_used": 62228,
+    "min_gas_used": 7284,
+    "severity": "Medium",
+    "sourceMap": ":::-",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   }
+  ],
+  "success": true
+ }
+}

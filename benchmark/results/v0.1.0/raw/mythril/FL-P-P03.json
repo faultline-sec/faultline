@@ -1,0 +1,42 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 666,
+    "contract": "PxShopPatchB",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "patch/challenges/P03-shop/src/PxShopPatchB.sol",
+    "function": "sell(uint256)",
+    "lineno": 20,
+    "max_gas_used": 62810,
+    "min_gas_used": 8056,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 635,
+    "contract": "PxShop",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "patch/challenges/P03-shop/src/PxShop.sol",
+    "function": "sell(uint256)",
+    "lineno": 20,
+    "max_gas_used": 62810,
+    "min_gas_used": 8056,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ }
+}

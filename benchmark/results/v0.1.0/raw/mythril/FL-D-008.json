@@ -1,0 +1,42 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 470,
+    "contract": "PoolFixed",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/008-pool/src/PoolFixed.sol",
+    "function": "sweep()",
+    "lineno": 19,
+    "max_gas_used": 37587,
+    "min_gas_used": 2646,
+    "severity": "High",
+    "sourceMap": "491:46",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 470,
+    "contract": "Pool",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "puzzles/008-pool/src/Pool.sol",
+    "function": "sweep()",
+    "lineno": 19,
+    "max_gas_used": 37587,
+    "min_gas_used": 2646,
+    "severity": "High",
+    "sourceMap": "543:46",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   }
+  ],
+  "success": true
+ }
+}

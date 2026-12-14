@@ -1,0 +1,92 @@
+{
+ "file": {
+  "error": null,
+  "issues": [
+   {
+    "address": 600,
+    "contract": "BzVesting",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+    "function": "claim()",
+    "lineno": 22,
+    "max_gas_used": 62072,
+    "min_gas_used": 7508,
+    "severity": "High",
+    "sourceMap": ":::-",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 600,
+    "contract": "BzVesting",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+    "function": "claim()",
+    "lineno": 22,
+    "max_gas_used": 62072,
+    "min_gas_used": 7508,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 600,
+    "contract": "BzVesting",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+    "function": "claim()",
+    "lineno": 22,
+    "max_gas_used": 62072,
+    "min_gas_used": 7508,
+    "severity": "Medium",
+    "sourceMap": ":::-",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   },
+   {
+    "address": 398,
+    "contract": "BzVesting",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "blitz/snippets/S04-vesting/src/BzVesting.sol",
+    "function": "claim()",
+    "lineno": 19,
+    "max_gas_used": 484,
+    "min_gas_used": 389,
+    "severity": "Low",
+    "sourceMap": ":56",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   },
+   {
+    "address": 984,
+    "contract": "BzVesting",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "#utility.yul",
+    "function": "claim()",
+    "lineno": 48,
+    "max_gas_used": 432,
+    "min_gas_used": 337,
+    "severity": "Low",
+    "sourceMap": "1364:37",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   },
+   {
+    "address": 1048,
+    "contract": "BzVesting",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "#utility.yul",
+    "function": "claim()",
+    "lineno": 59,
+    "max_gas_used": 716,
+    "min_gas_used": 621,
+    "severity": "Low",
+    "sourceMap": "1678:139",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   }
+  ],
+  "success": true
+ }
+}

@@ -128,7 +128,13 @@ def main():
     gid = lambda cls: next((g["id"] for g in guide if any(k in cls.lower() for k in g["match"])), None)
     for g in guide:  # how many vulnerable Blitz snippets practise this class (a count, so no snippet is given away)
         g["blitz"] = sum(1 for p in (ROOT / "blitz" / "snippets").glob("V[0-9][0-9]-*") if gid(json.loads((p / "puzzle.json").read_text())["bug_class"]) == g["id"])
-    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide}, separators=(",", ":"))
+    # Benchmark summary for the #benchmark page. Per-case rows stay in the repository: they would name the bug class of archived puzzles.
+    bench = None
+    res = sorted((ROOT / "benchmark" / "results").glob("v*/results.json"))
+    if res:
+        r = json.loads(res[-1].read_text())
+        bench = {k: r[k] for k in ("version", "as_of", "counts", "any_tool_detected", "tools", "not_run", "classes")}
+    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
     if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
         shutil.copytree(ROOT / "site" / "assets", site / "assets")

@@ -1,0 +1,27 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 254,
+    "contract": "Wallet",
+    "description": "Use of tx.origin as a part of authorization control.\nThe tx.origin environment variable has been found to influence a control flow decision. Note that using tx.origin as a security control might cause a situation where a user inadvertently authorizes a smart contract to perform an action on their behalf. It is recommended to use msg.sender instead.",
+    "filename": "puzzles/002-wallet/src/Wallet.sol",
+    "function": "pay(address,uint256)",
+    "lineno": 13,
+    "max_gas_used": 1887,
+    "min_gas_used": 1462,
+    "severity": "Low",
+    "sourceMap": "314:40",
+    "swc-id": "115",
+    "title": "Dependence on tx.origin"
+   }
+  ],
+  "success": true
+ }
+}

@@ -72,3 +72,7 @@ The project version is in `VERSION` and follows semantic versioning; `CHANGELOG.
 ## 8. Saved progress
 
 Progress lives in the browser under `bh:` keys, which never change meaning. The export file format is `{"format": "faultline-progress", "version": 1, "exported_at": "...", "data": {...}}`. New key families may be added; a new format version is needed only if the meaning of an existing key changes.
+
+## 9. Benchmark
+
+`benchmark/` follows these standards: case ids are the `FL-` ids above, classes come from `taxonomy/classes.json`, and the benchmark has its own version in `benchmark/manifest.json`. A benchmark version is immutable once released; new cases or tools mean a new version in a new `results/v<version>/` folder. **Checked:** the manifest matches the repository and lists no unreleased daily puzzle, and the published results equal a fresh scoring of the raw outputs.

@@ -1,0 +1,98 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 448,
+    "contract": "BzRefundsFixed",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "blitz/snippets/V04-refunds/src/BzRefundsFixed.sol",
+    "function": "collect()",
+    "lineno": 15,
+    "max_gas_used": 62183,
+    "min_gas_used": 7239,
+    "severity": "High",
+    "sourceMap": ":::-",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 448,
+    "contract": "BzRefundsFixed",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "blitz/snippets/V04-refunds/src/BzRefundsFixed.sol",
+    "function": "collect()",
+    "lineno": 15,
+    "max_gas_used": 62183,
+    "min_gas_used": 7239,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 448,
+    "contract": "BzRefundsFixed",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "blitz/snippets/V04-refunds/src/BzRefundsFixed.sol",
+    "function": "collect()",
+    "lineno": 15,
+    "max_gas_used": 62183,
+    "min_gas_used": 7239,
+    "severity": "Medium",
+    "sourceMap": ":::-",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 446,
+    "contract": "BzRefunds",
+    "description": "The return value of a message call is not checked.\nExternal calls return a boolean value. If the callee halts with an exception, 'false' is returned and execution continues in the caller. The caller should check whether an exception happened and react accordingly to avoid unexpected behavior. For example it is often desirable to wrap external calls in require() so the transaction is reverted if the call fails.",
+    "filename": "blitz/snippets/V04-refunds/src/BzRefunds.sol",
+    "function": "collect()",
+    "lineno": 15,
+    "max_gas_used": 61607,
+    "min_gas_used": 6946,
+    "severity": "Medium",
+    "sourceMap": "402:32",
+    "swc-id": "104",
+    "title": "Unchecked return value from external call."
+   },
+   {
+    "address": 446,
+    "contract": "BzRefunds",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "blitz/snippets/V04-refunds/src/BzRefunds.sol",
+    "function": "collect()",
+    "lineno": 15,
+    "max_gas_used": 61607,
+    "min_gas_used": 6946,
+    "severity": "High",
+    "sourceMap": "402:32",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 446,
+    "contract": "BzRefunds",
+    "description": "The value of the call is dependent on balance or storage write\nThis can lead to race conditions. An attacker may be able to run a transaction after our transaction which can change the value of the call",
+    "filename": "blitz/snippets/V04-refunds/src/BzRefunds.sol",
+    "function": "collect()",
+    "lineno": 15,
+    "max_gas_used": 61607,
+    "min_gas_used": 6946,
+    "severity": "Medium",
+    "sourceMap": "402:32",
+    "swc-id": "114",
+    "title": "Transaction Order Dependence"
+   }
+  ],
+  "success": true
+ }
+}

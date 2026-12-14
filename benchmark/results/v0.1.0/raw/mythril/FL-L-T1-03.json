@@ -1,0 +1,70 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 357,
+    "contract": "RecoverableVaultFixed",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "campaign/levels/T1-03-recovery/src/RecoverableVaultFixed.sol",
+    "function": "withdraw()",
+    "lineno": 22,
+    "max_gas_used": 38121,
+    "min_gas_used": 2897,
+    "severity": "High",
+    "sourceMap": ":::-",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 357,
+    "contract": "RecoverableVaultFixed",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "campaign/levels/T1-03-recovery/src/RecoverableVaultFixed.sol",
+    "function": "withdraw()",
+    "lineno": 22,
+    "max_gas_used": 38121,
+    "min_gas_used": 2897,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 357,
+    "contract": "RecoverableVault",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "campaign/levels/T1-03-recovery/src/RecoverableVault.sol",
+    "function": "withdraw()",
+    "lineno": 21,
+    "max_gas_used": 38121,
+    "min_gas_used": 2897,
+    "severity": "High",
+    "sourceMap": ":::-",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 357,
+    "contract": "RecoverableVault",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "campaign/levels/T1-03-recovery/src/RecoverableVault.sol",
+    "function": "withdraw()",
+    "lineno": 21,
+    "max_gas_used": 38121,
+    "min_gas_used": 2897,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   }
+  ],
+  "success": true
+ }
+}

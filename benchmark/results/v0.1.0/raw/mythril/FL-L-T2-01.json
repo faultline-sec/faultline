@@ -1,0 +1,70 @@
+{
+ "fixed": {
+  "error": null,
+  "issues": [
+   {
+    "address": 1993,
+    "contract": "StakingPoolFixed",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "#utility.yul",
+    "function": "stake()",
+    "lineno": 91,
+    "max_gas_used": 1525,
+    "min_gas_used": 1240,
+    "severity": "Low",
+    "sourceMap": "2555:37",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   },
+   {
+    "address": 2397,
+    "contract": "StakingPoolFixed",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "#utility.yul",
+    "function": "stake()",
+    "lineno": 177,
+    "max_gas_used": 3097,
+    "min_gas_used": 2622,
+    "severity": "Low",
+    "sourceMap": "6235:139",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   }
+  ],
+  "success": true
+ },
+ "vulnerable": {
+  "error": null,
+  "issues": [
+   {
+    "address": 2119,
+    "contract": "StakingPool",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "#utility.yul",
+    "function": "claim()",
+    "lineno": 91,
+    "max_gas_used": 1571,
+    "min_gas_used": 1286,
+    "severity": "Low",
+    "sourceMap": "2555:37",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   },
+   {
+    "address": 2523,
+    "contract": "StakingPool",
+    "description": "A control flow decision is made based on The block.timestamp environment variable.\nThe block.timestamp environment variable is used to determine a control flow decision. Note that the values of variables like coinbase, gaslimit, block number and timestamp are predictable and can be manipulated by a malicious miner. Also keep in mind that attackers know hashes of earlier blocks. Don't use any of those environment variables as sources of randomness and be aware that use of these variables introduces a certain level of trust into miners.",
+    "filename": "#utility.yul",
+    "function": "claim()",
+    "lineno": 177,
+    "max_gas_used": 3143,
+    "min_gas_used": 2668,
+    "severity": "Low",
+    "sourceMap": "6235:139",
+    "swc-id": "116",
+    "title": "Dependence on predictable environment variable"
+   }
+  ],
+  "success": true
+ }
+}

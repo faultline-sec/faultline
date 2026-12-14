@@ -1,0 +1,50 @@
+{
+ "file": {
+  "error": null,
+  "issues": [
+   {
+    "address": 746,
+    "contract": "BzVoucher",
+    "description": "Any sender can withdraw Ether from the contract account.\nArbitrary senders other than the contract creator can profitably extract Ether from the contract account. Verify the business logic carefully and make sure that appropriate security controls are in place to prevent unexpected loss of funds.",
+    "filename": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+    "function": "redeem(uint256,uint256,uint8,bytes32,bytes32)",
+    "lineno": 19,
+    "max_gas_used": 105800,
+    "min_gas_used": 14217,
+    "severity": "High",
+    "sourceMap": ":::-",
+    "swc-id": "105",
+    "title": "Unprotected Ether Withdrawal"
+   },
+   {
+    "address": 746,
+    "contract": "BzVoucher",
+    "description": "A call to a user-supplied address is executed.\nAn external message call to an address specified by the caller is executed. Note that the callee account might contain arbitrary code and could re-enter any function within this contract. Reentering the contract in an intermediate state may lead to unexpected behaviour. Make sure that no state modifications are executed after this call and/or reentrancy guards are in place.",
+    "filename": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+    "function": "redeem(uint256,uint256,uint8,bytes32,bytes32)",
+    "lineno": 19,
+    "max_gas_used": 105800,
+    "min_gas_used": 14217,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "107",
+    "title": "External Call To User-Supplied Address"
+   },
+   {
+    "address": 746,
+    "contract": "BzVoucher",
+    "description": "Multiple calls are executed in the same transaction.\nThis call is executed following another call within the same transaction. It is possible that the call never gets executed if a prior call fails permanently. This might be caused intentionally by a malicious callee. If possible, refactor the code such that each transaction only executes one external call or make sure that all callees can be trusted (i.e. they\u2019re part of your own codebase).",
+    "filename": "blitz/snippets/S06-voucher/src/BzVoucher.sol",
+    "function": "redeem(uint256,uint256,uint8,bytes32,bytes32)",
+    "lineno": 19,
+    "max_gas_used": 105800,
+    "min_gas_used": 14217,
+    "severity": "Low",
+    "sourceMap": ":::-",
+    "swc-id": "113",
+    "title": "Multiple Calls in a Single Transaction"
+   }
+  ],
+  "success": true
+ }
+}
