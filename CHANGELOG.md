@@ -2,6 +2,13 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.10.0 (2026-12-14)
+
+- New mode, **Triage** (`#triage`, shortcut `Q`): ten rapid-fire rounds of four kinds. Spot the buggy line, name the bug class, pick the patch that really fixes it, or predict what the exploit leaves behind. Combo multiplier up to ×2, three lives or sudden death, harder questions as the run goes on, a score card and a copyable result.
+- Triage only uses content that is already public: daily puzzles from days that have passed, campaign levels you have cleared, Patch It challenges you have solved, Audit Blitz snippets, and bug classes from the Field Guide.
+- `triage/predict.json`: nine "predict the outcome" questions. Each answer is the value the source's Foundry test asserts, quoted verbatim. `scripts/check_triage.py`, run by `verify.py` in CI, checks the schema, the append-only ids, the sources and the quoted assertions.
+- Triage results are saved in this browser as `bh:tri` and are included in progress export and import (merge keeps the better result).
+
 ## 0.9.0 (2026-12-14)
 
 - Audit checklists, version 0.x (community review open): 50 questions for lending, AMMs, vaults, bridges and governance in `reference/checklists/`. Each says why it matters and what to look for, and links to bug classes, PoC recipes and a Solodit search. Items that name the bug class of a daily puzzle not yet released appear on the site from that puzzle's day.

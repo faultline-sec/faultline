@@ -1,0 +1,222 @@
+{
+ "version": "0.1.0",
+ "note": "Triage 'predict the outcome' questions. Every answer is the value a Foundry test asserts; see proof.",
+ "items": [
+  {
+   "id": "FL-TQ-0001",
+   "source": "blitz:V01",
+   "difficulty": "medium",
+   "stem": "Someone has already tipped Alice 4 ETH. An attacker contract tips itself 1 ETH, then calls collect(); its receive() calls collect() again while the jar still holds at least 1 ETH. How much ETH does the attacker contract end with?",
+   "options": [
+    "1 ETH",
+    "2 ETH",
+    "4 ETH",
+    "5 ETH"
+   ],
+   "answer": 3,
+   "proof": {
+    "test": "blitz/snippets/V01-tipjar/test/Snippet.t.sol",
+    "assert": "require(address(t).balance == 5 ether, \"drained\")"
+   },
+   "why": "collect() sends before it zeroes the balance, so every re-entry pays the same 1 ETH again until the jar is empty: the attacker's 1 ETH plus Alice's 4.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0002",
+   "source": "blitz:V02",
+   "difficulty": "easy",
+   "stem": "The wallet holds 3 ETH. The parent is tricked into calling a Bait contract, which calls give(thief, wallet balance). How much does the thief receive?",
+   "options": [
+    "Nothing: give() reverts",
+    "1 ETH",
+    "3 ETH",
+    "Nothing: the call is ignored"
+   ],
+   "answer": 2,
+   "proof": {
+    "test": "blitz/snippets/V02-pocket/test/Snippet.t.sol",
+    "assert": "require(thief.balance == 3 ether, \"phished\")"
+   },
+   "why": "tx.origin is still the parent when the Bait contract calls give(), so the check passes and the whole balance goes to the thief.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0003",
+   "source": "blitz:V05",
+   "difficulty": "easy",
+   "stem": "The market records ten sales at a price of 99 credits each. How many royalty credits does the artist have afterwards?",
+   "options": [
+    "0",
+    "40",
+    "45",
+    "50"
+   ],
+   "answer": 0,
+   "proof": {
+    "test": "blitz/snippets/V05-royalty/test/Snippet.t.sol",
+    "assert": "require(r.credits(artist) == 0 && r.credits(seller) == 990"
+   },
+   "why": "99 / 100 is 0 in integer maths, and 0 * 5 is still 0. Multiplying first (99 * 5 / 100 = 4) pays 40 over ten sales.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0004",
+   "source": "blitz:V07",
+   "difficulty": "medium",
+   "stem": "Donors have given exactly the 3 ETH goal. A stranger donates 1 more wei, then someone calls finish(). What happens?",
+   "options": [
+    "The organiser receives 3 ETH",
+    "The organiser receives 3 ETH and 1 wei",
+    "finish() reverts, and the payout is stuck",
+    "The extra wei is refunded to the stranger"
+   ],
+   "answer": 2,
+   "proof": {
+    "test": "blitz/snippets/V07-goal/test/Snippet.t.sol",
+    "assert": "require(!ok, \"one extra wei locks the fund\")"
+   },
+   "why": "finish() demands a balance of exactly GOAL. One extra wei makes the equality false for good, because nothing can take the balance back down.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0005",
+   "source": "blitz:V08",
+   "difficulty": "medium",
+   "stem": "Two tasks pay 1 ETH each: task 0 for the attacker, task 1 for an honest worker. The attacker calls finish(0) twice. How much does the attacker receive?",
+   "options": [
+    "1 ETH",
+    "2 ETH",
+    "Nothing: the first call reverts",
+    "1 ETH, then the second call reverts"
+   ],
+   "answer": 1,
+   "proof": {
+    "test": "blitz/snippets/V08-tasks/test/Snippet.t.sol",
+    "assert": "require(w.balance == 2 ether, \"paid twice\")"
+   },
+   "why": "finish() marks a memory copy of the task as done, so storage still says not done and the second call pays again, with the honest worker's ether.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0006",
+   "source": "daily:11",
+   "difficulty": "easy",
+   "stem": "The exchange charges a 0.30% fee. Someone makes 100 swaps of 9,999 wei each. How much has feesCollected reached afterwards?",
+   "options": [
+    "0 wei",
+    "2,900 wei",
+    "2,999 wei",
+    "300 wei"
+   ],
+   "answer": 0,
+   "proof": {
+    "test": "puzzles/011-exchange/test/Puzzle.t.sol",
+    "assert": "require(_exploit(_deploy(false)) == 0, \"zero fees paid\")"
+   },
+   "why": "9,999 / 10,000 rounds down to 0 before it is multiplied by the fee, so every swap under 10,000 wei is free.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0007",
+   "source": "daily:14",
+   "difficulty": "easy",
+   "stem": "You hold 1,000 tokens and approve a DEX for 100. The DEX calls transferFrom(you, dex, 100) until it fails, up to ten times. How many of your tokens does it end with?",
+   "options": [
+    "100",
+    "200",
+    "1,000",
+    "0: the second call reverts"
+   ],
+   "answer": 2,
+   "proof": {
+    "test": "puzzles/014-token/test/Puzzle.t.sol",
+    "assert": "require(t.balanceOf(dex) == 1000, \"took everything, not 100\")"
+   },
+   "why": "transferFrom() checks the allowance but never reduces it, so the same 100 approval works again and again until your balance runs out.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0008",
+   "source": "daily:15",
+   "difficulty": "hard",
+   "stem": "Three users have deposited 10 ETH each. A thief deposits 1 wei, then calls withdraw(2^64 + 1). How much ETH does the thief receive?",
+   "options": [
+    "1 wei",
+    "About 18.4 ETH",
+    "All 30 ETH",
+    "Nothing: the call reverts"
+   ],
+   "answer": 1,
+   "proof": {
+    "test": "puzzles/015-packed/test/Puzzle.t.sol",
+    "assert": "require(thief.balance > 18 ether, \"withdrew ~18.4 ETH for 1 wei\")"
+   },
+   "why": "uint64(2^64 + 1) is 1, so the balance check and the subtraction see 1 wei, but transfer() sends the full uint256 amount: 2^64 + 1 wei, about 18.4 ETH.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  },
+  {
+   "id": "FL-TQ-0009",
+   "source": "daily:16",
+   "difficulty": "medium",
+   "stem": "Alice has deposited 1,000 tokens. A thief who owns no tokens and approved nothing calls deposit(1000), then withdraw(1000). The token returns false on failure instead of reverting. How many tokens does the thief end with?",
+   "options": [
+    "0: deposit() reverts",
+    "0: withdraw() reverts",
+    "1,000",
+    "2,000"
+   ],
+   "answer": 2,
+   "proof": {
+    "test": "puzzles/016-vault/test/Puzzle.t.sol",
+    "assert": "require(tok.balanceOf(thief) == 1000, \"withdrew tokens never deposited\")"
+   },
+   "why": "deposit() ignores the false returned by transferFrom(), so the thief is credited 1,000 for nothing and withdraws Alice's tokens.",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.10.0"
+   }
+  }
+ ]
+}

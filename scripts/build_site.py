@@ -150,12 +150,23 @@ def main():
         c = json.loads((ROOT / "reference" / "checklists" / f"{name}.json").read_text())
         c["items"] = [{k: v for k, v in i.items() if k not in ("provenance", "after")} for i in c["items"] if "after" not in i or int(i["after"][-3:]) <= day_n]
         checklists.append(c)
-    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench, "cook": cook, "checklists": checklists}, separators=(",", ":"))
+    # Triage "predict the outcome" questions. A question about a daily puzzle ships only once that puzzle's day
+    # has passed (strictly before today), so neither today's nor tomorrow's puzzle can be spoiled; the page checks again.
+    triage = []
+    for q in json.loads((ROOT / "triage" / "predict.json").read_text())["items"]:
+        kind, _, key = q["source"].partition(":")
+        if kind == "daily" and int(key) >= day_n:
+            continue
+        salt = hashlib.sha256(f"fl-t-{q['id']}".encode()).hexdigest()[:16]
+        triage.append({"id": q["id"], "source": q["source"], "difficulty": q["difficulty"], "stem": q["stem"], "options": q["options"],
+                       "salt": salt, "answer": hashlib.sha256(f"{salt}:{q['answer']}".encode()).hexdigest(), "why": q["why"],
+                       "assert": q["proof"]["assert"], "proof": f"{REPO}/blob/main/{q['proof']['test']}"})
+    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench, "cook": cook, "checklists": checklists, "triage": triage}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
     if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
         shutil.copytree(ROOT / "site" / "assets", site / "assets")
     (site / ".nojekyll").write_text("")
-    print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s), {len(bz)} blitz snippet(s), {len(pt)} patch challenge(s), {len(guide)} guide entries")
+    print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s), {len(bz)} blitz snippet(s), {len(pt)} patch challenge(s), {len(guide)} guide entries, {len(triage)} triage question(s)")
 
 
 if __name__ == "__main__":

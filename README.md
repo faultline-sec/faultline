@@ -4,16 +4,17 @@
 
 **Smart-contract security training, proven by exploit tests.** Find the line with the bug, in your browser, with nothing to install.
 
-Faultline is an independent, open-source training platform for Solidity auditing. Four modes:
+Faultline is an independent, open-source training platform for Solidity auditing. Five modes:
 
 - **Daily Hunt:** one puzzle a day, 3 tries, keep your streak.
 - **Campaign:** a ladder across three tiers, from Fundamentals through Protocol & DeFi Logic to **Beat the Scanner**: contracts where Slither reports zero findings and only the business logic gives the bug away.
 - **Audit Blitz:** vulnerable or safe? 20 seconds a snippet, three lives. Half of them only look guilty.
+- **Triage:** ten mixed rapid-fire calls: spot the buggy line, name the bug class, pick the safe patch, or predict the outcome a Foundry test asserts.
 - **Patch It:** a broken contract and four candidate fixes. Only one stops the exploit without breaking honest users.
 
 Plus a spoiler-free **Field Guide** to every bug class, a profile with badges, and dark and light themes. No account, no wallet, no tracking.
 
-**Play: https://faultline-sec.github.io/faultline/** · [Campaign](https://faultline-sec.github.io/faultline/#campaign) · [Audit Blitz](https://faultline-sec.github.io/faultline/#blitz) · [Patch It](https://faultline-sec.github.io/faultline/#patch)
+**Play: https://faultline-sec.github.io/faultline/** · [Campaign](https://faultline-sec.github.io/faultline/#campaign) · [Audit Blitz](https://faultline-sec.github.io/faultline/#blitz) · [Triage](https://faultline-sec.github.io/faultline/#triage) · [Patch It](https://faultline-sec.github.io/faultline/#patch)
 
 ## Every challenge is machine-verified
 

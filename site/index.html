@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Faultline · Smart-contract security training</title>
-<meta name="description" content="Faultline is an independent smart-contract security training platform. Four free browser modes for Solidity auditing: a daily puzzle, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz and Patch It. Every bug is proven by a Foundry exploit test.">
+<meta name="description" content="Faultline is an independent smart-contract security training platform. Five free browser modes for Solidity auditing: a daily puzzle, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz, the four-way Triage quiz and Patch It. Every bug is proven by a Foundry exploit test.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faultline-sec.github.io/faultline/">
 <meta property="og:title" content="Faultline · Smart-contract security training">
 <meta property="og:site_name" content="Faultline">
-<meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, Campaign, Audit Blitz and Patch It. Every bug proven by an exploit test.">
+<meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, Campaign, Audit Blitz, Triage and Patch It. Every bug proven by an exploit test.">
 <meta property="og:image" content="https://faultline-sec.github.io/faultline/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06080a" id="themecolor">
@@ -22,11 +22,11 @@
 @font-face{font-family:"Bricolage Grotesque";src:url(assets/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Geist";src:url(assets/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(assets/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
-:root{color-scheme:dark;--bg:#06080a;--bg2:#0b1014;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--ink2:#b9c5c1;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--acct:#ffb547;--onacc:#1b1203;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;
+:root{color-scheme:dark;--bg:#06080a;--bg2:#0b1014;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--ink2:#b9c5c1;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--acct:#ffb547;--onacc:#1b1203;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;--vi:#b69cff;
 --code:#080b0d;--codebar:#0b1013;--hover:#121a1e;--num:#4a585e;--sc:#62757a;--sk:#c9a0ff;--ss:#b8e986;--st:#7fb4ff;--head:rgba(6,8,10,.8);--tile:rgba(12,17,20,.78);--btn:#10171b;--btnh:#151e23;
 --grid:rgba(255,255,255,.022);--grid2:rgba(255,255,255,.05);--geo:rgba(255,255,255,.07);--glow1:rgba(255,181,71,.11);--glow2:rgba(90,209,255,.07);--glow3:rgba(255,93,158,.07);--shade:rgba(0,0,0,.55);--overlay:rgba(4,6,8,.86);
 --mk1:#ffb547;--mk2:#ff5d9e;--hh:64px;--disp:"Bricolage Grotesque","Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
-[data-theme=light]{color-scheme:light;--mk1:#f29100;--mk2:#d92b6b;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#cf2c43;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;
+[data-theme=light]{color-scheme:light;--mk1:#f29100;--mk2:#d92b6b;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#cf2c43;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;--vi:#6a46c9;
 --code:#fffefb;--codebar:#f2eee4;--hover:#f3efe4;--num:#a59f90;--sc:#8a8e8b;--sk:#7a3fd1;--ss:#27763a;--st:#1b5cbd;--head:rgba(244,241,234,.84);--tile:rgba(255,255,255,.72);--btn:#ffffff;--btnh:#f6f2e8;
 --grid:rgba(20,24,27,.045);--grid2:rgba(20,24,27,.09);--geo:rgba(20,24,27,.13);--glow1:rgba(255,166,43,.20);--glow2:rgba(10,114,168,.09);--glow3:rgba(204,43,102,.08);--shade:rgba(60,50,30,.18);--overlay:rgba(244,241,234,.9)}
 *{box-sizing:border-box;min-width:0}
@@ -180,7 +180,7 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .rv.in{opacity:1;transform:none}.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
 .band{padding:72px 0 20px;border-top:1px solid var(--line);margin-top:24px}
 .band h2{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.035em;margin:10px 0 24px;line-height:1.05}
-.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .mode{position:relative;display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,var(--panel2),var(--panel));text-decoration:none;color:var(--ink);overflow:hidden;min-height:210px;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s}
 .mode::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:120%;background:radial-gradient(closest-side,var(--mc),transparent);opacity:.10;transition:opacity .3s}
 .mode:hover{transform:translateY(-6px);border-color:var(--mc)}.mode:hover::before{opacity:.22}
@@ -236,6 +236,8 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .review div{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px}
 /* ---- patch ---- */
 .cands{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.opts button{justify-content:flex-start;text-align:left;gap:10px;min-height:52px;padding:8px 14px;line-height:1.35;white-space:normal}.opts button kbd{flex:none}.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--btn))}.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--btn))}.opts button:disabled{opacity:1;cursor:default;transform:none}
+.ttypes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ttypes>div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--tile)}.ttypes span{font-size:14px;color:var(--ink2)}.sd{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);cursor:pointer}
 .cand{border:1px solid var(--line2);border-radius:12px;background:var(--code);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
 .cand:not(.picked):hover{border-color:var(--mut);transform:translateY(-2px)}
 .cand header{position:static;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--codebar);backdrop-filter:none}
@@ -328,7 +330,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
  .act{min-height:0;padding:34px 0}.act:first-child{padding-top:0}
  .modes{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr}.closing{grid-template-columns:1fr}
  .hero2{grid-template-columns:auto 1fr}.hero2 .emb{--s:84px}.side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.side>*{flex:1 1 150px}
- .cands{grid-template-columns:1fr}.fwrap{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:36px}.fwrap>div:first-child{grid-column:1/-1}
+ .cands{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.ttypes{grid-template-columns:1fr}.fwrap{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:36px}.fwrap>div:first-child{grid-column:1/-1}
  .bg svg{width:640px;height:640px;right:-220px;top:-200px}.bg svg.b{display:none}
 }
 @media (max-width:1260px){:root{--hh:56px}nav{display:none}#rankchip{display:none}#menubtn{display:inline-flex}.hbar{gap:10px;justify-content:space-between}.brand{font-size:21px}}
@@ -345,7 +347,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <header>
   <div class="hbar">
     <a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a>
-    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark</a><a href="#about" data-m="about">About</a></nav>
+    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#triage" data-m="triage">Triage</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark</a><a href="#about" data-m="about">About</a></nav>
     <div class="hud">
       <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.8 4.6 4.8 9.2A4.8 4.8 0 0 1 7 14a4.8 4.8 0 0 1-4.8-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
       <a class="chip" id="rankchip" href="#profile" data-m="profile" title="Your profile and rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
@@ -361,7 +363,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
     <div class="dnav">
       <a href="#" data-m="home">Home</a>
       <div class="lbl">Modes</div>
-      <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>20 s a snippet</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
+      <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>broken or safe, 20 s</small></a><a href="#triage" data-m="triage">Triage<small>four-way rapid fire</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
       <div class="lbl">Resources</div>
       <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#cookbook" data-m="cookbook">PoC Cookbook<small>Foundry recipes</small></a><a href="#checklists" data-m="checklists">Audit checklists<small>by protocol</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
     </div>
@@ -371,7 +373,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <main id="app"></main>
 <footer><div class="fwrap">
   <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
-  <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
+  <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#triage">Triage</a></li><li><a href="#patch">Patch It</a></li></ul></div>
   <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#cookbook">PoC Cookbook</a></li><li><a href="#checklists">Audit checklists</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
   <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/faultline-sec/faultline/issues" rel="noopener">Report an issue</a></li></ul></div>
 </div>
@@ -510,6 +512,7 @@ const ICON = {
   guide: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h9a4 4 0 0 1 4 4v18a3 3 0 0 0-3-3H6zM30 6h-7a4 4 0 0 0-4 4v18a3 3 0 0 1 3-3h8z"/></svg>',
   star: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m17 4 4 9 9.500 1-7 6.500 2 9.500-8.500-5-8.500 5 2-9.500-7-6.500 9.500-1z"/></svg>',
   shield: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3 6 7v9c0 7 4.500 12 11 15 6.500-3 11-8 11-15V7z"/><path d="m12 17 4 4 7-8"/></svg>',
+  triage: '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="10" height="10" rx="2"/><rect x="19" y="5" width="10" height="10" rx="2"/><rect x="5" y="19" width="10" height="10" rx="2"/><path d="M20 24h8M24 20v8"/></svg>',
   heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.200-8-11.200A4.800 4.800 0 0 1 12 6.600a4.800 4.800 0 0 1 8 3.200C20 15.800 12 21 12 21z"/></svg>'
 };
 /* ---------------- Daily Hunt (rules, #N links and saved progress unchanged) ---------------- */
@@ -828,6 +831,167 @@ function renderPatch(id) {
   paint(false);
 }
 
+/* ---------------- Triage (solo rapid-fire, four question types) ---------------- */
+// Spoiler rules: daily puzzles only from days that have passed (never today's, never tomorrow's, which the build
+// already carries); campaign levels only once you have cleared or revealed them; Patch It challenges only once
+// solved; bug classes only from the Field Guide, which lists released classes only.
+const TRIAGE = DATA.triage || [];
+const TRI_ROUNDS = 10, TRI_SECS = { spot: 25, class: 15, fix: 30, predict: 20 };
+const TRI_TYPES = { spot: "Spot the line", class: "Name the class", fix: "Pick the fix", predict: "Predict the outcome" };
+const TRI_EMPTY = () => ({ best: 0, runs: 0, bestCombo: 0, types: { spot: [0, 0], class: [0, 0], fix: [0, 0], predict: [0, 0] } });
+const triState = () => { const t = store.get("tri", null); return t && t.types ? t : TRI_EMPTY(); };
+const triPast = () => DATA.puzzles.filter(p => p.date < todayUTC());
+const triLevel = d => d === "hard" ? 3 : d === "medium" ? 2 : 1;
+const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+function triPool() {
+  const src = [];
+  for (const p of triPast()) src.push({ key: "d" + p.id, label: `Daily #${p.id} · ${p.title}`, item: p, lvl: triLevel(p.difficulty), cls: guideOf(p.bug_class), proof: p.proof });
+  for (const l of CAMP.levels) { const s = lv(l.id); if (s.cleared || s.revealed) src.push({ key: "c" + l.id, label: `Campaign ${l.id} · ${l.title}`, item: l, lvl: triLevel(l.difficulty), cls: guideOf(l.bug_class), proof: l.proof }); }
+  for (const b of BLITZ) if (/^V/.test(b.id)) src.push({ key: "b" + b.id, label: `Blitz ${b.id} · ${b.title}`, item: b, lvl: 2, cls: guideOf(b.tag), proof: b.proof });
+  const q = [];
+  for (const s of src) { q.push({ type: "spot", ...s }); if (s.cls && GUIDE.length >= 4) q.push({ type: "class", ...s }); }
+  for (const p of PATCH) if (pst(p.id).solved) q.push({ type: "fix", key: "p" + p.id, label: `Patch It ${p.id} · ${p.title}`, item: p, lvl: triLevel(p.difficulty), cls: guideOf(p.bug_class), proof: p.proof });
+  const past = new Set(triPast().map(p => p.id));
+  for (const t of TRIAGE) {
+    const [kind, k] = t.source.split(":"), s = kind === "blitz" ? BLITZ.find(b => b.id === k) : kind === "daily" && past.has(+k) ? DATA.puzzles.find(p => p.id === +k) : null;
+    if (s) q.push({ type: "predict", key: "q" + t.id, srcKey: (kind === "blitz" ? "b" : "d") + k, label: `${kind === "blitz" ? "Blitz " + k : "Daily #" + k} · ${s.title}`, item: t, code: s, lvl: triLevel(t.difficulty), cls: guideOf(kind === "blitz" ? s.tag : s.bug_class), proof: t.proof });
+  }
+  return q;
+}
+function triDeck() {
+  const pool = shuffle(triPool()), deck = [], used = new Set(), free = t => pool.filter(q => q.type === t && !used.has(q.srcKey || q.key));
+  let order = [];
+  for (let r = 0; r < TRI_ROUNDS; r++) {
+    const want = r < 3 ? 1 : r < 7 ? 2 : 3, avail = Object.keys(TRI_TYPES).filter(t => free(t).length);
+    order = order.filter(t => avail.includes(t)); // a type that has run out drops out of the rotation
+    if (!order.length) order = shuffle(avail);
+    const prev = deck.length ? deck[deck.length - 1].type : "";
+    const tries = [...order.filter(t => t !== prev), ...order.filter(t => t === prev)];
+    let pick = null;
+    for (const t of tries) {
+      pick = free(t).sort((a, b) => Math.abs(a.lvl - want) - Math.abs(b.lvl - want))[0];
+      if (pick) { order = order.filter(x => x !== t); break; }
+    }
+    if (!pick) break;
+    used.add(pick.srcKey || pick.key); deck.push(pick);
+  }
+  return deck;
+}
+function triageHome(last) {
+  const t = triState(), pool = triPool(), n = ty => pool.filter(q => q.type === ty).length;
+  const acc = ty => t.types[ty][1] ? Math.round(100 * t.types[ty][0] / t.types[ty][1]) + "%" : "–";
+  $("#app").innerHTML = `<div class="view">
+    <div style="color:var(--vi);width:52px">${ICON.triage}</div>
+    <div class="lbl" style="margin:12px 0 8px;color:var(--vi)">Triage · four-way rapid fire</div>
+    <h1 class="big">Ten calls. Four kinds of question.</h1>
+    <p class="lead" style="margin-top:14px">Spot the buggy line, name the bug class, pick the patch that really fixes it, or predict what the exploit leaves behind. Every answer is backed by a Foundry test. Audit Blitz asks one thing (broken or safe?); Triage mixes four.</p>
+    ${last ? `<div class="panel slide" style="border-color:var(--vi)"><p class="result">${last.newBest ? "New best score 🏆" : last.lives > 0 ? "Run complete" : "Out of lives"} <span class="mono" style="color:var(--vi)">${last.score}</span></p>
+      <div class="tally"><div class="stat"><b>${last.right}/${last.log.length}</b><span>correct</span></div><div class="stat"><b>×${last.bestMult.toFixed(2).replace(/\.?0+$/, "")}</b><span>best combo</span></div><div class="stat"><b>${last.lives}</b><span>lives left</span></div><div class="stat"><b>${t.best}</b><span>your best</span></div></div>
+      <div class="bar"><button class="primary lg" id="go">Play again <kbd>Enter</kbd></button><button id="tcard">Download score card</button><button id="tcopy">Copy result</button><label class="sd"><input type="checkbox" id="sudden"${last.sudden ? " checked" : ""}> Sudden death</label></div>
+      <div class="lbl" style="margin-top:8px">Review</div><div class="review">${last.log.map(x => `<div><span>${x.ok ? "✅" : "❌"}</span><span><b>${esc(TRI_TYPES[x.type])}</b> · <span class="sub">${esc(x.label)}</span></span><span>${x.cls ? `<a href="#guide/${x.cls}">guide</a> · ` : ""}<a href="${x.proof}" rel="noopener">tests →</a></span></div>`).join("")}</div></div>`
+    : `<div class="bar" style="margin-top:6px"><button class="primary lg" id="go">Start a run <kbd>Enter</kbd></button><label class="sd"><input type="checkbox" id="sudden"> Sudden death (one life)</label></div>`}
+    <div class="tally"><div class="stat"><b>${t.best}</b><span>best score</span></div><div class="stat"><b>×${(t.bestCombo ? Math.min(2, 1 + (t.bestCombo - 1) * 0.25) : 1).toFixed(2).replace(/\.?0+$/, "")}</b><span>best combo · ${t.bestCombo} in a row</span></div><div class="stat"><b>${t.runs}</b><span>runs played</span></div></div>
+    <div class="panel"><h2>The four question types</h2><div class="ttypes">
+      <div><b>${TRI_TYPES.spot}</b><span>${TRI_SECS.spot} s · click the vulnerable line</span><span class="sub mono">${n("spot")} available · your accuracy ${acc("spot")}</span></div>
+      <div><b>${TRI_TYPES.class}</b><span>${TRI_SECS.class} s · four Field Guide classes</span><span class="sub mono">${n("class")} available · your accuracy ${acc("class")}</span></div>
+      <div><b>${TRI_TYPES.fix}</b><span>${TRI_SECS.fix} s · four candidate patches</span><span class="sub mono">${n("fix") ? n("fix") + " available" : "unlocks as you solve Patch It challenges"} · your accuracy ${acc("fix")}</span></div>
+      <div><b>${TRI_TYPES.predict}</b><span>${TRI_SECS.predict} s · the value a Foundry test asserts</span><span class="sub mono">${n("predict")} available · your accuracy ${acc("predict")}</span></div></div>
+      <p class="sub" style="margin:12px 0 0">Scoring: 100 per correct answer plus up to 100 for speed, multiplied by your combo (×1.25 per answer in a row, up to ×2). Three lives; a wrong answer or the clock running out costs one. Questions get harder as the run goes on. Today's daily puzzle never appears here, and campaign levels join the pool once you have cleared them. Keys: <kbd>1</kbd>–<kbd>4</kbd> answer, <kbd>Enter</kbd> next.</p></div></div>`;
+  const start = () => triageRun(!!($("#sudden") && $("#sudden").checked));
+  $("#go").onclick = start;
+  const onKey = e => { if (e.key === "Enter" && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement === document.body) { e.preventDefault(); start(); } };
+  addEventListener("keydown", onKey); cleanup.push(() => removeEventListener("keydown", onKey));
+  if (last) {
+    $("#tcard").onclick = () => card({ kicker: "TRIAGE", big: last.score + " pts", title: `${last.right}/${last.log.length} correct · best combo ×${last.bestMult.toFixed(2).replace(/\.?0+$/, "")}`, marks: last.log.map(x => x.ok), line: "Spot it, name it, fix it, predict it.", tier: last.right === last.log.length ? 3 : 2, file: "faultline-triage.png" });
+    $("#tcopy").onclick = () => copy(`🩺 Faultline Triage: ${last.score} pts · ${last.right}/${last.log.length} correct\n${last.log.map(x => x.ok ? "🟩" : "🟥").join("")}\n${SITE()}#triage`);
+    if (last.newBest) burst(innerWidth / 2, innerHeight * 0.35, "var(--vi)", 60);
+  }
+}
+function triageRun(sudden) {
+  const deck = triDeck(); if (!deck.length) return toast("No questions available yet");
+  const run = { i: 0, lives: sudden ? 1 : 3, max: sudden ? 1 : 3, score: 0, streak: 0, bestStreak: 0, bestMult: 1, right: 0, log: [], answered: true, t0: 0, raf: 0, dead: false };
+  const mult = s => Math.min(2, 1 + Math.max(0, s - 1) * 0.25);
+  const onKey = e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!run.answered && /^[1-4]$/.test(e.key)) { const b = $(`#opts [data-i="${+e.key - 1}"]`); if (b) { e.preventDefault(); b.click(); } }
+    else if ((e.key === "Enter" || e.key === " ") && run.answered && $("#next")) { e.preventDefault(); $("#next").click(); }
+  };
+  addEventListener("keydown", onKey);
+  cleanup.push(() => { run.dead = true; cancelAnimationFrame(run.raf); removeEventListener("keydown", onKey); });
+  function finish() {
+    const t = triState(), newBest = run.score > t.best && run.score > 0;
+    t.best = Math.max(t.best, run.score); t.runs += 1; t.bestCombo = Math.max(t.bestCombo, run.bestStreak);
+    for (const x of run.log) { const c = t.types[x.type]; c[1] += 1; if (x.ok) c[0] += 1; }
+    store.set("tri", t); run.dead = true; cancelAnimationFrame(run.raf); removeEventListener("keydown", onKey);
+    triageHome({ score: run.score, right: run.right, lives: run.lives, bestMult: run.bestMult, newBest, log: run.log, sudden }); scrollTo(0, 0);
+  }
+  async function judge(q, choice) {
+    if (q.type === "spot") return choice !== "time" && await check(q.item, choice);
+    if (q.type === "class") return choice === q.cls;
+    if (q.type === "fix") return choice !== "time" && await sha(q.item.salt + ":" + choice) === q.item.answer;
+    return choice !== "time" && await sha(q.item.salt + ":" + choice) === q.item.answer;
+  }
+  async function answer(choice, el) {
+    if (run.answered) return; run.answered = true; cancelAnimationFrame(run.raf);
+    const q = deck[run.i], secs = TRI_SECS[q.type], left = Math.max(0, secs - (performance.now() - run.t0) / 1000), ok = await judge(q, choice);
+    $$("#opts button, #opts .cand button").forEach(b => b.disabled = true);
+    let right = "";
+    if (q.type === "spot") {
+      $("#code").classList.add("done");
+      for (const ln of $$(".ln")) if (await check(q.item, +ln.dataset.n)) ln.classList.add(ok ? "hit" : "reveal");
+      if (el) el.classList.add(ok ? "hit" : "miss", "now");
+      right = q.item.explanation || q.item.why || "";
+    } else if (q.type === "fix") {
+      for (const c of q.item.candidates) { const box = $(`.cand[data-k="${c.key}"]`); if (!box) continue; const good = c.verdict === "correct"; if (good || c.key === choice) { box.classList.add("picked", good ? "right" : "wrong"); box.querySelector("footer").innerHTML = `<div class="verdict">${good ? "✓" : "✗"} ${VERDICT[c.verdict]}</div><div style="margin-top:4px">${esc(c.why)}</div>`; } }
+      right = q.item.explanation;
+    } else {
+      for (const b of $$("#opts button")) { const v = q.type === "class" ? b.dataset.v : b.dataset.i; const good = q.type === "class" ? v === q.cls : await sha(q.item.salt + ":" + v) === q.item.answer; if (good) b.classList.add("right"); else if (b === el) b.classList.add("wrong"); }
+      right = q.type === "class" ? `This is <b>${esc((GUIDE.find(g => g.id === q.cls) || {}).name || "")}</b>. ${esc((GUIDE.find(g => g.id === q.cls) || {}).what || "")}` : `${esc(q.item.why)}<br><span class="sub mono">Proven by: ${esc(q.item.assert)}</span>`;
+    }
+    let gain = 0;
+    if (ok) { run.streak += 1; run.right += 1; run.bestStreak = Math.max(run.bestStreak, run.streak); run.bestMult = Math.max(run.bestMult, mult(run.streak)); gain = Math.round((100 + Math.round(left / secs * 100)) * mult(run.streak)); run.score += gain; burst(...(el ? centerOf(el) : [innerWidth / 2, innerHeight * 0.55]), "var(--ok)", 22); }
+    else { run.streak = 0; run.lives -= 1; }
+    run.log.push({ ok, type: q.type, label: q.label, cls: q.cls, proof: q.proof });
+    hud();
+    const last = run.i === deck.length - 1 || run.lives <= 0;
+    $("#fbk").innerHTML = `<div class="fb slide" style="--fc:var(--${ok ? "ok" : "bad"})"><b>${ok ? `Correct · +${gain}` : choice === "time" ? "Out of time" : "Not this time"}</b>${ok && run.streak > 1 ? ` · combo ×${mult(run.streak).toFixed(2).replace(/\.?0+$/, "")}` : ""}<br>${q.type === "spot" || q.type === "fix" ? esc(right) : right}
+      <div class="bar" style="margin-bottom:0"><button class="primary" id="next">${last ? "See results" : "Next"} <kbd>Enter</kbd></button>${q.cls ? `<a href="#guide/${q.cls}">Field Guide →</a>` : ""}<a href="${q.proof}" rel="noopener">See the tests →</a></div></div>`;
+    $("#next").onclick = () => { if (last) finish(); else { run.i += 1; show(); } };
+    $("#next").focus({ preventScroll: true });
+  }
+  function hud() {
+    $("#lives").innerHTML = Array.from({ length: run.max }, (_, i) => ICON.heart.replace("<svg", `<svg class="${i < run.lives ? "" : "gone"}"`)).join("");
+    $("#score").textContent = run.score;
+    $("#bmeta").textContent = `${run.i + 1}/${deck.length} · ${TRI_TYPES[deck[run.i].type]}${run.streak > 1 ? " · ×" + mult(run.streak).toFixed(2).replace(/\.?0+$/, "") : ""}`;
+  }
+  function show() {
+    const q = deck[run.i]; let body = "";
+    if (q.type === "spot") body = `<p class="spec">${q.item.spec ? esc(q.item.spec) + " " : ""}Click the line with the bug.</p>${codeBlock(q.item, false, "tap the vulnerable line")}`;
+    else if (q.type === "class") {
+      const opts = shuffle([q.cls, ...shuffle(GUIDE.map(g => g.id).filter(id => id !== q.cls)).slice(0, 3)]);
+      body = `<p class="spec">Which bug class is in this contract?</p>${codeBlock(q.item, true, "read only")}
+        <div class="opts" id="opts">${opts.map((id, i) => `<button data-i="${i}" data-v="${id}"><kbd>${i + 1}</kbd>${esc((GUIDE.find(g => g.id === id) || {}).name || id)}</button>`).join("")}</div>`;
+    } else if (q.type === "fix") {
+      body = `<p class="spec">${esc(q.item.spec)}</p>${codeBlock(q.item, true, "read only")}<div class="fb" style="--fc:var(--bad)"><b>The exploit.</b> ${esc(q.item.brief)}</div>
+        <p class="spec" style="margin-top:16px">Which patch stops it without breaking honest users or opening a new hole?</p>
+        <div class="cands" id="opts">${q.item.candidates.map((c, i) => `<section class="cand" data-k="${c.key}"><header><b>${esc(c.label)}</b><i>${c.key}</i></header>
+          <div class="diff">${c.diff.map(([o, t]) => o === "@" ? '<div class="h"></div>' : `<div class="${o === "+" ? "a" : o === "-" ? "d" : ""}" data-o="${o === " " ? "" : o}"><span>${hl(t) || " "}</span></div>`).join("")}</div>
+          <footer><button data-i="${i}" data-k="${c.key}"><kbd>${i + 1}</kbd> Apply patch ${c.key}</button></footer></section>`).join("")}</div>`;
+    } else body = `${codeBlock(q.code, true, "read only")}<p class="spec" style="margin-top:14px">${esc(q.item.stem)}</p>
+        <div class="opts" id="opts">${q.item.options.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>`;
+    $("#app").innerHTML = `<div class="view" id="trun">
+      <div class="bhud"><div class="lives" id="lives" aria-label="Lives"></div><div class="tbar" aria-hidden="true"><i id="tb" style="background:var(--vi)"></i></div><span class="lbl" id="bmeta"></span><span class="score" id="score">0</span></div>
+      <div class="lbl" style="color:var(--vi);margin:4px 0 0">${esc(TRI_TYPES[q.type])} · ${TRI_SECS[q.type]} s</div>
+      ${body}<div id="fbk" aria-live="polite"></div></div>`;
+    hud(); run.answered = false; run.t0 = performance.now(); scrollTo(0, 0);
+    if (q.type === "spot") $("#code").addEventListener("click", e => { const ln = e.target.closest(".ln"); if (ln) answer(+ln.dataset.n, ln); });
+    else $("#opts").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; answer(q.type === "class" ? b.dataset.v : q.type === "fix" ? b.dataset.k : b.dataset.i, b); });
+    const tb = $("#tb"), secs = TRI_SECS[q.type];
+    (function tick() { if (run.dead || run.answered) return; const k = 1 - (performance.now() - run.t0) / (secs * 1000); if (tb.isConnected) tb.style.transform = `scaleX(${Math.max(0, k)})`; if (k <= 0) return answer("time"); run.raf = requestAnimationFrame(tick); })();
+  }
+  show();
+}
+
 /* ---------------- Field Guide (only bug classes that are already public) ---------------- */
 const guideOf = cls => { const c = (cls || "").toLowerCase(), e = GUIDE.find(g => g.match.some(k => c.includes(k))); return e ? e.id : ""; };
 function guideRefs(g) {
@@ -890,6 +1054,7 @@ function profile() {
       <a class="stat" href="#daily" style="text-decoration:none;color:inherit"><b>${s.solved}</b><span>daily puzzles solved</span></a>
       <a class="stat" href="#campaign" style="text-decoration:none;color:inherit"><b>${pr.stars}<small style="font-size:15px;color:var(--mut)">/${pr.maxStars}</small> ★</b><span>campaign stars</span></a>
       <a class="stat" href="#blitz" style="text-decoration:none;color:inherit"><b>${b.best}</b><span>blitz best · ${b.runs} run${b.runs === 1 ? "" : "s"}</span></a>
+      <a class="stat" href="#triage" style="text-decoration:none;color:inherit"><b>${triState().best}</b><span>triage best · ${triState().runs} run${triState().runs === 1 ? "" : "s"}</span></a>
       <a class="stat" href="#patch" style="text-decoration:none;color:inherit"><b>${ps.acc == null ? "–" : ps.acc + "%"}</b><span>patch accuracy · ${ps.solved}/${ps.total}</span></a>
     </div>
     <h2 style="margin:28px 0 0">Badges <span class="sub mono">${got}/${bs.length}</span></h2>
@@ -900,7 +1065,7 @@ function profile() {
       <div class="xfer" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><button id="reset">Reset all progress</button><span class="sub">Erases everything on this device except your theme.</span></div></div></div>`;
   profileData();
   $("#card").onclick = rankCard;
-  $("#copyrank").onclick = () => copy(`Faultline · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
+  $("#copyrank").onclick = () => copy(`Faultline · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Triage best ${triState().best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
   let armed = false;
   $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Click again to erase everything"; e.target.style.borderColor = "var(--bad)"; return; } try { Object.keys(localStorage).filter(k => k.startsWith("bh:") && k !== "bh:theme").forEach(k => localStorage.removeItem(k)); } catch {} stats(); paintRank(); toast("Progress reset"); profile(); };
   mount3d();
@@ -1094,6 +1259,7 @@ const PROGRESS_RULES = [
   { kind: "daily", re: /^bh:p[1-9]\d{0,3}$/, clean: v => isObj(v) && intList(v.guesses, MAX_TRIES, 5000) && isBool(v.won) && isBool(v.over) && (!v.won || v.over) ? { guesses: v.guesses, won: v.won, over: v.over } : null },
   { kind: "level", re: /^bh:c:T[1-9]-\d{2}$/, clean: v => isObj(v) && intList(v.misses, 500, 5000) && isBool(v.cleared) && isBool(v.revealed) ? { misses: v.misses, cleared: v.cleared, revealed: v.revealed } : null },
   { kind: "blitz", re: /^bh:blitz$/, clean: v => isObj(v) && isInt(v.best, 0, 1e7) && isInt(v.runs, 0, 1e6) && isInt(v.bestStreak, 0, 1e4) && isBool(v.cleared) ? { best: v.best, runs: v.runs, bestStreak: v.bestStreak, cleared: v.cleared } : null },
+  { kind: "triage", re: /^bh:tri$/, clean: v => { const ty = isObj(v) && isObj(v.types) ? v.types : null, pair = a => Array.isArray(a) && a.length === 2 && isInt(a[0], 0, 1e7) && isInt(a[1], 0, 1e7) && a[0] <= a[1]; return isObj(v) && isInt(v.best, 0, 1e8) && isInt(v.runs, 0, 1e6) && isInt(v.bestCombo, 0, 1e4) && ty && ["spot", "class", "fix", "predict"].every(k => pair(ty[k])) && Object.keys(ty).length === 4 ? { best: v.best, runs: v.runs, bestCombo: v.bestCombo, types: { spot: ty.spot.slice(), class: ty.class.slice(), fix: ty.fix.slice(), predict: ty.predict.slice() } } : null; } },
   { kind: "patch", re: /^bh:pt:P\d{2}$/, clean: v => isObj(v) && Array.isArray(v.picks) && v.picks.length <= 8 && v.picks.every(k => typeof k === "string" && /^[A-H]$/.test(k)) && new Set(v.picks).size === v.picks.length && isBool(v.solved) ? { picks: v.picks, solved: v.solved } : null },
   { kind: "checklist", re: /^bh:ck:[a-z][a-z0-9-]{1,23}$/, clean: v => Array.isArray(v) && v.length <= 1000 && v.every(x => typeof x === "string" && /^FL-CK-\d{4}$/.test(x)) && new Set(v).size === v.length ? v.slice().sort() : null },
   { kind: "theme", re: /^bh:theme$/, raw: true, clean: v => v === "dark" || v === "light" ? v : null }
@@ -1124,6 +1290,7 @@ function mergeValue(kind, mine, theirs) {
   if (kind === "daily") { const rank = v => v.won ? 2 : v.over ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.won ? theirs.guesses.length < mine.guesses.length : theirs.guesses.length > mine.guesses.length)) ? theirs : mine; }
   if (kind === "level") { const rank = v => v.cleared ? 2 : v.revealed ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.cleared ? theirs.misses.length < mine.misses.length : theirs.misses.length > mine.misses.length)) ? theirs : mine; }
   if (kind === "blitz") return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestStreak: Math.max(mine.bestStreak, theirs.bestStreak), cleared: mine.cleared || theirs.cleared };
+  if (kind === "triage") { const t = {}; for (const k of ["spot", "class", "fix", "predict"]) { const a = mine.types[k], b = theirs.types[k]; t[k] = b[1] > a[1] ? b.slice() : a.slice(); } return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestCombo: Math.max(mine.bestCombo, theirs.bestCombo), types: t }; }
   if (kind === "checklist") return [...new Set([...mine, ...theirs])].sort();
   if (kind === "patch") return theirs.solved && (!mine.solved || theirs.picks.length < mine.picks.length) ? theirs : (!theirs.solved && !mine.solved && theirs.picks.length > mine.picks.length ? theirs : mine);
   return mine;
@@ -1140,7 +1307,7 @@ function writeProgress(data, replace) {
 }
 function tallyProgress(d) {
   const ks = Object.keys(d), n = kind => ks.filter(k => ruleFor(k).kind === kind);
-  return { daily: n("daily").filter(k => d[k].won).length, levels: n("level").filter(k => d[k].cleared).length, patch: n("patch").filter(k => d[k].solved).length, blitz: d["bh:blitz"] ? d["bh:blitz"].best : 0, streak: d["bh:stats"] ? d["bh:stats"].best : 0, ticks: n("checklist").reduce((t, k) => t + d[k].length, 0) };
+  return { daily: n("daily").filter(k => d[k].won).length, levels: n("level").filter(k => d[k].cleared).length, patch: n("patch").filter(k => d[k].solved).length, blitz: d["bh:blitz"] ? d["bh:blitz"].best : 0, triage: d["bh:tri"] ? d["bh:tri"].best : 0, streak: d["bh:stats"] ? d["bh:stats"].best : 0, ticks: n("checklist").reduce((t, k) => t + d[k].length, 0) };
 }
 function profileData() {
   const box = $("#impbox"), file = $("#impfile");
@@ -1160,7 +1327,7 @@ function profileData() {
     const res = parseProgress(text); if (res.error) return fail(res.error);
     const a = tallyProgress(res.data), b = tallyProgress(readProgress()), row = (label, x, y) => `<tr><td>${label}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`;
     show(`<h3>Import this file?</h3><p class="sub">${esc(f.name)}${res.exportedAt ? " · exported " + esc(res.exportedAt.toISOString().slice(0, 10)) : ""}${res.skipped ? ` · ${res.skipped} unrecognised entr${res.skipped > 1 ? "ies" : "y"} will be ignored` : ""}</p>
-      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Campaign levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Best streak", a.streak, b.streak)}${row("Checklist items ticked", a.ticks, b.ticks)}</table>
+      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Campaign levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Triage best", a.triage, b.triage)}${row("Best streak", a.streak, b.streak)}${row("Checklist items ticked", a.ticks, b.ticks)}</table>
       <p class="sub"><b style="color:var(--ink)">Merge</b> keeps the better result for every puzzle and level, so nothing is lost. <b style="color:var(--ink)">Replace</b> erases this device's progress and uses the file instead.</p>
       <div class="xfer"><button class="primary" id="impmerge">Merge</button><button id="impreplace">Replace</button><button id="impcancel">Cancel</button></div>`);
     const done = (ok, msg) => { if (!ok) return fail("Your browser refused to save the progress (storage may be full or blocked)."); if (res.data["bh:theme"] && document.documentElement.dataset.theme !== localStorage.getItem("bh:theme")) setTheme(localStorage.getItem("bh:theme")); stats(); paintRank(); toast(msg); profile(); };
@@ -1173,7 +1340,7 @@ function profileData() {
 }
 
 /* ---------------- About, methodology, FAQ ---------------- */
-const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["L", "Audit checklists"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
+const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["Q", "Triage"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["L", "Audit checklists"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["1–4", "Answer (in Triage)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
 const keysHTML = () => `<dl class="keys">${KEYS.map(([k, d]) => `<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join("")}</dl>`;
 function about(sub) {
   const clean = CAMP.levels.filter(l => l.slither_clean).length;
@@ -1190,6 +1357,7 @@ function about(sub) {
       <li><b>There is no second bug.</b> Slither reports no high or medium finding away from the answer.</li>
       <li><b>Beat the Scanner levels</b> (${clean} so far) must have zero Slither findings of any severity on the vulnerable contract. The scanner sees nothing; you have to.</li>
       <li><b>Audit Blitz "safe" snippets</b> ship with attack tests that must fail, and must be Slither-clean.</li>
+      <li><b>Triage</b> "predict the outcome" answers are the values the source's Foundry test asserts, quoted verbatim and checked in CI.</li>
       <li><b>Patch It</b> runs every candidate patch against the exploit and the normal-use tests. Exactly one may pass both; each wrong patch must demonstrably fail in the way the game says it does.</li>
     </ul>
     <p>After the machine checks, every challenge gets a second, independent review pass that sees only what players see, plus the tests. It checks the wording: is every defensible line accepted, does a hint give too much away, is each explanation accurate? Its findings are fixed before release. Every test is in the <a href="${REPO}">public repository</a> for you to run.</p>
@@ -1262,11 +1430,12 @@ function home() {
     </div>
   </div>
   <section class="band">
-    <div class="lbl rv">Four ways to train</div><h2 class="rv d1">Pick your mode.</h2>
+    <div class="lbl rv">Five ways to train</div><h2 class="rv d1">Pick your mode.</h2>
     <div class="modes">
       <a class="mode rv d1" style="--mc:var(--t2)" href="#daily">${ICON.daily}<b>Daily Hunt</b><p>One new contract every day at 00:00 UTC. Three tries. Keep the streak alive.</p><span class="go">${st.over ? "DONE · NEXT IN " + untilNext().toUpperCase() : "PLAY TODAY →"}</span></a>
       <a class="mode rv d2" style="--mc:var(--t1)" href="#campaign">${ICON.campaign}<b>Campaign</b><p>A ladder from the classics to logic bugs with zero scanner findings. Stars, ranks, unlocks.</p><span class="go">${pr.cleared}/${pr.total} CLEARED →</span></a>
       <a class="mode rv d3" style="--mc:var(--cy)" href="#blitz">${ICON.blitz}<b>Audit Blitz</b><p>Vulnerable or safe? ${BLITZ_SECS} seconds a snippet, three lives. Half of them only look guilty.</p><span class="go">${b.best ? "BEST " + b.best + " →" : "START A RUN →"}</span></a>
+      <a class="mode rv d4" style="--mc:var(--vi)" href="#triage">${ICON.triage}<b>Triage</b><p>Ten mixed calls: spot the line, name the class, pick the fix, predict the exploit's outcome.</p><span class="go">${triState().best ? "BEST " + triState().best + " →" : "START A RUN →"}</span></a>
       <a class="mode rv d4" style="--mc:var(--t3)" href="#patch">${ICON.patch}<b>Patch It</b><p>Four candidate fixes, one that actually stops the exploit without breaking users.</p><span class="go">${pt.solved}/${pt.total} PATCHED →</span></a>
     </div>
     <div class="trio">
@@ -1280,7 +1449,7 @@ function home() {
 }
 function notFound() {
   $("#app").innerHTML = `<div class="view"><span class="emb" style="--s:96px">${emblemSVG(0)}</span><div class="lbl" style="margin:14px 0 8px">404 · nothing at this address</div><h1 class="big">No bug here. No page either.</h1><p class="lead" style="margin-top:14px">That link doesn't match anything on Faultline. Try one of these:</p>
-    <div class="bar"><a class="btn primary lg" href="#">Home</a><a class="btn lg" href="#daily">Daily Hunt</a><a class="btn lg" href="#campaign">Campaign</a><a class="btn lg" href="#blitz">Audit Blitz</a><a class="btn lg" href="#patch">Patch It</a></div></div>`;
+    <div class="bar"><a class="btn primary lg" href="#">Home</a><a class="btn lg" href="#daily">Daily Hunt</a><a class="btn lg" href="#campaign">Campaign</a><a class="btn lg" href="#blitz">Audit Blitz</a><a class="btn lg" href="#triage">Triage</a><a class="btn lg" href="#patch">Patch It</a></div></div>`;
 }
 
 /* ---------------- Router and keyboard ---------------- */
@@ -1293,7 +1462,7 @@ function route() {
   $$(".overlay").forEach(o => o.remove());
   const [head, arg] = h.split("/");
   const isDaily = h === "daily" || /^\d+$/.test(h);
-  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "cookbook" ? "cookbook" : head === "checklists" ? "checklists" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
+  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : h === "triage" ? "triage" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "cookbook" ? "cookbook" : head === "checklists" ? "checklists" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
   menu(false);
   for (const a of $$("#nav a, #rankchip, #drawer .dnav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
   navInd();
@@ -1303,6 +1472,7 @@ function route() {
   else if (h === "campaign") campaignMap();
   else if (head === "c") renderLevel(arg);
   else if (h === "blitz") blitzHome();
+  else if (h === "triage") triageHome();
   else if (h === "patch") patchHome();
   else if (head === "p") renderPatch(arg);
   else if (head === "guide") guide(arg);
@@ -1312,7 +1482,7 @@ function route() {
   else if (h === "profile") profile();
   else if (head === "about") about(arg);
   else notFound();
-  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", checklists: "Audit checklists · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
+  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", triage: "Triage · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", checklists: "Audit checklists · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
   document.title = names[mode] + (mode === "home" ? "Faultline · Smart-contract security training" : "Faultline");
   window.scrollTo(0, 0);
 }
@@ -1323,9 +1493,9 @@ addEventListener("keydown", e => {
   if ((e.key === "Enter" || e.key === " ") && t.classList && t.classList.contains("ln")) { e.preventDefault(); t.click(); return; }
   if (typing) return;
   if (e.key === "?") { keysSheet(); return; }
-  const k = e.key.toLowerCase(), inRun = !!$("#safe");
+  const k = e.key.toLowerCase(), inRun = !!$("#safe") || !!$("#trun");
   if (k === "t") return flipTheme();
-  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", k: "benchmark", r: "cookbook", l: "checklists", u: "profile", a: "about" }[k];
+  const go = { h: "", d: "daily", c: "campaign", b: "blitz", q: "triage", p: "patch", g: "guide", k: "benchmark", r: "cookbook", l: "checklists", u: "profile", a: "about" }[k];
   if (go !== undefined && !inRun && !$(".overlay")) location.hash = go;
 });
 stats(); paintRank(); window.addEventListener("hashchange", route); route();

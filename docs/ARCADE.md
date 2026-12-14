@@ -9,6 +9,7 @@ One static GitHub Pages site, several training modes, one verification engine. T
 | Daily Hunt | live | `#daily` (today), `#<n>` (archive) | `puzzles/NNN-*` (drip-released from the private bank) |
 | Campaign Ladder | live (v1: 10 levels, 3 tiers) | `#campaign`, `#c/<id>` | `campaign/levels/T<tier>-<nn>-*` + `campaign/tiers.json` |
 | Audit Blitz | live (v1: 16 snippets, 8 vulnerable + 8 safe) | `#blitz` | `blitz/snippets/V<nn>-*` (vulnerable) and `S<nn>-*` (verified safe) |
+| Triage | live (v1: 4 question types, 9 predict questions) | `#triage` | drawn from released content + `triage/predict.json` |
 | Patch It | live (v1: 4 challenges, 4 candidate patches each) | `#patch`, `#p/<id>` | `patch/challenges/P<nn>-*` |
 | Field Guide | live | `#guide`, `#guide/<class>` | `guide/classes.json` |
 | Profile and badges | live | `#profile` | computed from saved progress |
@@ -16,7 +17,7 @@ One static GitHub Pages site, several training modes, one verification engine. T
 
 ## Front end
 
-- `site/index.html`: all markup, styles and game logic in one file. Routes: `#` home, `#daily` today's puzzle, `#<n>` archive, `#campaign`, `#c/<id>`, `#blitz`, `#patch`, `#p/<id>`, `#guide`, `#profile`, `#about`. The header is one row on desktop (with a sliding indicator for the current route) and a slide-in menu below 1140px.
+- `site/index.html`: all markup, styles and game logic in one file. Routes: `#` home, `#daily` today's puzzle, `#<n>` archive, `#campaign`, `#c/<id>`, `#blitz`, `#triage`, `#patch`, `#p/<id>`, `#guide`, `#profile`, `#about`. The header is one row on desktop (with a sliding indicator for the current route) and a slide-in menu below 1140px.
 - `site/src/scene.js`: source of the 3D layer (the vault on the home page and the tier emblems). It is bundled with three.js into `site/assets/arcade3d.js`:
   `npm i three esbuild && npx esbuild site/src/scene.js --bundle --minify --format=esm --outfile=site/assets/arcade3d.js`
   Rebuild and commit the bundle whenever `scene.js` changes; CI does not build it.
@@ -48,6 +49,19 @@ blitz/snippets/S02-handover/    snippet.json {safe, title, looks_like, why_safe}
 patch/challenges/P01-bank/      patch.json {brief, explanation, candidates[{key, file, verdict, label, why}]}
                                 src/X.sol (broken) + src/XPatchA..D.sol, test/Patch.t.sol
                                 verdicts: correct | exploit | breaks | newbug; exactly one correct
+```
+
+## Triage
+
+Ten rounds of four kinds: spot the line, name the class, pick the fix, predict the outcome. Questions are built in the page from content that is already public, with these spoiler rules:
+
+- daily puzzles only from days that have passed (never today's, never tomorrow's, which the build already carries);
+- campaign levels only once the player has cleared or revealed them, Patch It challenges only once solved;
+- class options only from the Field Guide (released classes only);
+- "predict the outcome" questions live in `triage/predict.json` (ids `FL-TQ-NNNN`, `triage/ids.lock` append-only). Each answer is the value the source's Foundry test asserts, quoted verbatim in `proof.assert`; `scripts/check_triage.py` (run by `verify.py`) checks it. A question about a daily puzzle is built into the site only after that puzzle's day.
+
+```
+triage/predict.json   {items[{id, source: "blitz:Vnn" | "daily:N", difficulty, stem, options[4], answer, why, proof{test, assert}, provenance}]}
                                 tests: test_exploitWorksOnVulnerable, test_normalUseVulnerable, and per candidate
                                 test_<K>_exploitStopped + test_<K>_normalUse (correct), test_<K>_exploitStillWorks,
                                 test_<K>_breaksHonestUse or test_<K>_newBug
