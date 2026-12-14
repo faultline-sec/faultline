@@ -2,6 +2,12 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.8.0 (2026-12-14)
+
+- Foundry PoC Cookbook: seven reusable harnesses in `reference/cookbook/` (FL-R-001 to FL-R-007): re-entrancy, flash loan, price manipulation, signature replay, access-control probe, invariant fuzzing and a fork-test template. Each has a deliberately broken target, a test written to the scenario / win condition / attempt convention, notes on when to use it and what to change, and links to its bug classes.
+- New PoC Cookbook page on the site (menu, footer, shortcut `R`), with search, copyable code and run commands. Field Guide entries link to the recipes for their class.
+- `scripts/check_cookbook.py`, run by `verify.py` in CI: validates every recipe, runs the six offline recipes, checks that the invariant recipe's broken contract does fail, and that the fork template compiles.
+
 ## 0.7.2 (2026-12-14)
 
 - Faultline 0.7.1 is archived on Zenodo. Benchmark v0.1.0: doi:10.5281/zenodo.25171768. All versions: doi:10.5281/zenodo.25171767. The DOIs are in `CITATION.cff`, the README, `benchmark/README.md` and the Benchmark page, which now gives a BibTeX entry with the DOI.

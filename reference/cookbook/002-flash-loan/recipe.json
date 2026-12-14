@@ -1,0 +1,37 @@
+{
+ "id": "FL-R-002",
+ "slug": "flash-loan",
+ "title": "Flash-loan harness",
+ "summary": "Borrow, act and repay inside one transaction, to test logic that assumes holding a large balance costs something.",
+ "reusable": "FlashBorrower",
+ "when_to_use": [
+  "Rewards, votes, bonuses or limits depend on a balance or deposit measured at a single moment.",
+  "You need capital you do not have to show an exploit is real."
+ ],
+ "what_to_change": [
+  "The lender's entry point: Aave, Balancer, a Uniswap flash swap or any ERC-3156 lender.",
+  "The repayment: principal plus the lender's fee.",
+  "_useFunds(): what you do while you hold the funds."
+ ],
+ "defence": "Never base a payout on a balance that can enter and leave in the same transaction. Use time-weighted balances, snapshots taken in an earlier block, or lock-ups.",
+ "classes": [
+  "FL-CL-0023"
+ ],
+ "owasp_sc_top10": [
+  "SC04:2026"
+ ],
+ "files": {
+  "src": [
+   "src/FlashScenario.sol"
+  ],
+  "test": "test/Recipe.t.sol"
+ },
+ "ci": "run",
+ "expect_fail": [],
+ "provenance": {
+  "author": "Faultline contributors",
+  "reviewers": [],
+  "added": "2026-12-14",
+  "since": "0.8.0"
+ }
+}

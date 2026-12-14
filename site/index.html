@@ -281,6 +281,13 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .bscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bfilter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}.bfilter .gsearch{margin:0;flex:1 1 220px}.bfilter label{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink2);white-space:nowrap}
 .copybox{position:relative;border:1px solid var(--line2);border-radius:12px;background:var(--code);margin:10px 0}.copybox pre{margin:0;padding:14px 14px 14px;overflow-x:auto;font:12.5px/1.65 var(--mono);color:var(--ink);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}.copybox button{position:absolute;top:8px;right:8px;min-height:30px;padding:0 10px;font-size:12px}
 .lbl a.doi{color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent);text-transform:none;letter-spacing:.04em}.lbl a.doi:hover{border-bottom-color:currentColor}
+.ckhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.ckhead .cid{font:600 11.5px var(--mono);color:var(--acct);letter-spacing:.04em}
+.ckbadge{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--mut);white-space:nowrap}.ckbadge.run{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}.ckbadge.tpl{color:var(--t2);border-color:color-mix(in srgb,var(--t2) 45%,transparent)}
+.ckbody h4{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px}.ckbody ul,.ckbody ol{margin:0;padding-left:20px;color:var(--ink2)}.ckbody li{margin:3px 0}.ckbody p{color:var(--ink2)}
+.cktabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.cktabs button{min-height:32px;padding:0 10px;font:500 12.5px var(--mono);border-radius:8px}.cktabs button[aria-selected=true]{border-color:var(--acct);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acct)}
+.copybox.code-l pre{max-height:440px;overflow:auto}
+#cklist .gcard,.gcard{scroll-margin-top:calc(var(--hh) + 14px)}
+.ckconv{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:18px 0 6px}.ckconv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.ckconv b{display:block;font:600 13px var(--mono);color:var(--ink);margin-bottom:3px}.ckconv span{font-size:13.5px;color:var(--ink2)}
 .gids{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gids span{font:500 11.5px var(--mono);color:var(--mut);padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap}
 .xfer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xfer+.xfer{margin-top:10px}#impbox{margin-top:14px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}#impbox[hidden]{display:none}#impbox.err{border-color:var(--bad)}#impbox h3{margin:0 0 6px;font-size:16px}#impbox p{margin:0 0 10px}#impbox table{border-collapse:collapse;margin:0 0 12px;font-size:13.5px;max-width:100%}#impbox th,#impbox td{text-align:left;padding:3px 16px 3px 0;font-weight:500}#impbox th{color:var(--mut);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}#impbox td.num{font-family:var(--mono)}
 .refs{display:flex;flex-wrap:wrap;gap:6px}.refs a,.refs span{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink)}.refs span{color:var(--mut);border-style:dashed}
@@ -349,7 +356,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
       <div class="lbl">Modes</div>
       <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>20 s a snippet</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
       <div class="lbl">Resources</div>
-      <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
+      <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#cookbook" data-m="cookbook">PoC Cookbook<small>Foundry recipes</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
     </div>
     <div class="dfoot"><button class="btn" type="button" id="dtheme">Theme: <span class="themename">Dark</span></button><a class="btn" href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></div>
   </aside>
@@ -358,7 +365,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <footer><div class="fwrap">
   <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
   <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
-  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
+  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#cookbook">PoC Cookbook</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
   <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/faultline-sec/faultline/issues" rel="noopener">Report an issue</a></li></ul></div>
 </div>
 <div class="fbar"><span>© 2026 Faultline contributors. Released under the <a href="https://github.com/faultline-sec/faultline/blob/main/LICENSE" rel="noopener">MIT License</a>.</span><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party notices</a></div></footer>
@@ -830,13 +837,13 @@ function guide(focus) {
     <div style="color:var(--acct);width:52px">${ICON.guide}</div>
     <div class="lbl" style="margin:12px 0 8px;color:var(--acct)">Field Guide · ${items.length} bug classes</div>
     <h1 class="big">Know what you're hunting.</h1>
-    <p class="lead" style="margin-top:14px">A short reference for every bug class on Faultline so far: what it is, how to spot it, how to fix it. Links to the exact puzzles appear once you've played them, so the guide never spoils a hunt.</p>
+    <p class="lead" style="margin-top:14px">A short reference for every bug class on Faultline so far: what it is, how to spot it, how to fix it. To prove one in an audit, start from the <a href="#cookbook">PoC Cookbook</a>. Links to the exact puzzles appear once you've played them, so the guide never spoils a hunt.</p>
     <input class="gsearch" id="gs" type="search" placeholder="Filter: reentrancy, rounding, signature…" aria-label="Filter bug classes">
     <div id="glist">${fams.map(f => `<section class="fam"><div class="lbl">${esc(f)}</div>${items.filter(x => x.g.family === f).map(({ g, r }) => `
       <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what + " " + [g.cid, ...g.swc, ...g.owasp].join(" ")).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
       <div class="gbody"><p>${esc(g.what)}</p><p><span class="lbl">How to spot it</span>${esc(g.spot)}</p><p><span class="lbl">How to fix it</span>${esc(g.fix)}</p>
       <div class="gids"><span title="Stable class id">${g.cid}</span>${g.swc.map(x => `<span title="Closest SWC Registry entry">${x}</span>`).join("")}${g.owasp.map(x => `<span title="Closest OWASP Smart Contract Top 10 category">OWASP ${x}</span>`).join("")}<span title="Typical severity. Every real finding is rated on its own impact and likelihood.">typically ${g.sev}</span></div>
-      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
+      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${(COOK || []).filter(x => x.classes.includes(g.cid)).map(x => `<a href="#cookbook/${x.slug}" title="Foundry PoC recipe">PoC ${x.id}</a>`).join("")}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
     <p class="ask" id="gnone" hidden>No bug class matches that filter.</p>
     <div class="panel"><h2>Why some classes aren't here yet</h2><p class="sub" style="margin:0">The guide grows as daily puzzles are released. A class only appears once a puzzle using it is public, so tomorrow's answer is never in today's guide.</p></div></div>`;
   $("#gs").oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$(".gcard").forEach(c => { const on = !q || c.dataset.t.includes(q); c.hidden = !on; n += on; }); $$(".fam").forEach(f => f.hidden = !f.querySelector(".gcard:not([hidden])")); $("#gnone").hidden = n > 0; };
@@ -964,6 +971,45 @@ function benchmark() {
   $$("[data-copy]").forEach(b => b.onclick = () => copy($("#" + b.dataset.copy).textContent));
 }
 
+/* ---------------- PoC Cookbook ---------------- */
+const COOK = DATA.cook || [];
+function cookbook(focus) {
+  if (!COOK.length) return notFound();
+  const cls = Object.fromEntries(GUIDE.map(g => [g.cid, g])), base = `${REPO}/tree/main/reference/cookbook`;
+  const badge = r => r.ci === "template" ? '<span class="ckbadge tpl" title="Needs an RPC endpoint; CI only checks that it compiles">template · needs RPC</span>' : `<span class="ckbadge run" title="Runs in CI on every change">runs in CI${r.expect_fail.length ? " · fuzzer finds the bug" : ""}</span>`;
+  const owasp = r => [...new Set([...r.owasp_sc_top10, ...r.classes.flatMap(c => cls[c] ? cls[c].owasp : [])])];
+  const runCmd = r => (r.ci === "template" ? "FORK_URL=<your RPC> " : "") + `forge test --match-path "reference/cookbook/${r.dir}/test/*"${r.ci === "template" ? " -vv" : ""}`;
+  $("#app").innerHTML = `<div class="view">
+    <div class="lbl" style="color:var(--acct);margin-bottom:8px">Reference · ${COOK.length} recipes</div>
+    <h1 class="big">PoC Cookbook.</h1>
+    <p class="lead" style="margin-top:14px;max-width:44em">Reusable Foundry harnesses for proving a finding: re-entrancy, flash loans, price manipulation, signature replay, access control, invariant fuzzing and fork tests. Each one runs, and each one marks the lines you change for your own target.</p>
+    <div class="ckconv"><div><b>setUp()</b><span>The scenario: what is deployed and funded.</span></div><div><b>_isSolved()</b><span>The win condition. Checks final state only.</span></div><div><b>_attempt()</b><span>The only part you write.</span></div><div><b>test_solved()</b><span>Runs the attempt as the player and checks the result.</span></div></div>
+    <p class="sub" style="margin:0 0 4px">No forge-std needed. The targets are broken on purpose: never deploy them. Searching findings from real audits? Use <a href="https://solodit.cyfrin.io">Solodit</a>.</p>
+    <input class="gsearch" id="cks" type="search" placeholder="Search recipes: flash loan, FL-R-004, FL-CL-0019, oracle…" aria-label="Search recipes" style="margin-top:18px">
+    <div id="cklist">${COOK.map(r => `<details class="gcard" id="ck-${r.slug}" data-t="${esc([r.id, r.title, r.summary, r.reusable, ...r.when_to_use, ...r.classes, ...r.classes.map(c => cls[c] ? cls[c].name : ""), ...owasp(r)].join(" ").toLowerCase())}"${focus === r.slug ? " open" : ""}>
+      <summary><span class="ckhead"><span class="cid">${r.id}</span>${esc(r.title)}${badge(r)}</span></summary>
+      <div class="gbody ckbody"><p style="margin-top:0">${esc(r.summary)}</p>
+        <div class="gids">${r.classes.map(c => cls[c] ? `<a href="#guide/${cls[c].id}" title="${esc(cls[c].name)} in the Field Guide">${c} ${esc(cls[c].name)}</a>` : "").join("")}${owasp(r).map(o => `<span title="OWASP Smart Contract Top 10">OWASP ${o}</span>`).join("")}${r.classes.length ? "" : '<span>any bug class</span>'}</div>
+        <h4>When to use it</h4><ul>${r.when_to_use.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h4>What to change</h4><ol>${r.what_to_change.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+        <p style="margin:10px 0 0"><span class="lbl">Reusable part</span> <code class="mono" style="font-size:13px">${esc(r.reusable)}</code></p>
+        <h4>The fix it tests for</h4><p style="margin:0">${esc(r.defence)}</p>
+        <h4>Code</h4><div class="cktabs" role="tablist" aria-label="Files">${r.code.map((c, i) => `<button type="button" role="tab" data-ck="${r.slug}" data-i="${i}" aria-selected="${i === 0}">${esc(c.path)}</button>`).join("")}</div>
+        <div class="copybox code-l"><button data-copyck="${r.slug}">Copy</button><pre id="ckc-${r.slug}">${esc(r.code[0].text)}</pre></div>
+        <h4>Run it</h4><div class="copybox"><button data-copyrun="${r.slug}">Copy</button><pre id="ckr-${r.slug}">${esc(runCmd(r))}</pre></div>
+        ${r.expect_fail.length ? `<p class="sub" style="margin:6px 0 0">${r.expect_fail.map(esc).join(", ")} is meant to fail: that failure, with the call sequence the fuzzer found, is the bug. CI checks that it fails and that the fixed version passes.</p>` : ""}
+        <p style="margin:12px 0 0"><a href="${base}/${r.dir}">Open the recipe on GitHub →</a></p>
+      </div></details>`).join("")}</div>
+    <p class="ask" id="cknone" hidden>No recipe matches that search.</p>
+    <div class="panel"><h2>Add a recipe</h2><p class="sub" style="margin:0">Recipes live in <a href="${base}">reference/cookbook/</a>, each with a <code>recipe.json</code>. <a href="${REPO}/blob/main/CONTRIBUTING.md">Contributions and reviews are welcome</a>; reviewers are credited on the recipes they review.</p></div></div>`;
+  const pick = (slug, i) => { const r = COOK.find(x => x.slug === slug); $("#ckc-" + slug).textContent = r.code[i].text; $$(`[data-ck="${slug}"]`).forEach(b => b.setAttribute("aria-selected", String(+b.dataset.i === i))); };
+  $$("[data-ck]").forEach(b => b.onclick = () => pick(b.dataset.ck, +b.dataset.i));
+  $$("[data-copyck]").forEach(b => b.onclick = () => copy($("#ckc-" + b.dataset.copyck).textContent));
+  $$("[data-copyrun]").forEach(b => b.onclick = () => copy($("#ckr-" + b.dataset.copyrun).textContent));
+  $("#cks").oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$("#cklist .gcard").forEach(c => { const on = !q || c.dataset.t.includes(q); c.hidden = !on; n += on; }); $("#cknone").hidden = n > 0; };
+  if (focus) { const el = $("#ck-" + focus); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 50); }
+}
+
 /* ---------------- Progress export / import ---------------- */
 // File format: { format: "faultline-progress", version: 1, exported_at, data: { "bh:<key>": value } }.
 // Only keys matching a rule below are ever read from a file or written to storage; each value is rebuilt field by field.
@@ -1055,7 +1101,7 @@ function profileData() {
 }
 
 /* ---------------- About, methodology, FAQ ---------------- */
-const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
+const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
 const keysHTML = () => `<dl class="keys">${KEYS.map(([k, d]) => `<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join("")}</dl>`;
 function about(sub) {
   const clean = CAMP.levels.filter(l => l.slither_clean).length;
@@ -1175,7 +1221,7 @@ function route() {
   $$(".overlay").forEach(o => o.remove());
   const [head, arg] = h.split("/");
   const isDaily = h === "daily" || /^\d+$/.test(h);
-  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
+  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "cookbook" ? "cookbook" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
   menu(false);
   for (const a of $$("#nav a, #rankchip, #drawer .dnav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
   navInd();
@@ -1188,11 +1234,12 @@ function route() {
   else if (h === "patch") patchHome();
   else if (head === "p") renderPatch(arg);
   else if (head === "guide") guide(arg);
+  else if (head === "cookbook") cookbook(arg);
   else if (h === "benchmark") benchmark();
   else if (h === "profile") profile();
   else if (head === "about") about(arg);
   else notFound();
-  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
+  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
   document.title = names[mode] + (mode === "home" ? "Faultline · Smart-contract security training" : "Faultline");
   window.scrollTo(0, 0);
 }
@@ -1205,7 +1252,7 @@ addEventListener("keydown", e => {
   if (e.key === "?") { keysSheet(); return; }
   const k = e.key.toLowerCase(), inRun = !!$("#safe");
   if (k === "t") return flipTheme();
-  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", k: "benchmark", u: "profile", a: "about" }[k];
+  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", k: "benchmark", r: "cookbook", u: "profile", a: "about" }[k];
   if (go !== undefined && !inRun && !$(".overlay")) location.hash = go;
 });
 stats(); paintRank(); window.addEventListener("hashchange", route); route();

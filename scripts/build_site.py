@@ -134,7 +134,15 @@ def main():
     if res:
         r = json.loads(res[-1].read_text())
         bench = {k: r[k] for k in ("version", "as_of", "counts", "any_tool_detected", "tools", "not_run", "classes")}
-    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench}, separators=(",", ":"))
+    # Foundry PoC Cookbook: permanent reference content (reference/cookbook/<NNN>-<slug>/).
+    cook = []
+    for d in sorted((ROOT / "reference" / "cookbook").glob("[0-9][0-9][0-9]-*")):
+        r = json.loads((d / "recipe.json").read_text())
+        files = [r["files"]["test"]] + r["files"]["src"]
+        r["dir"] = d.name
+        r["code"] = [{"path": p, "text": (d / p).read_text()} for p in files]
+        cook.append(r)
+    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench, "cook": cook}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
     if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
         shutil.copytree(ROOT / "site" / "assets", site / "assets")

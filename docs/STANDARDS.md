@@ -76,3 +76,10 @@ Progress lives in the browser under `bh:` keys, which never change meaning. The 
 ## 9. Benchmark
 
 `benchmark/` follows these standards: case ids are the `FL-` ids above, classes come from `taxonomy/classes.json`, and the benchmark has its own version in `benchmark/manifest.json`. A benchmark version is immutable once released; new cases or tools mean a new version in a new `results/v<version>/` folder. **Checked:** the manifest matches the repository and lists no unreleased daily puzzle, and the published results equal a fresh scoring of the raw outputs.
+
+## 10. Cookbook recipes
+
+Each recipe in `reference/cookbook/<NNN>-<slug>/` has a `recipe.json` (id `FL-R-NNN`, what it is for, what to change, the fix it tests for, bug classes, provenance), its target contracts in `src/`, and `test/Recipe.t.sol` written to convention v2 (section 6). Ids are append-only in `reference/cookbook/ids.lock`. A recipe is either `run` (passes in CI, nothing skipped) or `template` (needs an external service such as an RPC endpoint; CI checks that it compiles and skips). A contract listed in `expect_fail` must fail; that is how an invariant recipe proves its fuzzer finds the bug. **Checked** by `scripts/check_cookbook.py`, which `scripts/verify.py` runs.
+
+Recipes only use bug classes that are already public, like everything else on the site.
+

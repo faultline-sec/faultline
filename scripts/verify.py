@@ -237,6 +237,9 @@ def main():
     std = ROOT / "scripts" / "check_standards.py"  # ids, taxonomy, severity scale, test template (docs/STANDARDS.md)
     if std.exists() and len(sys.argv) == 1:
         ok_all &= subprocess.run([sys.executable, str(std)], cwd=ROOT).returncode == 0
+    book = ROOT / "scripts" / "check_cookbook.py"  # Foundry PoC Cookbook: metadata, conventions, every recipe runs
+    if book.exists() and len(sys.argv) == 1:
+        ok_all &= subprocess.run([sys.executable, str(book)], cwd=ROOT).returncode == 0
     bench = ROOT / "benchmark"  # the case list matches the repository, Slither's output is reproduced, the scores follow from the raw outputs
     if (bench / "manifest.json").exists() and len(sys.argv) == 1:
         for cmd in (["build_manifest.py", "--check"], ["run.py", "--check", "slither"], ["score.py", "--check"]):

@@ -1,0 +1,33 @@
+{
+ "id": "FL-R-007",
+ "slug": "fork-test",
+ "title": "Fork-test template",
+ "summary": "Run a scenario against real deployed contracts by forking a chain at a pinned block. Needs an RPC endpoint.",
+ "reusable": "ForkScenario",
+ "when_to_use": [
+  "The bug depends on real deployed state: live liquidity, real token behaviour, existing positions.",
+  "You want to show a finding reproduces on the actual deployment, on a fork, without touching the live network."
+ ],
+ "what_to_change": [
+  "The contracts to test against and the block to pin.",
+  "How the player is funded: vm.deal for ETH; a known holder or deal-style helpers for tokens.",
+  "The attempt against the forked contracts."
+ ],
+ "defence": "Not a vulnerability pattern: a way to reproduce any of the others on real state. Only run attacks against forks, never against a live network.",
+ "classes": [],
+ "owasp_sc_top10": [],
+ "files": {
+  "src": [
+   "src/IWETH9.sol"
+  ],
+  "test": "test/Recipe.t.sol"
+ },
+ "ci": "template",
+ "expect_fail": [],
+ "provenance": {
+  "author": "Faultline contributors",
+  "reviewers": [],
+  "added": "2026-12-14",
+  "since": "0.8.0"
+ }
+}

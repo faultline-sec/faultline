@@ -1,0 +1,37 @@
+{
+ "id": "FL-R-006",
+ "slug": "invariant-fuzz",
+ "title": "Invariant fuzzing setup",
+ "summary": "State a property that must always hold and let Foundry's fuzzer call the contract in random sequences until it breaks.",
+ "reusable": "Handler + LedgerInvariants",
+ "when_to_use": [
+  "Accounting must balance: supply against balances, assets against shares, debts against collateral.",
+  "You want to search for bugs you have not thought of, not confirm one you already know."
+ ],
+ "what_to_change": [
+  "The actors that interact with the contract.",
+  "The handler: one function per user action, with inputs bounded to values those actors can afford.",
+  "The invariant_ function: the property itself."
+ ],
+ "defence": "Keep the invariant tests in the project's suite, and turn every counterexample the fuzzer finds into a fixed regression test (as ReferenceSolution does here).",
+ "classes": [
+  "FL-CL-0008"
+ ],
+ "owasp_sc_top10": [],
+ "files": {
+  "src": [
+   "src/Ledger.sol"
+  ],
+  "test": "test/Recipe.t.sol"
+ },
+ "ci": "run",
+ "expect_fail": [
+  "BrokenLedgerInvariants"
+ ],
+ "provenance": {
+  "author": "Faultline contributors",
+  "reviewers": [],
+  "added": "2026-12-14",
+  "since": "0.8.0"
+ }
+}

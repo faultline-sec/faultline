@@ -1,0 +1,37 @@
+{
+ "id": "FL-R-001",
+ "slug": "reentrancy",
+ "title": "Re-entrancy harness",
+ "summary": "A contract that calls back into the target while the target is still paying it, to prove the target updates its records too late.",
+ "reusable": "Probe",
+ "when_to_use": [
+  "A function sends ETH, or calls a token with hooks (ERC-777, ERC-721/1155 safe transfers), before it finishes updating state.",
+  "You want a PoC that shows the exact amount drained, not just a warning."
+ ],
+ "what_to_change": [
+  "How the probe gets a position in the target (deposit, mint, stake).",
+  "The function that calls out before updating state.",
+  "For token callbacks, move the receive() body into tokensReceived, onERC721Received or onERC1155Received.",
+  "The depth limit, to stay clear of gas and call-depth limits."
+ ],
+ "defence": "Update state before calling out (checks, effects, interactions), and guard every function that shares the state.",
+ "classes": [
+  "FL-CL-0002",
+  "FL-CL-0001"
+ ],
+ "owasp_sc_top10": [],
+ "files": {
+  "src": [
+   "src/PiggyBank.sol"
+  ],
+  "test": "test/Recipe.t.sol"
+ },
+ "ci": "run",
+ "expect_fail": [],
+ "provenance": {
+  "author": "Faultline contributors",
+  "reviewers": [],
+  "added": "2026-12-14",
+  "since": "0.8.0"
+ }
+}

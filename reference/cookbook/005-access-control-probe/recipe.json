@@ -1,0 +1,36 @@
+{
+ "id": "FL-R-005",
+ "slug": "access-control-probe",
+ "title": "Access-control probe",
+ "summary": "Call every function that should be privileged as a stranger, each inside a rolled-back snapshot, and list the ones that get through.",
+ "reusable": "AccessProbe (_probe)",
+ "when_to_use": [
+  "A contract has owner, admin or role-gated functions and you want to check every one, not just the ones that look important.",
+  "You review a change that added functions or modifiers."
+ ],
+ "what_to_change": [
+  "_privilegedCalls(): every call only a privileged account should make, with arguments that would hurt.",
+  "The caller to probe as: a stranger, a user, a former owner.",
+  "The exploit you build from whatever the probe finds."
+ ],
+ "defence": "Put an explicit check on every state-changing function, and test the negative case (a stranger is rejected) for each one.",
+ "classes": [
+  "FL-CL-0004",
+  "FL-CL-0005"
+ ],
+ "owasp_sc_top10": [],
+ "files": {
+  "src": [
+   "src/FeeVault.sol"
+  ],
+  "test": "test/Recipe.t.sol"
+ },
+ "ci": "run",
+ "expect_fail": [],
+ "provenance": {
+  "author": "Faultline contributors",
+  "reviewers": [],
+  "added": "2026-12-14",
+  "since": "0.8.0"
+ }
+}

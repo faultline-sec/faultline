@@ -1,0 +1,37 @@
+{
+ "id": "FL-R-003",
+ "slug": "price-manipulation",
+ "title": "Price-manipulation harness",
+ "summary": "Move a spot price with one trade, trigger the victim while the price is wrong, then trade back.",
+ "reusable": "ReferenceSolution (skew, trigger, restore)",
+ "when_to_use": [
+  "A contract reads a price from a pool's current reserves or from a single-block oracle.",
+  "Collateral values, rewards or mint amounts are computed from that price."
+ ],
+ "what_to_change": [
+  "The trade that moves the price source.",
+  "The victim call that reads the price while it is wrong.",
+  "The unwind. In practice the skew is funded with a flash loan (FL-R-002)."
+ ],
+ "defence": "Use a time-weighted or multi-source oracle, and bound how far a price can move between reads.",
+ "classes": [
+  "FL-CL-0023"
+ ],
+ "owasp_sc_top10": [
+  "SC03:2026"
+ ],
+ "files": {
+  "src": [
+   "src/PriceScenario.sol"
+  ],
+  "test": "test/Recipe.t.sol"
+ },
+ "ci": "run",
+ "expect_fail": [],
+ "provenance": {
+  "author": "Faultline contributors",
+  "reviewers": [],
+  "added": "2026-12-14",
+  "since": "0.8.0"
+ }
+}
