@@ -1,0 +1,234 @@
+{
+ "checklist": "lending",
+ "title": "Lending and borrowing",
+ "version": "0.1.0",
+ "status": "community review open",
+ "about": "Money markets, CDPs and anything that lends against collateral.",
+ "items": [
+  {
+   "id": "FL-CK-0001",
+   "question": "Can the price used to value collateral be moved inside a single transaction?",
+   "why_it_matters": "If borrowing power comes from a price one trade can move, an attacker borrows against inflated collateral and leaves the protocol with the loss.",
+   "what_to_look_for": [
+    "Prices read from a pool's current reserves or a single trade (spot price) instead of a time-weighted or external oracle.",
+    "One price source with no sanity bound against a second source.",
+    "Collateral and debt valued in the same call that the borrower controls."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-003",
+    "FL-R-002"
+   ],
+   "solodit_query": "oracle manipulation collateral",
+   "solodit": "https://solodit.cyfrin.io/?s=oracle%20manipulation%20collateral",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0002",
+   "question": "Does every oracle read reject stale, zero or out-of-range answers?",
+   "why_it_matters": "A frozen or broken feed keeps reporting an old price. Liquidations stop or happen at the wrong price, and borrowers drain the difference.",
+   "what_to_look_for": [
+    "Chainlink-style reads that ignore updatedAt, the round id or a zero or negative answer.",
+    "On rollups, no check that the sequencer is up before trusting the price.",
+    "Feed decimals assumed instead of read."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [],
+   "solodit_query": "stale price oracle",
+   "solodit": "https://solodit.cyfrin.io/?s=stale%20price%20oracle",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0003",
+   "question": "Is interest accrued before every action that changes a position?",
+   "why_it_matters": "If a borrow, repay, withdraw or liquidation reads the debt index before it is brought up to date, users pay or earn interest at the wrong rate.",
+   "what_to_look_for": [
+    "An accrue or update-index call missing from one of borrow, repay, deposit, withdraw or liquidate.",
+    "Interest computed from a balance that has already changed in the same call."
+   ],
+   "class_ids": [
+    "FL-CL-0013"
+   ],
+   "cookbook_ids": [
+    "FL-R-006"
+   ],
+   "solodit_query": "interest accrual not updated",
+   "solodit": "https://solodit.cyfrin.io/?s=interest%20accrual%20not%20updated",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0004",
+   "question": "Is a position liquidatable exactly when it is unhealthy, by the same maths the borrow check uses?",
+   "why_it_matters": "If the borrow check and the liquidation check disagree, positions can be opened that can never be liquidated, or healthy users can be liquidated.",
+   "what_to_look_for": [
+    "Two different health-factor formulas, or different rounding, in borrow and liquidate paths.",
+    "Liquidations that can be paused while borrowing stays open.",
+    "A close factor or bonus that makes partial liquidation impossible for small positions."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "liquidation health factor",
+   "solodit": "https://solodit.cyfrin.io/?s=liquidation%20health%20factor",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0005",
+   "question": "Do rounding directions always favour the protocol?",
+   "why_it_matters": "Debt rounded down and collateral rounded up hand small amounts to the user on every action. Repeated many times, small becomes large.",
+   "what_to_look_for": [
+    "Debt and shares-owed rounded down; collateral credit rounded up.",
+    "Division before multiplication in interest or collateral maths."
+   ],
+   "class_ids": [
+    "FL-CL-0011",
+    "FL-CL-0010"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "rounding direction lending",
+   "solodit": "https://solodit.cyfrin.io/?s=rounding%20direction%20lending",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0006",
+   "question": "Can anyone re-enter during a transfer before the position is updated?",
+   "why_it_matters": "Tokens with transfer hooks and plain ETH transfers hand control to the receiver. If balances or debt are updated after that, the receiver borrows or withdraws twice.",
+   "what_to_look_for": [
+    "External calls (ETH sends, token transfers with hooks) before the position is written.",
+    "A re-entrancy guard on some entry points but not others that touch the same state."
+   ],
+   "class_ids": [
+    "FL-CL-0002",
+    "FL-CL-0001"
+   ],
+   "cookbook_ids": [
+    "FL-R-001"
+   ],
+   "solodit_query": "reentrancy borrow",
+   "solodit": "https://solodit.cyfrin.io/?s=reentrancy%20borrow",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0007",
+   "question": "Are risk parameters and the oracle setter restricted, bounded and delayed?",
+   "why_it_matters": "Whoever can change collateral factors, oracles or interest models can drain the market. A timelock gives users time to leave.",
+   "what_to_look_for": [
+    "Setters for oracles, collateral factors, caps or rate models without access control.",
+    "No upper or lower bounds on the new values, no timelock, no event."
+   ],
+   "class_ids": [
+    "FL-CL-0004"
+   ],
+   "cookbook_ids": [
+    "FL-R-005"
+   ],
+   "solodit_query": "missing access control oracle setter",
+   "solodit": "https://solodit.cyfrin.io/?s=missing%20access%20control%20oracle%20setter",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0008",
+   "question": "Is every token transfer's result checked?",
+   "why_it_matters": "Some tokens return false instead of reverting. A protocol that ignores the result credits deposits that never arrived.",
+   "what_to_look_for": [
+    "transfer or transferFrom called without checking the returned value or using a safe-transfer wrapper.",
+    "Low-level calls whose success flag is not checked."
+   ],
+   "class_ids": [
+    "FL-CL-0016",
+    "FL-CL-0015"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "unchecked transfer return value",
+   "solodit": "https://solodit.cyfrin.io/?s=unchecked%20transfer%20return%20value",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0009",
+   "question": "What happens to debt that liquidation cannot cover?",
+   "why_it_matters": "When collateral is worth less than the debt, the gap has to land somewhere. If it is not recorded, the last depositors to withdraw take the whole loss.",
+   "what_to_look_for": [
+    "No accounting for bad debt after a liquidation leaves debt without collateral.",
+    "Share prices or exchange rates that ignore unrecoverable debt."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-006"
+   ],
+   "solodit_query": "bad debt socialization",
+   "solodit": "https://solodit.cyfrin.io/?s=bad%20debt%20socialization",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0010",
+   "question": "Can one account stop liquidations or withdrawals for everyone?",
+   "why_it_matters": "If a liquidation or withdrawal must pay a recipient that can refuse the payment, that recipient can freeze the market.",
+   "what_to_look_for": [
+    "Payouts pushed to addresses that can revert (contracts without a receive function, blocklisted token holders).",
+    "Processing that stops on the first failed payment."
+   ],
+   "class_ids": [
+    "FL-CL-0017"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "denial of service liquidation",
+   "solodit": "https://solodit.cyfrin.io/?s=denial%20of%20service%20liquidation",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  }
+ ]
+}

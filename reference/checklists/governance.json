@@ -1,0 +1,228 @@
+{
+ "checklist": "governance",
+ "title": "Governance and timelocks",
+ "version": "0.1.0",
+ "status": "community review open",
+ "about": "On-chain voting, governors, timelocks and admin multisig flows.",
+ "items": [
+  {
+   "id": "FL-CK-0041",
+   "question": "Is voting power taken from a snapshot in a past block?",
+   "why_it_matters": "If votes are counted from current balances, anyone can borrow tokens for one transaction, vote, and give them back.",
+   "what_to_look_for": [
+    "Voting power read from balanceOf at vote time instead of a checkpoint from before the proposal.",
+    "Snapshots taken in the same block a proposal is created."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-002"
+   ],
+   "solodit_query": "governance flash loan voting",
+   "solodit": "https://solodit.cyfrin.io/?s=governance%20flash%20loan%20voting",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0042",
+   "question": "Can the same voting power be counted twice?",
+   "why_it_matters": "If an account can vote more than once, or the same tokens can vote again after a transfer or re-delegation, the count is wrong.",
+   "what_to_look_for": [
+    "No per-proposal record of who has voted.",
+    "Delegation or transfers that move voting power without moving the record of votes already cast."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [],
+   "solodit_query": "double voting",
+   "solodit": "https://solodit.cyfrin.io/?s=double%20voting",
+   "after": "FL-D-021",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0043",
+   "question": "Are quorum and thresholds computed from the right supply, with safe rounding?",
+   "why_it_matters": "A quorum measured against the wrong supply, or rounded down to zero, lets a tiny holder pass proposals.",
+   "what_to_look_for": [
+    "Quorum from current supply instead of the snapshot supply.",
+    "Percentages computed with division before multiplication."
+   ],
+   "class_ids": [
+    "FL-CL-0011",
+    "FL-CL-0010"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "quorum calculation",
+   "solodit": "https://solodit.cyfrin.io/?s=quorum%20calculation",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0044",
+   "question": "Can the timelock be bypassed or shortened without a vote?",
+   "why_it_matters": "The timelock is the community's chance to react. If the delay can be set to zero, or actions can reach the target directly, it protects nothing.",
+   "what_to_look_for": [
+    "Delay setters callable by anyone but the timelock itself.",
+    "Targets that accept calls from the proposer or an admin as well as from the timelock."
+   ],
+   "class_ids": [
+    "FL-CL-0004",
+    "FL-CL-0022"
+   ],
+   "cookbook_ids": [
+    "FL-R-005"
+   ],
+   "solodit_query": "timelock bypass",
+   "solodit": "https://solodit.cyfrin.io/?s=timelock%20bypass",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0045",
+   "question": "Can a proposal be executed twice, or after it was cancelled or expired?",
+   "why_it_matters": "A proposal should end one way. If execution only checks its own flag, a cancelled proposal can still run, or a passed one can run again.",
+   "what_to_look_for": [
+    "Execute, cancel and expiry paths that each check a different flag.",
+    "No single state value that every path reads and writes."
+   ],
+   "class_ids": [
+    "FL-CL-0022"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "proposal executed twice",
+   "solodit": "https://solodit.cyfrin.io/?s=proposal%20executed%20twice",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0046",
+   "question": "Are the results of proposal actions checked?",
+   "why_it_matters": "If an action fails silently, the proposal is marked as executed although nothing happened.",
+   "what_to_look_for": [
+    "Low-level calls in execute() whose success flag is ignored.",
+    "Batches that continue after a failed call."
+   ],
+   "class_ids": [
+    "FL-CL-0015"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "governance execute call result",
+   "solodit": "https://solodit.cyfrin.io/?s=governance%20execute%20call%20result",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0047",
+   "question": "Can votes cast by signature be replayed or forged?",
+   "why_it_matters": "Vote-by-signature is convenient and dangerous. Without a nonce and a domain separator, one signature votes many times or on another deployment.",
+   "what_to_look_for": [
+    "Signed ballots without a nonce, the proposal id, the contract address or the chain id.",
+    "ecrecover results that are not checked against address(0)."
+   ],
+   "class_ids": [
+    "FL-CL-0019",
+    "FL-CL-0020"
+   ],
+   "cookbook_ids": [
+    "FL-R-004"
+   ],
+   "solodit_query": "castVoteBySig replay",
+   "solodit": "https://solodit.cyfrin.io/?s=castVoteBySig%20replay",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0048",
+   "question": "What can the guardian or admin do without a vote?",
+   "why_it_matters": "Emergency roles are often the real owners. Map every power they hold and whether a vote can take it away.",
+   "what_to_look_for": [
+    "Guardian powers to cancel, veto, change parameters or move funds.",
+    "No way for governance to revoke or replace the guardian."
+   ],
+   "class_ids": [
+    "FL-CL-0004"
+   ],
+   "cookbook_ids": [
+    "FL-R-005"
+   ],
+   "solodit_query": "governance guardian centralization",
+   "solodit": "https://solodit.cyfrin.io/?s=governance%20guardian%20centralization",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0049",
+   "question": "Can the governor or timelock be initialized twice?",
+   "why_it_matters": "A second initialization lets anyone install themselves as admin.",
+   "what_to_look_for": [
+    "Initializers without a once-only guard, on the implementation or the proxy.",
+    "Implementations left uninitialized after deployment."
+   ],
+   "class_ids": [
+    "FL-CL-0005"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "governor initialize",
+   "solodit": "https://solodit.cyfrin.io/?s=governor%20initialize",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0050",
+   "question": "Does anything authorise with tx.origin?",
+   "why_it_matters": "tx.origin is whoever started the transaction. Any contract the admin interacts with can act with the admin's authority.",
+   "what_to_look_for": [
+    "require(tx.origin == ...) anywhere in the governance path, including helpers and delegation contracts."
+   ],
+   "class_ids": [
+    "FL-CL-0003"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "tx.origin authentication",
+   "solodit": "https://solodit.cyfrin.io/?s=tx.origin%20authentication",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  }
+ ]
+}

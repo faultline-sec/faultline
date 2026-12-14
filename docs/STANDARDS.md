@@ -71,7 +71,7 @@ The project version is in `VERSION` and follows semantic versioning; `CHANGELOG.
 
 ## 8. Saved progress
 
-Progress lives in the browser under `bh:` keys, which never change meaning. The export file format is `{"format": "faultline-progress", "version": 1, "exported_at": "...", "data": {...}}`. New key families may be added; a new format version is needed only if the meaning of an existing key changes.
+Progress lives in the browser under `bh:` keys, which never change meaning. The export file format is `{"format": "faultline-progress", "version": 1, "exported_at": "...", "data": {...}}`. New key families may be added; a new format version is needed only if the meaning of an existing key changes. Checklist ticks are stored as `bh:ck:<checklist>` (a sorted list of item ids) and are part of the export.
 
 ## 9. Benchmark
 
@@ -82,4 +82,8 @@ Progress lives in the browser under `bh:` keys, which never change meaning. The 
 Each recipe in `reference/cookbook/<NNN>-<slug>/` has a `recipe.json` (id `FL-R-NNN`, what it is for, what to change, the fix it tests for, bug classes, provenance), its target contracts in `src/`, and `test/Recipe.t.sol` written to convention v2 (section 6). Ids are append-only in `reference/cookbook/ids.lock`. A recipe is either `run` (passes in CI, nothing skipped) or `template` (needs an external service such as an RPC endpoint; CI checks that it compiles and skips). A contract listed in `expect_fail` must fail; that is how an invariant recipe proves its fuzzer finds the bug. **Checked** by `scripts/check_cookbook.py`, which `scripts/verify.py` runs.
 
 Recipes only use bug classes that are already public, like everything else on the site.
+
+## 11. Audit checklists
+
+`reference/checklists/<protocol>.json` (lending, amm, vault, bridge, governance). Each item has an id `FL-CK-NNNN` (unique across all checklists, append-only in `reference/checklists/ids.lock`), a question ending in `?`, `why_it_matters`, `what_to_look_for`, `class_ids` (taxonomy ids), `cookbook_ids` (recipe ids), `solodit_query` with a `solodit` link built from it, and provenance. An item that names the bug class of a daily puzzle that is not released yet carries `"after": "FL-D-NNN"`; the site leaves it out until that day. Checklists stay at version 0.x with status "community review open" until named reviewers have reviewed them. **Checked** by `scripts/check_checklists.py`, which `scripts/verify.py` runs; it also rejects any item that uses a word pair from the bug-class name of an unreleased puzzle in this repository without the matching `after`.
 

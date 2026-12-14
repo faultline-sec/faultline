@@ -288,7 +288,14 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .copybox.code-l pre{max-height:440px;overflow:auto}
 #cklist .gcard,.gcard{scroll-margin-top:calc(var(--hh) + 14px)}
 .ckconv{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;margin:18px 0 6px}.ckconv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.ckconv b{display:block;font:600 13px var(--mono);color:var(--ink);margin-bottom:3px}.ckconv span{font-size:13.5px;color:var(--ink2)}
-.gids{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gids span{font:500 11.5px var(--mono);color:var(--mut);padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap}
+.cktypes{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}.cktypes button{min-height:38px;padding:0 12px;font:500 13.5px var(--ui);border-radius:99px;display:inline-flex;gap:8px;align-items:center}.cktypes button small{font:500 11.5px var(--mono);color:var(--mut)}.cktypes button[aria-pressed=true]{border-color:var(--acct);box-shadow:inset 0 0 0 1px var(--acct);color:var(--ink)}
+.cksec{margin-top:26px}.cksec[hidden]{display:none}.cksec header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}.cksec header h2{margin:0;font-size:22px}.cksec header .sub{margin:0}
+.ckbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}.ckbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mk1),var(--mk2));transition:width .3s}
+.ckitem{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:12px 14px;margin-top:8px}.ckitem[hidden]{display:none}
+.ckitem input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);cursor:pointer}.ckitem label{cursor:pointer;font-weight:500;color:var(--ink)}.ckitem.done label{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 60%,transparent)}
+.ckitem .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:500 11.5px var(--mono);color:var(--mut)}.ckitem details{grid-column:2}.ckitem summary{cursor:pointer;font-size:13.5px;color:var(--ink2);width:max-content;max-width:100%}.ckitem .why{margin:8px 0 4px;color:var(--ink2)}.ckitem ul{margin:4px 0 8px;padding-left:20px;color:var(--ink2)}.ckitem li{margin:3px 0}
+.ckitem .gids{margin:6px 0 2px}.ckreview{border-color:color-mix(in srgb,var(--t2) 45%,var(--line))}
+.gids{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gids span,.gids a{font:500 11.5px var(--mono);color:var(--mut);padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.gids a{color:var(--ink2);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line2)}.gids a:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--acct)}
 .xfer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.xfer+.xfer{margin-top:10px}#impbox{margin-top:14px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:var(--panel2)}#impbox[hidden]{display:none}#impbox.err{border-color:var(--bad)}#impbox h3{margin:0 0 6px;font-size:16px}#impbox p{margin:0 0 10px}#impbox table{border-collapse:collapse;margin:0 0 12px;font-size:13.5px;max-width:100%}#impbox th,#impbox td{text-align:left;padding:3px 16px 3px 0;font-weight:500}#impbox th{color:var(--mut);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}#impbox td.num{font-family:var(--mono)}
 .refs{display:flex;flex-wrap:wrap;gap:6px}.refs a,.refs span{font:600 12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:6px;text-decoration:none;color:var(--ink)}.refs span{color:var(--mut);border-style:dashed}
 .prose{max-width:720px}.prose h2{font-size:26px;letter-spacing:-.025em;margin:38px 0 8px}.prose p,.prose li{color:var(--ink2)}.prose li{margin:5px 0}
@@ -356,7 +363,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
       <div class="lbl">Modes</div>
       <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>20 s a snippet</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
       <div class="lbl">Resources</div>
-      <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#cookbook" data-m="cookbook">PoC Cookbook<small>Foundry recipes</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
+      <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#cookbook" data-m="cookbook">PoC Cookbook<small>Foundry recipes</small></a><a href="#checklists" data-m="checklists">Audit checklists<small>by protocol</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
     </div>
     <div class="dfoot"><button class="btn" type="button" id="dtheme">Theme: <span class="themename">Dark</span></button><a class="btn" href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></div>
   </aside>
@@ -365,7 +372,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <footer><div class="fwrap">
   <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
   <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#patch">Patch It</a></li></ul></div>
-  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#cookbook">PoC Cookbook</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
+  <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#cookbook">PoC Cookbook</a></li><li><a href="#checklists">Audit checklists</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
   <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/faultline-sec/faultline/issues" rel="noopener">Report an issue</a></li></ul></div>
 </div>
 <div class="fbar"><span>© 2026 Faultline contributors. Released under the <a href="https://github.com/faultline-sec/faultline/blob/main/LICENSE" rel="noopener">MIT License</a>.</span><a href="assets/THIRD-PARTY-LICENSES.txt">Third-party notices</a></div></footer>
@@ -843,7 +850,7 @@ function guide(focus) {
       <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what + " " + [g.cid, ...g.swc, ...g.owasp].join(" ")).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
       <div class="gbody"><p>${esc(g.what)}</p><p><span class="lbl">How to spot it</span>${esc(g.spot)}</p><p><span class="lbl">How to fix it</span>${esc(g.fix)}</p>
       <div class="gids"><span title="Stable class id">${g.cid}</span>${g.swc.map(x => `<span title="Closest SWC Registry entry">${x}</span>`).join("")}${g.owasp.map(x => `<span title="Closest OWASP Smart Contract Top 10 category">OWASP ${x}</span>`).join("")}<span title="Typical severity. Every real finding is rated on its own impact and likelihood.">typically ${g.sev}</span></div>
-      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${(COOK || []).filter(x => x.classes.includes(g.cid)).map(x => `<a href="#cookbook/${x.slug}" title="Foundry PoC recipe">PoC ${x.id}</a>`).join("")}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
+      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${(COOK || []).filter(x => x.classes.includes(g.cid)).map(x => `<a href="#cookbook/${x.slug}" title="Foundry PoC recipe">PoC ${x.id}</a>`).join("")}${(() => { const k = CKITEMS.filter(x => x.class_ids.includes(g.cid)).length; return k ? `<a href="#checklists/${g.cid}" title="Checklist questions for this class">Checklists ×${k}</a>` : ""; })()}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
     <p class="ask" id="gnone" hidden>No bug class matches that filter.</p>
     <div class="panel"><h2>Why some classes aren't here yet</h2><p class="sub" style="margin:0">The guide grows as daily puzzles are released. A class only appears once a puzzle using it is public, so tomorrow's answer is never in today's guide.</p></div></div>`;
   $("#gs").oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$(".gcard").forEach(c => { const on = !q || c.dataset.t.includes(q); c.hidden = !on; n += on; }); $$(".fam").forEach(f => f.hidden = !f.querySelector(".gcard:not([hidden])")); $("#gnone").hidden = n > 0; };
@@ -998,6 +1005,7 @@ function cookbook(focus) {
         <div class="copybox code-l"><button data-copyck="${r.slug}">Copy</button><pre id="ckc-${r.slug}">${esc(r.code[0].text)}</pre></div>
         <h4>Run it</h4><div class="copybox"><button data-copyrun="${r.slug}">Copy</button><pre id="ckr-${r.slug}">${esc(runCmd(r))}</pre></div>
         ${r.expect_fail.length ? `<p class="sub" style="margin:6px 0 0">${r.expect_fail.map(esc).join(", ")} is meant to fail: that failure, with the call sequence the fuzzer found, is the bug. CI checks that it fails and that the fixed version passes.</p>` : ""}
+        ${(() => { const k = CKITEMS.filter(x => x.cookbook_ids.includes(r.id)).length; return k ? `<p style="margin:12px 0 0">Used by <a href="#checklists/${r.id}">${k} checklist question${k > 1 ? "s" : ""}</a>.</p>` : ""; })()}
         <p style="margin:12px 0 0"><a href="${base}/${r.dir}">Open the recipe on GitHub →</a></p>
       </div></details>`).join("")}</div>
     <p class="ask" id="cknone" hidden>No recipe matches that search.</p>
@@ -1008,6 +1016,68 @@ function cookbook(focus) {
   $$("[data-copyrun]").forEach(b => b.onclick = () => copy($("#ckr-" + b.dataset.copyrun).textContent));
   $("#cks").oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$("#cklist .gcard").forEach(c => { const on = !q || c.dataset.t.includes(q); c.hidden = !on; n += on; }); $("#cknone").hidden = n > 0; };
   if (focus) { const el = $("#ck-" + focus); if (el) setTimeout(() => el.scrollIntoView({ block: "start" }), 50); }
+}
+
+/* ---------------- Audit checklists ---------------- */
+const CHECK = DATA.checklists || [], CKITEMS = CHECK.flatMap(c => c.items.map(i => ({ ...i, list: c.checklist })));
+function checklists(arg) {
+  if (!CHECK.length) return notFound();
+  const cls = Object.fromEntries(GUIDE.map(g => [g.cid, g])), rec = Object.fromEntries((COOK || []).map(r => [r.id, r]));
+  const ticks = l => new Set(store.get("ck:" + l, []));
+  let type = CHECK.some(c => c.checklist === arg) ? arg : "all";
+  const preset = arg && !CHECK.some(c => c.checklist === arg) ? arg : "";
+  $("#app").innerHTML = `<div class="view">
+    <div class="lbl" style="color:var(--acct);margin-bottom:8px">Reference · ${CKITEMS.length} questions · v0.x, community review open</div>
+    <h1 class="big">Audit checklists.</h1>
+    <p class="lead" style="margin-top:14px;max-width:44em">Questions to ask of every lending market, AMM, vault, bridge and governance system you review. Each one says why it matters, what to look for, which bug classes it covers and which PoC recipe proves it.</p>
+    <div class="panel ckreview" style="margin-top:0"><h2>v0.x · community review open</h2><p class="sub" style="margin:0">Every question was written by the project and has no named reviewer yet. If you audit for a living, <a href="${REPO}/blob/main/CONTRIBUTING.md">review a checklist</a> or <a href="${REPO}/issues">open an issue</a>; reviewers are credited by name on the items they review.</p></div>
+    <div class="cktypes" role="group" aria-label="Protocol type"><button type="button" data-type="all">All <small id="ckn-all"></small></button>${CHECK.map(c => `<button type="button" data-type="${c.checklist}">${esc(c.title.split(" (")[0])} <small id="ckn-${c.checklist}"></small></button>`).join("")}</div>
+    <input class="gsearch" id="ckq" type="search" value="${esc(preset)}" placeholder="Search: oracle, replay, FL-CL-0011, FL-R-004, FL-CK-0032…" aria-label="Search checklist questions">
+    <div class="bfilter" style="margin:8px 0 0"><label><input type="checkbox" id="ckopen"> Hide ticked questions</label></div>
+    ${CHECK.map(c => `<section class="cksec" data-list="${c.checklist}"><header><h2>${esc(c.title)}</h2><span class="sub mono" id="ckp-${c.checklist}"></span></header>
+      <p class="sub" style="margin:4px 0 0">${esc(c.about)}</p><div class="ckbar"><i id="ckb-${c.checklist}"></i></div>
+      ${c.items.map(i => `<div class="ckitem" data-id="${i.id}" data-t="${esc([i.id, i.question, i.why_it_matters, ...i.what_to_look_for, ...i.class_ids, ...i.class_ids.map(x => cls[x] ? cls[x].name : ""), ...i.cookbook_ids, ...i.cookbook_ids.map(x => rec[x] ? rec[x].title : ""), c.title].join(" ").toLowerCase())}">
+        <input type="checkbox" id="ck-${i.id}" data-list="${c.checklist}" data-id="${i.id}"><label for="ck-${i.id}">${esc(i.question)}</label>
+        <div class="meta"><span>${i.id}</span></div>
+        <details><summary>Why it matters · what to look for</summary><p class="why">${esc(i.why_it_matters)}</p><ul>${i.what_to_look_for.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          <div class="gids">${i.class_ids.map(x => cls[x] ? `<a href="#guide/${cls[x].id}" title="Field Guide">${x} ${esc(cls[x].name)}</a>` : "").join("")}${i.cookbook_ids.map(x => rec[x] ? `<a href="#cookbook/${rec[x].slug}" title="PoC Cookbook">${x} ${esc(rec[x].title)}</a>` : "").join("")}<a href="${esc(i.solodit)}" rel="noopener" title="Search real audit findings on Solodit">Solodit: ${esc(i.solodit_query)} ↗</a></div></details>
+      </div>`).join("")}
+      <div class="bar" style="margin-top:10px"><button type="button" data-reset="${c.checklist}">Reset this checklist</button></div>
+    </section>`).join("")}
+    <p class="ask" id="cknone2" hidden>No question matches that search.</p>
+    <p class="sub" style="margin-top:22px">Ticks are saved in this browser only, and are included when you export your progress from your <a href="#profile">profile</a>. The data is in <a href="${REPO}/tree/main/reference/checklists">reference/checklists/</a>.</p></div>`;
+  const paint = () => {
+    let all = 0, allDone = 0;
+    for (const c of CHECK) {
+      const t = ticks(c.checklist), done = c.items.filter(i => t.has(i.id)).length; all += c.items.length; allDone += done;
+      $("#ckp-" + c.checklist).textContent = `${done}/${c.items.length} checked`; $("#ckn-" + c.checklist).textContent = `${done}/${c.items.length}`;
+      $("#ckb-" + c.checklist).style.width = (100 * done / c.items.length) + "%";
+      for (const i of c.items) { const box = $("#ck-" + i.id); box.checked = t.has(i.id); box.closest(".ckitem").classList.toggle("done", box.checked); }
+    }
+    $("#ckn-all").textContent = `${allDone}/${all}`;
+    filter();
+  };
+  const filter = () => {
+    const q = $("#ckq").value.trim().toLowerCase(), hide = $("#ckopen").checked; let shown = 0;
+    $$(".cktypes button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.type === type)));
+    for (const sec of $$(".cksec")) {
+      let k = 0;
+      for (const it of sec.querySelectorAll(".ckitem")) { const on = (!q || it.dataset.t.includes(q)) && !(hide && it.classList.contains("done")); it.hidden = !on; k += on; }
+      sec.hidden = (type !== "all" && sec.dataset.list !== type) || k === 0; if (!sec.hidden) shown += k;
+    }
+    $("#cknone2").hidden = shown > 0;
+  };
+  $$(".cktypes button").forEach(b => b.onclick = () => { type = b.dataset.type; history.replaceState(null, "", type === "all" ? "#checklists" : "#checklists/" + type); prevHash = location.hash.slice(1); filter(); });
+  $("#ckq").oninput = filter; $("#ckopen").onchange = filter;
+  const onTick = e => {
+    const box = e.target.closest(".ckitem input"); if (!box) return;
+    const t = ticks(box.dataset.list); box.checked ? t.add(box.dataset.id) : t.delete(box.dataset.id);
+    t.size ? store.set("ck:" + box.dataset.list, [...t].sort()) : (() => { try { localStorage.removeItem("bh:ck:" + box.dataset.list); } catch {} })();
+    paint();
+  };
+  $("#app").addEventListener("change", onTick); cleanup.push(() => $("#app").removeEventListener("change", onTick));
+  $$("[data-reset]").forEach(b => { let armed = false; b.onclick = () => { if (!armed) { armed = true; b.textContent = "Click again to clear these ticks"; b.style.borderColor = "var(--bad)"; return; } try { localStorage.removeItem("bh:ck:" + b.dataset.reset); } catch {} armed = false; b.textContent = "Reset this checklist"; b.style.borderColor = ""; toast("Checklist cleared"); paint(); }; });
+  paint();
 }
 
 /* ---------------- Progress export / import ---------------- */
@@ -1025,6 +1095,7 @@ const PROGRESS_RULES = [
   { kind: "level", re: /^bh:c:T[1-9]-\d{2}$/, clean: v => isObj(v) && intList(v.misses, 500, 5000) && isBool(v.cleared) && isBool(v.revealed) ? { misses: v.misses, cleared: v.cleared, revealed: v.revealed } : null },
   { kind: "blitz", re: /^bh:blitz$/, clean: v => isObj(v) && isInt(v.best, 0, 1e7) && isInt(v.runs, 0, 1e6) && isInt(v.bestStreak, 0, 1e4) && isBool(v.cleared) ? { best: v.best, runs: v.runs, bestStreak: v.bestStreak, cleared: v.cleared } : null },
   { kind: "patch", re: /^bh:pt:P\d{2}$/, clean: v => isObj(v) && Array.isArray(v.picks) && v.picks.length <= 8 && v.picks.every(k => typeof k === "string" && /^[A-H]$/.test(k)) && new Set(v.picks).size === v.picks.length && isBool(v.solved) ? { picks: v.picks, solved: v.solved } : null },
+  { kind: "checklist", re: /^bh:ck:[a-z][a-z0-9-]{1,23}$/, clean: v => Array.isArray(v) && v.length <= 1000 && v.every(x => typeof x === "string" && /^FL-CK-\d{4}$/.test(x)) && new Set(v).size === v.length ? v.slice().sort() : null },
   { kind: "theme", re: /^bh:theme$/, raw: true, clean: v => v === "dark" || v === "light" ? v : null }
 ];
 const ruleFor = k => PROGRESS_RULES.find(r => r.re.test(k));
@@ -1053,6 +1124,7 @@ function mergeValue(kind, mine, theirs) {
   if (kind === "daily") { const rank = v => v.won ? 2 : v.over ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.won ? theirs.guesses.length < mine.guesses.length : theirs.guesses.length > mine.guesses.length)) ? theirs : mine; }
   if (kind === "level") { const rank = v => v.cleared ? 2 : v.revealed ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.cleared ? theirs.misses.length < mine.misses.length : theirs.misses.length > mine.misses.length)) ? theirs : mine; }
   if (kind === "blitz") return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestStreak: Math.max(mine.bestStreak, theirs.bestStreak), cleared: mine.cleared || theirs.cleared };
+  if (kind === "checklist") return [...new Set([...mine, ...theirs])].sort();
   if (kind === "patch") return theirs.solved && (!mine.solved || theirs.picks.length < mine.picks.length) ? theirs : (!theirs.solved && !mine.solved && theirs.picks.length > mine.picks.length ? theirs : mine);
   return mine;
 }
@@ -1068,7 +1140,7 @@ function writeProgress(data, replace) {
 }
 function tallyProgress(d) {
   const ks = Object.keys(d), n = kind => ks.filter(k => ruleFor(k).kind === kind);
-  return { daily: n("daily").filter(k => d[k].won).length, levels: n("level").filter(k => d[k].cleared).length, patch: n("patch").filter(k => d[k].solved).length, blitz: d["bh:blitz"] ? d["bh:blitz"].best : 0, streak: d["bh:stats"] ? d["bh:stats"].best : 0 };
+  return { daily: n("daily").filter(k => d[k].won).length, levels: n("level").filter(k => d[k].cleared).length, patch: n("patch").filter(k => d[k].solved).length, blitz: d["bh:blitz"] ? d["bh:blitz"].best : 0, streak: d["bh:stats"] ? d["bh:stats"].best : 0, ticks: n("checklist").reduce((t, k) => t + d[k].length, 0) };
 }
 function profileData() {
   const box = $("#impbox"), file = $("#impfile");
@@ -1088,7 +1160,7 @@ function profileData() {
     const res = parseProgress(text); if (res.error) return fail(res.error);
     const a = tallyProgress(res.data), b = tallyProgress(readProgress()), row = (label, x, y) => `<tr><td>${label}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`;
     show(`<h3>Import this file?</h3><p class="sub">${esc(f.name)}${res.exportedAt ? " · exported " + esc(res.exportedAt.toISOString().slice(0, 10)) : ""}${res.skipped ? ` · ${res.skipped} unrecognised entr${res.skipped > 1 ? "ies" : "y"} will be ignored` : ""}</p>
-      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Campaign levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Best streak", a.streak, b.streak)}</table>
+      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Campaign levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Best streak", a.streak, b.streak)}${row("Checklist items ticked", a.ticks, b.ticks)}</table>
       <p class="sub"><b style="color:var(--ink)">Merge</b> keeps the better result for every puzzle and level, so nothing is lost. <b style="color:var(--ink)">Replace</b> erases this device's progress and uses the file instead.</p>
       <div class="xfer"><button class="primary" id="impmerge">Merge</button><button id="impreplace">Replace</button><button id="impcancel">Cancel</button></div>`);
     const done = (ok, msg) => { if (!ok) return fail("Your browser refused to save the progress (storage may be full or blocked)."); if (res.data["bh:theme"] && document.documentElement.dataset.theme !== localStorage.getItem("bh:theme")) setTheme(localStorage.getItem("bh:theme")); stats(); paintRank(); toast(msg); profile(); };
@@ -1101,7 +1173,7 @@ function profileData() {
 }
 
 /* ---------------- About, methodology, FAQ ---------------- */
-const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
+const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["L", "Audit checklists"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
 const keysHTML = () => `<dl class="keys">${KEYS.map(([k, d]) => `<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join("")}</dl>`;
 function about(sub) {
   const clean = CAMP.levels.filter(l => l.slither_clean).length;
@@ -1221,7 +1293,7 @@ function route() {
   $$(".overlay").forEach(o => o.remove());
   const [head, arg] = h.split("/");
   const isDaily = h === "daily" || /^\d+$/.test(h);
-  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "cookbook" ? "cookbook" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
+  const mode = h === "" ? "home" : isDaily ? "daily" : head === "campaign" || head === "c" ? "campaign" : head === "blitz" ? "blitz" : head === "patch" || head === "p" ? "patch" : head === "guide" ? "guide" : head === "cookbook" ? "cookbook" : head === "checklists" ? "checklists" : h === "benchmark" ? "benchmark" : head === "profile" ? "profile" : head === "about" ? "about" : "404";
   menu(false);
   for (const a of $$("#nav a, #rankchip, #drawer .dnav a")) { const on = a.dataset.m === mode; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
   navInd();
@@ -1235,11 +1307,12 @@ function route() {
   else if (head === "p") renderPatch(arg);
   else if (head === "guide") guide(arg);
   else if (head === "cookbook") cookbook(arg);
+  else if (head === "checklists") checklists(arg);
   else if (h === "benchmark") benchmark();
   else if (h === "profile") profile();
   else if (head === "about") about(arg);
   else notFound();
-  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
+  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", checklists: "Audit checklists · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
   document.title = names[mode] + (mode === "home" ? "Faultline · Smart-contract security training" : "Faultline");
   window.scrollTo(0, 0);
 }
@@ -1252,7 +1325,7 @@ addEventListener("keydown", e => {
   if (e.key === "?") { keysSheet(); return; }
   const k = e.key.toLowerCase(), inRun = !!$("#safe");
   if (k === "t") return flipTheme();
-  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", k: "benchmark", r: "cookbook", u: "profile", a: "about" }[k];
+  const go = { h: "", d: "daily", c: "campaign", b: "blitz", p: "patch", g: "guide", k: "benchmark", r: "cookbook", l: "checklists", u: "profile", a: "about" }[k];
   if (go !== undefined && !inRun && !$(".overlay")) location.hash = go;
 });
 stats(); paintRank(); window.addEventListener("hashchange", route); route();

@@ -1,0 +1,228 @@
+{
+ "checklist": "vault",
+ "title": "Vaults (ERC-4626 and yield)",
+ "version": "0.1.0",
+ "status": "community review open",
+ "about": "Share-based vaults, ERC-4626 implementations and yield strategies.",
+ "items": [
+  {
+   "id": "FL-CK-0021",
+   "question": "Is the first deposit protected against share-price manipulation?",
+   "why_it_matters": "An empty vault lets the first depositor set the exchange rate. Pushed to an extreme, later deposits round down to almost no shares.",
+   "what_to_look_for": [
+    "No virtual shares and assets, no dead shares minted on the first deposit, and no minimum first deposit.",
+    "totalAssets() that counts tokens anyone can send to the vault."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [],
+   "solodit_query": "erc4626 first depositor",
+   "solodit": "https://solodit.cyfrin.io/?s=erc4626%20first%20depositor",
+   "after": "FL-D-020",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0022",
+   "question": "Does every ERC-4626 function round in the vault's favour?",
+   "why_it_matters": "The standard says deposit and redeem round down and mint and withdraw round up. Getting one wrong lets users take a little more every time.",
+   "what_to_look_for": [
+    "deposit/previewDeposit and redeem/previewRedeem rounding down; mint/previewMint and withdraw/previewWithdraw rounding up.",
+    "Preview functions that disagree with the action they preview."
+   ],
+   "class_ids": [
+    "FL-CL-0011",
+    "FL-CL-0010"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "erc4626 rounding direction",
+   "solodit": "https://solodit.cyfrin.io/?s=erc4626%20rounding%20direction",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0023",
+   "question": "Can totalAssets() be moved within one transaction?",
+   "why_it_matters": "Share prices follow totalAssets(). If it is computed from a spot price or another manipulable source, shares can be bought cheap and sold dear in one transaction.",
+   "what_to_look_for": [
+    "Strategy values read from a pool's current price.",
+    "Assets valued without a time-weighted or external oracle."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-003",
+    "FL-R-002"
+   ],
+   "solodit_query": "totalAssets manipulation",
+   "solodit": "https://solodit.cyfrin.io/?s=totalAssets%20manipulation",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0024",
+   "question": "Is yield harvested or accounted for before shares are minted or burned?",
+   "why_it_matters": "If profits land after a deposit is priced, a depositor can enter just before a harvest and take yield earned by others.",
+   "what_to_look_for": [
+    "Harvest or report steps that change totalAssets in a separate, publicly callable step.",
+    "Deposits and withdrawals priced before pending rewards are counted."
+   ],
+   "class_ids": [
+    "FL-CL-0013"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "harvest sandwich yield",
+   "solodit": "https://solodit.cyfrin.io/?s=harvest%20sandwich%20yield",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0025",
+   "question": "Can withdrawals be blocked, and do maxWithdraw and maxRedeem say so?",
+   "why_it_matters": "Users need to know when they cannot leave. Integrators trust max* to tell them, and a withdrawal that reverts unexpectedly can lock funds.",
+   "what_to_look_for": [
+    "Strategies that cannot return funds on demand, with no queue or limit reflected in maxWithdraw.",
+    "Withdrawals that depend on paying another party who can refuse."
+   ],
+   "class_ids": [
+    "FL-CL-0017"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "erc4626 maxWithdraw",
+   "solodit": "https://solodit.cyfrin.io/?s=erc4626%20maxWithdraw",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0026",
+   "question": "Do withdraw and redeem on behalf of another owner spend that owner's allowance?",
+   "why_it_matters": "ERC-4626 lets a caller withdraw for an owner who approved them. If the allowance is checked but not reduced, one approval can be used again and again.",
+   "what_to_look_for": [
+    "owner != msg.sender paths that check allowance without decreasing it.",
+    "Unlimited approvals treated differently from limited ones by mistake."
+   ],
+   "class_ids": [
+    "FL-CL-0014"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "allowance not decreased withdraw",
+   "solodit": "https://solodit.cyfrin.io/?s=allowance%20not%20decreased%20withdraw",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0027",
+   "question": "Who can change the strategy, fees or withdrawal limits, and how fast?",
+   "why_it_matters": "A strategy setter is a withdrawal button. If it is unrestricted or instant, the admin or an attacker can move every deposit.",
+   "what_to_look_for": [
+    "Strategy, fee and limit setters without access control, bounds or timelock.",
+    "Emergency functions that can send funds to an arbitrary address."
+   ],
+   "class_ids": [
+    "FL-CL-0004"
+   ],
+   "cookbook_ids": [
+    "FL-R-005"
+   ],
+   "solodit_query": "vault strategy access control",
+   "solodit": "https://solodit.cyfrin.io/?s=vault%20strategy%20access%20control",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0028",
+   "question": "Can a deposit or withdrawal be re-entered before shares are updated?",
+   "why_it_matters": "If the underlying token or an ETH payout calls back into the vault before shares are written, the caller withdraws twice.",
+   "what_to_look_for": [
+    "Token transfers or ETH sends before shares are minted or burned.",
+    "No guard across deposit, mint, withdraw and redeem."
+   ],
+   "class_ids": [
+    "FL-CL-0002"
+   ],
+   "cookbook_ids": [
+    "FL-R-001"
+   ],
+   "solodit_query": "vault reentrancy",
+   "solodit": "https://solodit.cyfrin.io/?s=vault%20reentrancy",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0029",
+   "question": "Do shares and assets always add up?",
+   "why_it_matters": "The sum of all users' shares should equal total supply, and the assets the vault holds should cover what those shares are worth. Fuzz it.",
+   "what_to_look_for": [
+    "No invariant tests on supply against balances and assets against shares.",
+    "Accounting that caches a balance in memory and writes it back after another write."
+   ],
+   "class_ids": [
+    "FL-CL-0008"
+   ],
+   "cookbook_ids": [
+    "FL-R-006"
+   ],
+   "solodit_query": "share accounting invariant",
+   "solodit": "https://solodit.cyfrin.io/?s=share%20accounting%20invariant",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0030",
+   "question": "Are tokens with different decimals converted correctly?",
+   "why_it_matters": "Vaults that assume 18 decimals misprice 6- or 8-decimal tokens by orders of magnitude.",
+   "what_to_look_for": [
+    "Hard-coded 1e18 scaling for an asset that might have other decimals.",
+    "Division before multiplication when converting units."
+   ],
+   "class_ids": [
+    "FL-CL-0010"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "decimals precision vault",
+   "solodit": "https://solodit.cyfrin.io/?s=decimals%20precision%20vault",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  }
+ ]
+}

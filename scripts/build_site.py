@@ -142,7 +142,15 @@ def main():
         r["dir"] = d.name
         r["code"] = [{"path": p, "text": (d / p).read_text()} for p in files]
         cook.append(r)
-    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench, "cook": cook}, separators=(",", ":"))
+    # Audit checklists. An item marked "after": "FL-D-NNN" names the bug class of that daily puzzle,
+    # so it is left out until the puzzle's release day (the next build after it adds the item).
+    day_n = (today - START).days + 1
+    checklists = []
+    for name in ("lending", "amm", "vault", "bridge", "governance"):
+        c = json.loads((ROOT / "reference" / "checklists" / f"{name}.json").read_text())
+        c["items"] = [{k: v for k, v in i.items() if k not in ("provenance", "after")} for i in c["items"] if "after" not in i or int(i["after"][-3:]) <= day_n]
+        checklists.append(c)
+    data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench, "cook": cook, "checklists": checklists}, separators=(",", ":"))
     (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
     if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
         shutil.copytree(ROOT / "site" / "assets", site / "assets")

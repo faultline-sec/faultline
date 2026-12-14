@@ -1,0 +1,227 @@
+{
+ "checklist": "amm",
+ "title": "AMMs and DEXes",
+ "version": "0.1.0",
+ "status": "community review open",
+ "about": "Constant-product, concentrated-liquidity and other automated market makers, and the routers around them.",
+ "items": [
+  {
+   "id": "FL-CK-0011",
+   "question": "Does anything read the pool's current reserves as a price?",
+   "why_it_matters": "The reserve ratio is whatever the last trade made it. Any contract that values assets with it can be fed a price the attacker chose.",
+   "what_to_look_for": [
+    "Price helpers that divide one reserve by the other, or read the current tick, and are used by other contracts.",
+    "No time-weighted average or external oracle for anything that pays out."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-003"
+   ],
+   "solodit_query": "spot price manipulation",
+   "solodit": "https://solodit.cyfrin.io/?s=spot%20price%20manipulation",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0012",
+   "question": "Is the pool's invariant checked after every swap, with fees applied the same way everywhere?",
+   "why_it_matters": "If the invariant check uses pre-fee amounts in one path and post-fee amounts in another, traders can take out more than they put in.",
+   "what_to_look_for": [
+    "The k check (or its equivalent) computed before tokens arrive, or skipped in a special-case path.",
+    "Fees subtracted in the swap but not in the check, or the other way round."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-006"
+   ],
+   "solodit_query": "invariant check swap fee",
+   "solodit": "https://solodit.cyfrin.io/?s=invariant%20check%20swap%20fee",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0013",
+   "question": "Can every swap be protected by a minimum output and a deadline the user chooses?",
+   "why_it_matters": "Without a minimum output, a trade can be filled at any price. Without a deadline, it can be held and executed later at a worse price.",
+   "what_to_look_for": [
+    "Swap or liquidity functions without a caller-supplied minimum output (slippage limit).",
+    "Minimums computed on-chain from the same manipulable price.",
+    "No deadline parameter, or a deadline of block.timestamp."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [],
+   "solodit_query": "slippage protection missing",
+   "solodit": "https://solodit.cyfrin.io/?s=slippage%20protection%20missing",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0014",
+   "question": "Do the stored reserves always match the tokens the pool actually holds?",
+   "why_it_matters": "Tokens can be sent to a pool without calling it. If reserves and balances drift apart, the difference can be skimmed or used to distort the next trade.",
+   "what_to_look_for": [
+    "Logic that trusts the token balance in one place and the stored reserve in another.",
+    "Public sync or skim functions, and who benefits from calling them."
+   ],
+   "class_ids": [
+    "FL-CL-0018"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "reserves balance mismatch",
+   "solodit": "https://solodit.cyfrin.io/?s=reserves%20balance%20mismatch",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0015",
+   "question": "Is rounding in swaps, minting and burning always in the pool's favour?",
+   "why_it_matters": "Output amounts rounded up and LP shares rounded up leak value on every call, and repeated calls make it worth taking.",
+   "what_to_look_for": [
+    "Output amounts or LP tokens rounded up.",
+    "Division before multiplication in fee or price maths."
+   ],
+   "class_ids": [
+    "FL-CL-0011",
+    "FL-CL-0010"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "rounding swap amount out",
+   "solodit": "https://solodit.cyfrin.io/?s=rounding%20swap%20amount%20out",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0016",
+   "question": "Is the first liquidity deposit protected against share-price manipulation?",
+   "why_it_matters": "When a pool or vault is empty, the first depositor sets the exchange rate. If it can be pushed to an extreme, later depositors receive almost no shares.",
+   "what_to_look_for": [
+    "No minimum liquidity burned or locked on the first mint.",
+    "Share calculations that divide by a supply or balance that can be made tiny."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [],
+   "solodit_query": "first depositor share price",
+   "solodit": "https://solodit.cyfrin.io/?s=first%20depositor%20share%20price",
+   "after": "FL-D-020",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0017",
+   "question": "Are flash swaps guarded against re-entry, and is repayment checked with the fee?",
+   "why_it_matters": "A flash swap hands tokens to a caller before payment. If the pool can be re-entered or repayment is checked loosely, the loan is never fully repaid.",
+   "what_to_look_for": [
+    "No re-entrancy guard across swap, mint, burn and the flash callback.",
+    "Repayment checked against the principal only, or against reserves that the callback can change."
+   ],
+   "class_ids": [
+    "FL-CL-0002"
+   ],
+   "cookbook_ids": [
+    "FL-R-002",
+    "FL-R-001"
+   ],
+   "solodit_query": "flash swap reentrancy",
+   "solodit": "https://solodit.cyfrin.io/?s=flash%20swap%20reentrancy",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0018",
+   "question": "Are protocol fees and admin settings restricted and bounded?",
+   "why_it_matters": "A fee switch or fee recipient anyone can set redirects every trader's fees. An unbounded fee lets the admin take the whole trade.",
+   "what_to_look_for": [
+    "Fee setters or fee-recipient setters without access control.",
+    "No maximum on the fee, no timelock."
+   ],
+   "class_ids": [
+    "FL-CL-0004"
+   ],
+   "cookbook_ids": [
+    "FL-R-005"
+   ],
+   "solodit_query": "protocol fee access control",
+   "solodit": "https://solodit.cyfrin.io/?s=protocol%20fee%20access%20control",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0019",
+   "question": "Is the price accumulator updated once per block, before reserves change?",
+   "why_it_matters": "Time-weighted prices are only as good as their updates. Updating after the trade, or more than once per block, lets the trade shape its own average.",
+   "what_to_look_for": [
+    "Accumulator updates placed after the reserves are written.",
+    "Averages taken over a window short enough to be moved by a few blocks."
+   ],
+   "class_ids": [
+    "FL-CL-0013"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "twap manipulation",
+   "solodit": "https://solodit.cyfrin.io/?s=twap%20manipulation",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0020",
+   "question": "Are reserves stored in smaller integer types cast safely?",
+   "why_it_matters": "Packing reserves into small integers saves gas, but a silent truncation turns a large balance into a small one.",
+   "what_to_look_for": [
+    "Casts from uint256 to smaller types without a range check or a safe-cast helper.",
+    "Balances that can grow past the smaller type's maximum."
+   ],
+   "class_ids": [
+    "FL-CL-0012"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "unsafe cast truncation",
+   "solodit": "https://solodit.cyfrin.io/?s=unsafe%20cast%20truncation",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  }
+ ]
+}

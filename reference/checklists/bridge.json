@@ -1,0 +1,235 @@
+{
+ "checklist": "bridge",
+ "title": "Bridges and cross-chain messaging",
+ "version": "0.1.0",
+ "status": "community review open",
+ "about": "Lock-and-mint bridges, message relayers and cross-chain applications.",
+ "items": [
+  {
+   "id": "FL-CK-0031",
+   "question": "Is every message verified against the right signer set or light client?",
+   "why_it_matters": "A bridge is only as safe as its verification. If messages can be accepted with fewer approvals than intended, funds on the other side are free to take.",
+   "what_to_look_for": [
+    "Thresholds that one compromised key can meet.",
+    "Verification that can be skipped by a special message type or an empty proof."
+   ],
+   "class_ids": [
+    "FL-CL-0004"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "bridge message verification",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20message%20verification",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0032",
+   "question": "Can a message be executed more than once, or on the wrong chain?",
+   "why_it_matters": "A valid message replayed twice releases funds twice. A message accepted on a chain it was not meant for releases funds there too.",
+   "what_to_look_for": [
+    "No per-message nonce, or the message marked as processed only after execution.",
+    "Signed data that omits the source chain, destination chain or contract address."
+   ],
+   "class_ids": [
+    "FL-CL-0019"
+   ],
+   "cookbook_ids": [
+    "FL-R-004"
+   ],
+   "solodit_query": "bridge replay",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20replay",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0033",
+   "question": "Are duplicate signers rejected when counting approvals?",
+   "why_it_matters": "If the same signature or signer can be counted twice, one key can meet a multi-signer threshold on its own.",
+   "what_to_look_for": [
+    "Threshold checks that count signatures without checking each signer is new.",
+    "No sorted-and-increasing or seen-set check on signer addresses."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [
+    "FL-R-004"
+   ],
+   "solodit_query": "duplicate signatures threshold",
+   "solodit": "https://solodit.cyfrin.io/?s=duplicate%20signatures%20threshold",
+   "after": "FL-D-021",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0034",
+   "question": "Can two different messages produce the same hash?",
+   "why_it_matters": "If a message hash is ambiguous, a signature for one message also authorises another.",
+   "what_to_look_for": [
+    "abi.encodePacked over more than one dynamic-length value (strings, bytes, arrays) before hashing.",
+    "Missing type or domain separation between message kinds."
+   ],
+   "class_ids": [],
+   "cookbook_ids": [
+    "FL-R-004"
+   ],
+   "solodit_query": "encodePacked hash collision",
+   "solodit": "https://solodit.cyfrin.io/?s=encodePacked%20hash%20collision",
+   "after": "FL-D-022",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0035",
+   "question": "Are invalid and malleable signatures rejected?",
+   "why_it_matters": "ecrecover returns address(0) for garbage input, and every signature has a second valid form. Either can slip past a weak check.",
+   "what_to_look_for": [
+    "ecrecover results compared with a signer that might be unset.",
+    "Used signatures tracked by their bytes instead of by message or nonce.",
+    "No check on the s value range."
+   ],
+   "class_ids": [
+    "FL-CL-0020",
+    "FL-CL-0021"
+   ],
+   "cookbook_ids": [
+    "FL-R-004"
+   ],
+   "solodit_query": "ecrecover signature malleability",
+   "solodit": "https://solodit.cyfrin.io/?s=ecrecover%20signature%20malleability",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0036",
+   "question": "Does the amount minted on one side ever exceed what is locked on the other?",
+   "why_it_matters": "The bridge's core promise is that wrapped tokens are fully backed. Fuzz the lock and mint paths together and check that it holds.",
+   "what_to_look_for": [
+    "Mint paths that do not match a lock or burn one to one.",
+    "Fees or decimal conversions applied on one side but not the other."
+   ],
+   "class_ids": [
+    "FL-CL-0023"
+   ],
+   "cookbook_ids": [
+    "FL-R-006"
+   ],
+   "solodit_query": "bridge accounting mint lock",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20accounting%20mint%20lock",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0037",
+   "question": "Who can upgrade the bridge or change its validators, and with what delay?",
+   "why_it_matters": "Whoever controls upgrades or the validator set controls every locked token. Initialization must not be callable twice.",
+   "what_to_look_for": [
+    "Upgrade or validator-set functions without access control, multi-signer approval or timelock.",
+    "Initializers that can be called again on the implementation or the proxy."
+   ],
+   "class_ids": [
+    "FL-CL-0004",
+    "FL-CL-0005"
+   ],
+   "cookbook_ids": [
+    "FL-R-005"
+   ],
+   "solodit_query": "bridge upgrade access control",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20upgrade%20access%20control",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0038",
+   "question": "What happens when the call to the target fails on the destination chain?",
+   "why_it_matters": "A failed delivery should be retryable, not lost, and should not be marked as done. A success flag that is ignored loses the message.",
+   "what_to_look_for": [
+    "Low-level calls to the target whose result is not checked.",
+    "Failed messages marked as processed with no way to retry or refund."
+   ],
+   "class_ids": [
+    "FL-CL-0015"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "bridge failed message",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20failed%20message",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0039",
+   "question": "Can the bridge be paused, by whom, and can a pause trap funds forever?",
+   "why_it_matters": "A pause stops an attack in progress, but a pause that only one party can lift, with no exit for users, is a risk of its own.",
+   "what_to_look_for": [
+    "No pause or rate limit for unusual outflows.",
+    "Pause powers held by one key, with no time limit and no way for users to recover funds."
+   ],
+   "class_ids": [
+    "FL-CL-0004",
+    "FL-CL-0022"
+   ],
+   "cookbook_ids": [],
+   "solodit_query": "bridge pause rate limit",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20pause%20rate%20limit",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  },
+  {
+   "id": "FL-CK-0040",
+   "question": "Can the release on the destination be re-entered?",
+   "why_it_matters": "Releasing ETH or tokens with hooks hands control to the receiver. If the message is marked as processed afterwards, it can be released again.",
+   "what_to_look_for": [
+    "The processed flag written after the transfer to the receiver.",
+    "No re-entrancy guard on the release path."
+   ],
+   "class_ids": [
+    "FL-CL-0002"
+   ],
+   "cookbook_ids": [
+    "FL-R-001"
+   ],
+   "solodit_query": "bridge reentrancy",
+   "solodit": "https://solodit.cyfrin.io/?s=bridge%20reentrancy",
+   "provenance": {
+    "author": "Faultline contributors",
+    "reviewers": [],
+    "added": "2026-12-14",
+    "since": "0.9.0"
+   }
+  }
+ ]
+}

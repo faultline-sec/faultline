@@ -2,6 +2,13 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.9.0 (2026-12-14)
+
+- Audit checklists, version 0.x (community review open): 50 questions for lending, AMMs, vaults, bridges and governance in `reference/checklists/`. Each says why it matters and what to look for, and links to bug classes, PoC recipes and a Solodit search. Items that name the bug class of a daily puzzle not yet released appear on the site from that puzzle's day.
+- New Audit checklists page (menu, footer, shortcut `L`): filter by protocol, search by keyword, class id, recipe id or item id, tick questions, per-checklist progress and reset. Ticks are saved in this browser as `bh:ck:<checklist>` and are included in progress export and import (merge keeps the union).
+- Field Guide entries and Cookbook recipes link to the checklist questions that use them.
+- `scripts/check_checklists.py`, run by `verify.py` in CI: schema, append-only ids, valid class and recipe references, Solodit link format, release gating, and no old names.
+
 ## 0.8.0 (2026-12-14)
 
 - Foundry PoC Cookbook: seven reusable harnesses in `reference/cookbook/` (FL-R-001 to FL-R-007): re-entrancy, flash loan, price manipulation, signature replay, access-control probe, invariant fuzzing and a fork-test template. Each has a deliberately broken target, a test written to the scenario / win condition / attempt convention, notes on when to use it and what to change, and links to its bug classes.
