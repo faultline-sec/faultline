@@ -7,10 +7,10 @@
 Faultline is an independent, open-source training platform for Solidity auditing. Five modes:
 
 - **Daily Hunt:** one puzzle a day, 3 tries, keep your streak.
-- **Campaign:** a ladder across three tiers, from Fundamentals through Protocol & DeFi Logic to **Beat the Scanner**: contracts where Slither reports zero findings and only the business logic gives the bug away.
+- **The Ladder** (the campaign): three ranked tiers, from Fundamentals through Protocol & DeFi Logic to **Beat the Scanner**: contracts where Slither reports zero findings and only the business logic gives the bug away.
 - **Audit Blitz:** vulnerable or safe? 20 seconds a snippet, three lives. Half of them only look guilty.
-- **Triage:** ten mixed rapid-fire calls: spot the buggy line, name the bug class, pick the safe patch, or predict the outcome a Foundry test asserts.
-- **Patch It:** a broken contract and four candidate fixes. Only one stops the exploit without breaking honest users.
+- **Triage:** ten mixed rapid-fire calls: spot the buggy line, name the bug class, pick the safe patch, or predict the outcome a Foundry test asserts. Optional untimed and projector modes.
+- **Hotfix** (Patch It): a broken contract and four candidate fixes. Only one stops the exploit without breaking honest users.
 
 Plus a spoiler-free **Field Guide** to every bug class, a profile with badges, and dark and light themes. No account, no wallet, no tracking.
 

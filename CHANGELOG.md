@@ -2,6 +2,16 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.11.0 (2026-12-14)
+
+- Triage pacing: 30 s to name the class, 45 s to spot the line or predict the outcome, 60 s to pick the fix, plus 1 s for every line past 15 (up to +20 s). A live seconds counter next to the timer bar turns amber at 10 s and red at 5 s; with reduced motion the bar steps once a second.
+- Triage **Untimed** runs (no clock, no speed bonus, a separate best) and a **Projector mode** (larger type, wider page; desktop only).
+- Triage "predict the outcome" questions reviewed independently: clearer distractors on six of the nine, a clearer stem on one.
+- **Bug-class mastery** on the profile: every released class, weakest first, from your Daily Hunt, Ladder and Hotfix results (Seen, Practised, Fluent, Mastered), with links to practise and to the Field Guide.
+- A **Next** line on every result screen with one suggestion: today's daily, the next streak milestone, the next Ladder level, your weakest class or Triage.
+- **Streak milestones** and **rest days**: every 7 days in a row earns a rest day (hold up to 2) that covers a missed day. Saved as `bh:rest` and included in progress export and import.
+- Display names: **The Ladder** for the campaign and **Hotfix** for Patch It. Links (`#campaign`, `#patch`) and saved progress are unchanged.
+
 ## 0.10.0 (2026-12-14)
 
 - New mode, **Triage** (`#triage`, shortcut `Q`): ten rapid-fire rounds of four kinds. Spot the buggy line, name the bug class, pick the patch that really fixes it, or predict what the exploit leaves behind. Combo multiplier up to ×2, three lives or sudden death, harder questions as the run goes on, a score card and a copyable result.

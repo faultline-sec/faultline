@@ -32,10 +32,10 @@
    "difficulty": "easy",
    "stem": "The wallet holds 3 ETH. The parent is tricked into calling a Bait contract, which calls give(thief, wallet balance). How much does the thief receive?",
    "options": [
-    "Nothing: give() reverts",
-    "1 ETH",
+    "Nothing: give() reverts with \"parent only\"",
+    "Nothing: the 3 ETH goes to the Bait contract",
     "3 ETH",
-    "Nothing: the call is ignored"
+    "Nothing: give() refuses calls that come from a contract"
    ],
    "answer": 2,
    "proof": {
@@ -58,7 +58,7 @@
    "options": [
     "0",
     "40",
-    "45",
+    "49",
     "50"
    ],
    "answer": 0,
@@ -83,7 +83,7 @@
     "The organiser receives 3 ETH",
     "The organiser receives 3 ETH and 1 wei",
     "finish() reverts, and the payout is stuck",
-    "The extra wei is refunded to the stranger"
+    "The organiser receives 3 ETH; the extra wei stays in the contract"
    ],
    "answer": 2,
    "proof": {
@@ -104,10 +104,10 @@
    "difficulty": "medium",
    "stem": "Two tasks pay 1 ETH each: task 0 for the attacker, task 1 for an honest worker. The attacker calls finish(0) twice. How much does the attacker receive?",
    "options": [
-    "1 ETH",
+    "1 ETH: the second call reverts",
     "2 ETH",
     "Nothing: the first call reverts",
-    "1 ETH, then the second call reverts"
+    "1 ETH: the second call succeeds but pays 0"
    ],
    "answer": 1,
    "proof": {
@@ -126,12 +126,12 @@
    "id": "FL-TQ-0006",
    "source": "daily:11",
    "difficulty": "easy",
-   "stem": "The exchange charges a 0.30% fee. Someone makes 100 swaps of 9,999 wei each. How much has feesCollected reached afterwards?",
+   "stem": "On a freshly deployed exchange with a 0.30% fee, someone makes 100 swaps of 9,999 wei each. What is feesCollected afterwards?",
    "options": [
     "0 wei",
     "2,900 wei",
     "2,999 wei",
-    "300 wei"
+    "3,000 wei"
    ],
    "answer": 0,
    "proof": {
@@ -152,12 +152,12 @@
    "difficulty": "easy",
    "stem": "You hold 1,000 tokens and approve a DEX for 100. The DEX calls transferFrom(you, dex, 100) until it fails, up to ten times. How many of your tokens does it end with?",
    "options": [
-    "100",
-    "200",
+    "100: the second call reverts",
     "1,000",
-    "0: the second call reverts"
+    "900",
+    "Nothing: the first call reverts"
    ],
-   "answer": 2,
+   "answer": 1,
    "proof": {
     "test": "puzzles/014-token/test/Puzzle.t.sol",
     "assert": "require(t.balanceOf(dex) == 1000, \"took everything, not 100\")"

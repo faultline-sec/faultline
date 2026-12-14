@@ -7,10 +7,10 @@ One static GitHub Pages site, several training modes, one verification engine. T
 | Mode | Status | URL | Data |
 | --- | --- | --- | --- |
 | Daily Hunt | live | `#daily` (today), `#<n>` (archive) | `puzzles/NNN-*` (drip-released from the private bank) |
-| Campaign Ladder | live (v1: 10 levels, 3 tiers) | `#campaign`, `#c/<id>` | `campaign/levels/T<tier>-<nn>-*` + `campaign/tiers.json` |
+| The Ladder (campaign) | live (v1: 10 levels, 3 tiers) | `#campaign`, `#c/<id>` | `campaign/levels/T<tier>-<nn>-*` + `campaign/tiers.json` |
 | Audit Blitz | live (v1: 16 snippets, 8 vulnerable + 8 safe) | `#blitz` | `blitz/snippets/V<nn>-*` (vulnerable) and `S<nn>-*` (verified safe) |
 | Triage | live (v1: 4 question types, 9 predict questions) | `#triage` | drawn from released content + `triage/predict.json` |
-| Patch It | live (v1: 4 challenges, 4 candidate patches each) | `#patch`, `#p/<id>` | `patch/challenges/P<nn>-*` |
+| Hotfix (Patch It) | live (v1: 4 challenges, 4 candidate patches each) | `#patch`, `#p/<id>` | `patch/challenges/P<nn>-*` |
 | Field Guide | live | `#guide`, `#guide/<class>` | `guide/classes.json` |
 | Profile and badges | live | `#profile` | computed from saved progress |
 | About, methodology, FAQ | live | `#about`, `#about/faq` | in `site/index.html` |
@@ -60,6 +60,14 @@ Ten rounds of four kinds: spot the line, name the class, pick the fix, predict t
 - class options only from the Field Guide (released classes only);
 - "predict the outcome" questions live in `triage/predict.json` (ids `FL-TQ-NNNN`, `triage/ids.lock` append-only). Each answer is the value the source's Foundry test asserts, quoted verbatim in `proof.assert`; `scripts/check_triage.py` (run by `verify.py`) checks it. A question about a daily puzzle is built into the site only after that puzzle's day.
 
+Timers: 30 s to name the class, 45 s to spot the line or predict the outcome, 60 s to pick the fix, plus 1 s per line past 15 (at most +20 s). Untimed runs have no clock and no speed bonus and keep their own best (`untimedBest`, `untimedRuns` in `bh:tri`).
+
+## Progression (all derived in the browser)
+
+- **Mastery per bug class** (profile): from Daily Hunt wins, Ladder clears and Hotfix solves. Seen = one solved, Practised = half, Fluent = all, Mastered = all on the first try (3 ★ on The Ladder). Today's daily counts only once you have finished it, so the grid never reveals its class.
+- **Next line** on result screens, one suggestion in this order: today's open daily; on the Daily result, the next streak milestone; the next Ladder level; the weakest class with a link to practise; Triage.
+- **Streak milestones** 3, 7, 14, 30, 60, 100, 365. **Rest days**: every 7 days in a row earns one (hold at most 2). Missed days are covered automatically when you next win today's daily, if you hold enough rest days; a lost daily still resets the streak. Stored as `bh:rest` {held, earned, used[dates]}, included in export/import (merge: larger held/earned, union of used dates).
+
 ```
 triage/predict.json   {items[{id, source: "blitz:Vnn" | "daily:N", difficulty, stem, options[4], answer, why, proof{test, assert}, provenance}]}
                                 tests: test_exploitWorksOnVulnerable, test_normalUseVulnerable, and per candidate
@@ -100,5 +108,6 @@ A tier with `"access": "pass"` is never bundled into the public build. Nothing i
 1. Phase 1 (shipped 2026-12-13): multi-mode shell, Campaign v1 (4 + 3 + 3 levels), CI for both, rank cards. Same day: full visual redesign (home page with 3D vault, 3D tier emblems, game-feel animations, new share cards).
 2. Grow the campaign steadily (target 6+ levels per tier), each verified and independently reviewed.
 3. Shipped 2026-12-14: Audit Blitz v1, Patch It v1, Field Guide, Profile and badges, About/FAQ, light mode, new backdrop.
-4. Keep growing: campaign to 6+ levels per tier, Blitz to 30+ snippets, Patch It to 10+ challenges, each verified and independently reviewed.
+4. Shipped 2026-12-14 (0.11.0): display names The Ladder (campaign) and Hotfix (Patch It); routes and storage keys unchanged. Bug-class mastery grid on the profile, a "Next" line on every result screen, streak milestones and rest days (`bh:rest`), Triage untimed and projector modes and longer timers.
+5. Keep growing: campaign to 6+ levels per tier, Blitz to 30+ snippets, Patch It to 10+ challenges, each verified and independently reviewed.
 5. Shipped 2026-12-14: the Faultline name and mark, a new header and footer, new typography.

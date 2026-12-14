@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Faultline · Smart-contract security training</title>
-<meta name="description" content="Faultline is an independent smart-contract security training platform. Five free browser modes for Solidity auditing: a daily puzzle, a campaign ladder up to contracts where Slither finds nothing, rapid-fire Audit Blitz, the four-way Triage quiz and Patch It. Every bug is proven by a Foundry exploit test.">
+<meta name="description" content="Faultline is an independent smart-contract security training platform. Five free browser modes for Solidity auditing: a daily puzzle, a campaign ladder (The Ladder) up to contracts where Slither finds nothing, rapid-fire Audit Blitz, the four-way Triage quiz and Hotfix. Every bug is proven by a Foundry exploit test.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faultline-sec.github.io/faultline/">
 <meta property="og:title" content="Faultline · Smart-contract security training">
 <meta property="og:site_name" content="Faultline">
-<meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, Campaign, Audit Blitz, Triage and Patch It. Every bug proven by an exploit test.">
+<meta property="og:description" content="Find the bug the scanner can't. Daily Hunt, The Ladder, Audit Blitz, Triage and Hotfix. Every bug proven by an exploit test.">
 <meta property="og:image" content="https://faultline-sec.github.io/faultline/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06080a" id="themecolor">
@@ -238,6 +238,12 @@ kbd{font:600 11px var(--mono);border:1px solid var(--line2);border-bottom-width:
 .cands{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.opts button{justify-content:flex-start;text-align:left;gap:10px;min-height:52px;padding:8px 14px;line-height:1.35;white-space:normal}.opts button kbd{flex:none}.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--btn))}.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--btn))}.opts button:disabled{opacity:1;cursor:default;transform:none}
 .ttypes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ttypes>div{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--tile)}.ttypes span{font-size:14px;color:var(--ink2)}.sd{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);cursor:pointer}
+.bhud.tri{grid-template-columns:auto 1fr auto auto auto}.bhud .score{font:700 27px var(--disp);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em;min-width:2.2ch;text-align:right}
+.tleft{font:600 14px var(--mono);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right;color:var(--ink2)}.tleft.warn{color:#e8a33d}.tleft.crit{color:var(--bad);animation:tpulse 1s steps(2) infinite}.tleft.off{color:var(--mut);min-width:0}.tbar.off{opacity:.35}
+@keyframes tpulse{50%{opacity:.55}}
+.nextm{display:flex;gap:12px;align-items:baseline;margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line2);border-radius:10px;font-size:15px;color:var(--ink2)}.nextm .lbl{flex:none;color:var(--vi)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}.mt{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--mc);border-radius:10px;background:var(--tile)}.mhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.mhead b{font-size:15px;line-height:1.3}.mlv{flex:none;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mc)}.mbar{display:block;height:5px;border-radius:99px;background:var(--line);overflow:hidden}.mbar>i{display:block;height:100%;background:var(--mc)}.mlinks{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+main:has(.view.proj){max-width:1260px}.view.proj .code{font-size:17px;line-height:1.75}.view.proj .spec{font-size:22px;line-height:1.45}.view.proj .opts button{font-size:19px;min-height:64px}.view.proj .bhud .score{font-size:36px}.view.proj .tleft{font-size:20px}.view.proj .lbl{font-size:13px}
 .cand{border:1px solid var(--line2);border-radius:12px;background:var(--code);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
 .cand:not(.picked):hover{border-color:var(--mut);transform:translateY(-2px)}
 .cand header{position:static;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--codebar);backdrop-filter:none}
@@ -330,11 +336,11 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
  .act{min-height:0;padding:34px 0}.act:first-child{padding-top:0}
  .modes{grid-template-columns:1fr 1fr}.trio{grid-template-columns:1fr}.closing{grid-template-columns:1fr}
  .hero2{grid-template-columns:auto 1fr}.hero2 .emb{--s:84px}.side{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.side>*{flex:1 1 150px}
- .cands{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.ttypes{grid-template-columns:1fr}.fwrap{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:36px}.fwrap>div:first-child{grid-column:1/-1}
+ .cands{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.ttypes{grid-template-columns:1fr}.projopt{display:none}.fwrap{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:36px}.fwrap>div:first-child{grid-column:1/-1}
  .bg svg{width:640px;height:640px;right:-220px;top:-200px}.bg svg.b{display:none}
 }
 @media (max-width:1260px){:root{--hh:56px}nav{display:none}#rankchip{display:none}#menubtn{display:inline-flex}.hbar{gap:10px;justify-content:space-between}.brand{font-size:21px}}
-@media (max-width:560px){.fwrap{grid-template-columns:1fr 1fr;gap:30px 20px}.fbar{font-size:12px}.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}.bhud{grid-template-columns:auto 1fr auto}.bhud .lbl{display:none}.pitem{grid-template-columns:auto 1fr}.pitem .pill{display:none}.hud{gap:6px}.chip{padding:0 9px}}
+@media (max-width:560px){.fwrap{grid-template-columns:1fr 1fr;gap:30px 20px}.fbar{font-size:12px}.hs{display:none}.hero h1{font-size:44px}.act{padding:26px 0}.modes{grid-template-columns:1fr}.mode{min-height:0}.chip em{display:none}.tier{padding:16px 14px 16px 18px}.thead .emb{--s:64px}.code{font-size:12.5px}.ln .n{width:2.7em;padding-right:10px}.bhud{grid-template-columns:auto 1fr auto}.bhud.tri{grid-template-columns:auto 1fr auto auto}.bhud .lbl{display:none}.pitem{grid-template-columns:auto 1fr}.pitem .pill{display:none}.hud{gap:6px}.chip{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -347,7 +353,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <header>
   <div class="hbar">
     <a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a>
-    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">Campaign</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#triage" data-m="triage">Triage</a><a href="#patch" data-m="patch">Patch It</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark</a><a href="#about" data-m="about">About</a></nav>
+    <nav id="nav" aria-label="Main"><i class="navind" aria-hidden="true"></i><a href="#daily" data-m="daily">Daily Hunt</a><a href="#campaign" data-m="campaign">The Ladder</a><a href="#blitz" data-m="blitz">Audit Blitz</a><a href="#triage" data-m="triage">Triage</a><a href="#patch" data-m="patch">Hotfix</a><span class="sep"></span><a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark</a><a href="#about" data-m="about">About</a></nav>
     <div class="hud">
       <a class="chip" id="streakchip" href="#daily" title="Daily streak"><svg class="flame" viewBox="0 0 14 18"><path d="M7 0c.6 3.2 4.8 4.6 4.8 9.2A4.8 4.8 0 0 1 7 14a4.8 4.8 0 0 1-4.8-4.800c0-1.700.8-2.900 1.700-3.900.3 1.300 1 2.100 1.800 2.300C5.200 5.200 5.800 2.300 7 0z" fill="#ffb547"/><path d="M7 8.500c.3 1.300 1.900 1.900 1.900 3.700A1.900 1.900 0 0 1 7 14a1.900 1.900 0 0 1-1.900-1.800c0-1.500 1.300-2.200 1.900-3.700z" fill="#ff5d6c"/></svg><strong id="streak">0</strong><em>streak</em></a>
       <a class="chip" id="rankchip" href="#profile" data-m="profile" title="Your profile and rank"><span id="rankico"></span><strong id="rankname">Recruit</strong></a>
@@ -363,7 +369,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
     <div class="dnav">
       <a href="#" data-m="home">Home</a>
       <div class="lbl">Modes</div>
-      <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">Campaign<small>ranked ladder</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>broken or safe, 20 s</small></a><a href="#triage" data-m="triage">Triage<small>four-way rapid fire</small></a><a href="#patch" data-m="patch">Patch It<small>pick the fix</small></a>
+      <a href="#daily" data-m="daily">Daily Hunt<small>one a day</small></a><a href="#campaign" data-m="campaign">The Ladder<small>campaign, three ranked tiers</small></a><a href="#blitz" data-m="blitz">Audit Blitz<small>broken or safe, 20 s</small></a><a href="#triage" data-m="triage">Triage<small>four-way rapid fire</small></a><a href="#patch" data-m="patch">Hotfix<small>Patch It: pick the fix</small></a>
       <div class="lbl">Resources</div>
       <a href="#guide" data-m="guide">Field Guide</a><a href="#benchmark" data-m="benchmark">Benchmark<small>tools vs. bugs</small></a><a href="#cookbook" data-m="cookbook">PoC Cookbook<small>Foundry recipes</small></a><a href="#checklists" data-m="checklists">Audit checklists<small>by protocol</small></a><a href="#profile" data-m="profile">Profile<small id="drank">Recruit</small></a><a href="#about" data-m="about">About</a>
     </div>
@@ -373,7 +379,7 @@ body>footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);bac
 <main id="app"></main>
 <footer><div class="fwrap">
   <div><a class="brand" href="#" aria-label="Faultline home"><svg class="mark" viewBox="-1 -1 34 34" aria-hidden="true"><path d="M16 2 4 9v14l12 7-3-13 6-5Z" transform="translate(-1.7 -1.3)" fill="currentColor" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 2 28 9v14l-12 7-3-13 6-5Z" transform="translate(1.7 1.3)" fill="url(#flg)" stroke="url(#flg)" stroke-width="1.3" stroke-linejoin="round"/></svg><b>Faultline</b></a><p>Smart-contract security training, proven by exploit tests.</p><p class="fnote">No accounts, no tracking. Teaching code only: never deploy it.</p></div>
-  <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">Campaign</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#triage">Triage</a></li><li><a href="#patch">Patch It</a></li></ul></div>
+  <div><h3>Modes</h3><ul><li><a href="#daily">Daily Hunt</a></li><li><a href="#campaign">The Ladder</a></li><li><a href="#blitz">Audit Blitz</a></li><li><a href="#triage">Triage</a></li><li><a href="#patch">Hotfix</a></li></ul></div>
   <div><h3>Resources</h3><ul><li><a href="#guide">Field Guide</a></li><li><a href="#benchmark">Benchmark</a></li><li><a href="#cookbook">PoC Cookbook</a></li><li><a href="#checklists">Audit checklists</a></li><li><a href="#profile">Profile</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/faultline-sec/faultline" rel="noopener">GitHub</a></li></ul></div>
   <div><h3>Utilities</h3><ul><li><a href="#keys">Shortcuts <kbd>?</kbd></a></li><li><button class="flink" type="button" id="ftheme" title="Switch theme (T)"><i></i>Theme: <span class="themename">Dark</span></button></li><li><a href="https://github.com/faultline-sec/faultline/issues" rel="noopener">Report an issue</a></li></ul></div>
 </div>
@@ -491,15 +497,32 @@ function stats() {
   const s = store.get("stats", { streak: 0, best: 0, solved: 0, lastWin: null });
   const el = $("#streak"); if (el.textContent !== String(s.streak)) { el.textContent = s.streak; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
   $("#streakchip").classList.toggle("lit", s.streak > 0);
-  $("#streakchip").title = `Daily streak ${s.streak} · best ${s.best} · solved ${s.solved}`;
+  $("#streakchip").title = `Daily streak ${s.streak} · best ${s.best} · solved ${s.solved} · rest days ${restState().held}/${REST_MAX}`;
   return s;
 }
 function recordWin(p) {
   const s = stats();
+  restNote = "";
   if (p.date === todayUTC()) {
-    const y = new Date(Date.parse(todayUTC()) - 864e5).toISOString().slice(0, 10);
-    s.streak = s.lastWin === y ? s.streak + 1 : (s.lastWin === todayUTC() ? s.streak : 1);
-    s.lastWin = todayUTC();
+    const today = todayUTC(), y = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10), before = s.streak;
+    if (s.lastWin !== today) {
+      if (s.lastWin === y) s.streak += 1;
+      else {
+        // Missed days are covered by rest days you hold, if you hold enough of them; otherwise the streak restarts.
+        const r = restState(), gap = s.lastWin ? Math.round((Date.parse(today) - Date.parse(s.lastWin)) / 864e5) - 1 : 0;
+        if (s.streak > 0 && gap >= 1 && gap <= r.held) {
+          for (let i = 1; i <= gap; i++) r.used.push(new Date(Date.parse(s.lastWin) + i * 864e5).toISOString().slice(0, 10));
+          r.held -= gap; r.used = [...new Set(r.used)].sort().slice(-400); store.set("rest", r); s.streak += 1;
+          restNote = `${gap === 1 ? "A rest day covered the day" : gap + " rest days covered the days"} you missed, so your streak continues (${r.held} left).`;
+        } else s.streak = 1;
+      }
+      if (s.streak > before && s.streak % REST_EVERY === 0) {
+        const r = restState();
+        if (r.held < REST_MAX) { r.held += 1; r.earned += 1; store.set("rest", r); restNote += `${restNote ? " " : ""}${s.streak} days in a row: you earned a rest day (${r.held}/${REST_MAX}).`; }
+      }
+      if (MILESTONES.includes(s.streak)) restNote += `${restNote ? " " : ""}🎯 ${s.streak}-day streak.`;
+      s.lastWin = today;
+    }
   }
   s.solved += 1; s.best = Math.max(s.best, s.streak);
   store.set("stats", s); stats();
@@ -525,7 +548,7 @@ function renderDaily(p, isToday) {
     ${codeBlock(p, st.over)}
     <div class="bar"><span class="tries" id="tries"></span><span class="hint" id="hint"></span></div>
     <div id="after"></div>
-    <div class="panel" style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center"><span class="emb" style="--s:64px">${emblemSVG(3)}</span><div><h2>Want more than one a day?</h2><p class="sub" style="margin:0">The Campaign climbs from fundamentals to contracts where Slither reports nothing at all.</p></div><a class="btn primary" href="#campaign">Play the Campaign →</a></div>
+    <div class="panel" style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center"><span class="emb" style="--s:64px">${emblemSVG(3)}</span><div><h2>Want more than one a day?</h2><p class="sub" style="margin:0">The Ladder (the campaign) climbs from fundamentals to contracts where Slither reports nothing at all.</p></div><a class="btn primary" href="#campaign">Play the Campaign →</a></div>
     <div class="panel"><h2>Archive</h2><ul class="archive">${DATA.puzzles.slice().reverse().map(q => `<li><a href="#${q.id}"><span>#${q.id} ${esc(q.title)}</span><small>${store.get("p" + q.id, {}).won ? "✅" : store.get("p" + q.id, {}).over ? "❌" : ""} ${q.difficulty}</small></a></li>`).join("")}</ul></div></div>`;
   const paint = async () => {
     for (const g of st.guesses) { const el = $(`.ln[data-n="${g}"]`); if (el) el.classList.add((await check(p, g)) ? "hit" : "miss"); }
@@ -554,8 +577,8 @@ async function dailyAfter(p, st) {
   const share = `Faultline #${p.id} ${st.won ? st.guesses.length + "/" + MAX_TRIES : "X/" + MAX_TRIES} ${grid}${s.streak > 1 ? " 🔥" + s.streak : ""}\n${SITE()}`;
   $("#after").innerHTML = `<div class="panel slide"><p class="result">${st.won ? "Found it 🎯" : "Not this time"}</p>
     <div class="lbl" style="color:var(--acct)">${esc(p.bug_class)} · <a href="#guide/${guideOf(p.bug_class)}">field guide</a></div><p>${esc(p.explanation)}</p>
-    <div class="bar"><button class="primary" id="share">Copy result</button><button id="dcard">Download card</button><a href="${p.proof}">See the exploit test →</a></div>
-    <p class="ask" style="margin-bottom:0">Next puzzle in <b style="color:var(--ink)">${untilNext()}</b> (00:00 UTC). Keep training in the <a href="#campaign">Campaign</a>, <a href="#blitz">Audit Blitz</a> or <a href="#patch">Patch It</a>, and <a href="${REPO}">star the repo</a> to follow along.</p></div>`;
+    <div class="bar"><button class="primary" id="share">Copy result</button><button id="dcard">Download card</button><a href="${p.proof}">See the exploit test →</a></div>${p.date === todayUTC() && restNote ? `<p class="nextm"><span class="lbl">Streak</span><span>${esc(restNote)}</span></p>` : ""}${nextLine(p.date === todayUTC() ? "daily" : "archive")}
+    <p class="ask" style="margin-bottom:0">Next puzzle in <b style="color:var(--ink)">${untilNext()}</b> (00:00 UTC). Keep training on <a href="#campaign">The Ladder</a>, <a href="#blitz">Audit Blitz</a> or <a href="#patch">Hotfix</a>, and <a href="${REPO}">star the repo</a> to follow along.</p></div>`;
   $("#share").onclick = () => copy(share);
   $("#dcard").onclick = () => card({ kicker: "DAILY HUNT · " + p.date, title: `#${p.id} ${p.title}`, big: st.won ? `Found in ${st.guesses.length}/${MAX_TRIES}` : "Missed it", marks, line: s.streak > 1 ? `${s.streak}-day streak` : p.bug_class, tier: st.won ? 2 : 0, file: `faultline-${p.id}.png` });
   $("#hint").textContent = "";
@@ -588,7 +611,7 @@ function campaignMap() {
   const pr = progress(), next = nextLevel();
   $("#app").innerHTML = `<div class="view">
     <div class="panel hero2" style="margin-top:0">${emblem(pr.tierIdx, false)}<div>
-      <div class="lbl">Campaign rank</div><div class="rank">${esc(pr.rank)}</div>
+      <div class="lbl">The Ladder · campaign rank</div><div class="rank">${esc(pr.rank)}</div>
       ${rail()}<div class="sub mono">${pr.cleared}/${pr.total} levels · ${pr.stars}/${pr.maxStars} ★</div></div>
       <div class="side">${next ? `<a class="btn primary" href="#c/${next.id}">${pr.cleared || lv(next.id).misses.length ? "Continue" : "Start"} · ${esc(next.id)} →</a>` : ""}
         <button id="card">Download rank card</button><button id="copyrank">Copy my rank</button></div></div>
@@ -601,7 +624,7 @@ function campaignMap() {
       <div class="grid">${ls.map(l => { const s = lv(l.id), st = starsOf(s); return `
         <a class="lvl ${s.cleared ? "cleared" : ""} ${open ? "" : "off"} ${next && next.id === l.id ? "next" : ""}" href="#c/${l.id}"><small><span>${l.id}</span><span>${l.slither_clean ? "SLITHER: 0" : l.difficulty}</span></small><b>${esc(l.title)}</b>
         <span class="st ${s.cleared ? "" : "z"}">${s.cleared ? "★".repeat(st) + "☆".repeat(3 - st) : s.revealed ? "revealed" : open ? "☆☆☆" : "🔒"}</span></a>`; }).join("")}</div></section>`; }).join("")}
-    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">Between levels, sharpen up in <a href="#blitz">Audit Blitz</a> and <a href="#patch">Patch It</a>, or read the <a href="#guide">Field Guide</a>. <a href="${REPO}">Star the repo</a> to follow new releases.</p></div></div>`;
+    <div class="panel"><h2>More levels every week</h2><p class="sub" style="margin:0">Between levels, sharpen up in <a href="#blitz">Audit Blitz</a> and <a href="#patch">Hotfix</a>, or read the <a href="#guide">Field Guide</a>. <a href="${REPO}">Star the repo</a> to follow new releases.</p></div></div>`;
   $("#card").onclick = rankCard;
   $("#copyrank").onclick = () => copy(`Faultline rank: ${pr.rank} · ${pr.cleared}/${pr.total} levels · ${pr.stars}★\nCan you find the bug the scanner can't? ${SITE()}#campaign`);
   mount3d();
@@ -613,7 +636,7 @@ function renderLevel(id) {
   const s = lv(id), t = CAMP.tiers.find(x => x.tier === l.tier);
   const done = () => s.cleared || s.revealed;
   $("#app").innerHTML = `<div class="view" style="--tc:${TC[l.tier]}">
-    <div class="lbl" style="margin-bottom:8px;color:${TC[l.tier]}">Campaign · Tier ${l.tier} · ${esc(t.name)}</div>
+    <div class="lbl" style="margin-bottom:8px;color:${TC[l.tier]}">The Ladder · Tier ${l.tier} · ${esc(t.name)}</div>
     <div class="meta"><h1>${esc(l.id)} · ${esc(l.title)}</h1><span class="pill ${l.difficulty}">${l.difficulty}</span>${l.slither_clean ? '<span class="pill clean" title="Machine-checked: zero high, medium or low findings on this contract">Slither: 0 findings</span>' : ""}</div>
     <p class="ask">Click the line with the bug. No try limit; misses cost stars.</p>
     ${codeBlock(l, done())}
@@ -650,9 +673,9 @@ async function levelAfter(l, s) {
     ${tierCleared(l.tier) && (!nx || nx.tier !== l.tier) ? `<p class="hint" style="margin:0 0 6px">Tier ${l.tier} cleared. Rank: <b>${esc(t.rank)}</b> 🏅</p>` : ""}
     <div class="lbl" style="color:${TC[l.tier]}">${esc(l.bug_class)} · <a href="#guide/${guideOf(l.bug_class)}">field guide</a></div><p>${esc(l.explanation)}</p>
     <div class="bar">${nx && unlocked(nx.tier) ? `<a class="btn primary" href="#c/${nx.id}">Next · ${esc(nx.id)} →</a>` : `<a class="btn primary" href="#campaign">Campaign map →</a>`}
-    <button id="share">Copy result</button>${s.cleared ? '<button id="dcard">Download card</button>' : ""}<a href="${l.proof}">See the exploit test →</a></div></div>`;
+    <button id="share">Copy result</button>${s.cleared ? '<button id="dcard">Download card</button>' : ""}<a href="${l.proof}">See the exploit test →</a></div>${nextLine("ladder")}</div>`;
   $("#share").onclick = () => copy(share);
-  if (s.cleared) $("#dcard").onclick = () => card({ kicker: `CAMPAIGN · TIER ${l.tier} · ${t.name.toUpperCase()}`, title: `${l.id} ${l.title}`, big: "Bug found", stars: st, line: l.slither_clean ? "Slither reports 0 findings on this contract" : l.bug_class, tier: l.tier, file: `faultline-${l.id}.png` });
+  if (s.cleared) $("#dcard").onclick = () => card({ kicker: `THE LADDER · TIER ${l.tier} · ${t.name.toUpperCase()}`, title: `${l.id} ${l.title}`, big: "Bug found", stars: st, line: l.slither_clean ? "Slither reports 0 findings on this contract" : l.bug_class, tier: l.tier, file: `faultline-${l.id}.png` });
 }
 function celebrate(t) {
   const o = document.createElement("div"); o.className = "overlay"; o.style.setProperty("--tc", TC[t.tier]);
@@ -713,7 +736,7 @@ function blitzHome(last) {
     <p class="lead" style="margin-top:14px">${BLITZ.length} short contracts, ${BLITZ_SECS} seconds each, three lives. If it's broken, tap the broken line. If it's fine, call it <b>Safe</b>. Half of them only look guilty.</p>
     ${last ? `<div class="panel slide" style="border-color:var(--cy)"><p class="result">${last.newBest ? "New best score 🏆" : last.cleared ? "Deck cleared" : "Run over"} <span class="mono" style="color:var(--cy)">${last.score}</span></p>
       <div class="tally"><div class="stat"><b>${last.right}/${last.seen}</b><span>correct calls</span></div><div class="stat"><b>${last.bestStreak}</b><span>best streak</span></div><div class="stat"><b>${last.lives}</b><span>lives left</span></div><div class="stat"><b>${b.best}</b><span>your best</span></div></div>
-      <div class="bar"><button class="primary lg" id="go">Play again</button><button id="bcard">Download score card</button><button id="bcopy">Copy result</button></div>
+      <div class="bar"><button class="primary lg" id="go">Play again</button><button id="bcard">Download score card</button><button id="bcopy">Copy result</button></div>${nextLine("blitz")}
       <div class="lbl" style="margin-top:8px">Review</div><div class="review">${last.log.map(x => `<div><span>${x.ok ? "✅" : "❌"}</span><span><b>${esc(x.title)}</b> · <span class="sub">${x.safe ? "safe" : "vulnerable"}: ${esc(x.tag)}</span></span><a href="${x.proof}">proof →</a></div>`).join("")}</div></div>`
     : `<div class="bar" style="margin-top:6px"><button class="primary lg" id="go">Start a run <kbd>Enter</kbd></button></div>`}
     <div class="tally"><div class="stat"><b>${b.best}</b><span>best score</span></div><div class="stat"><b>${b.bestStreak}</b><span>best streak</span></div><div class="stat"><b>${b.runs}</b><span>runs played</span></div><div class="stat"><b>${b.cleared ? "Yes" : "Not yet"}</b><span>deck cleared</span></div></div>
@@ -785,7 +808,7 @@ function patchHome() {
   const ps = patchStats();
   $("#app").innerHTML = `<div class="view">
     <div style="color:var(--t3);width:52px">${ICON.patch}</div>
-    <div class="lbl" style="margin:12px 0 8px;color:var(--t3)">Patch It · code review</div>
+    <div class="lbl" style="margin:12px 0 8px;color:var(--t3)">Hotfix · Patch It · code review</div>
     <h1 class="big">One of these fixes works.</h1>
     <p class="lead" style="margin-top:14px">You get a broken contract and four candidate patches. Only one stops the exploit without locking out honest users or opening a new hole. Every patch was run against the real Foundry exploit, so each wrong answer fails for a reason you can read.</p>
     <div class="tally"><div class="stat"><b>${ps.solved}/${ps.total}</b><span>patched</span></div><div class="stat"><b>${ps.acc == null ? "–" : ps.acc + "%"}</b><span>first-try accuracy</span></div></div>
@@ -818,8 +841,8 @@ function renderPatch(id) {
       const first = s.picks[0] === correctKey(p);
       $("#after").innerHTML = `<div class="panel ${fresh ? "slide" : ""}"><p class="result">${first ? "Right first time 🎯" : `Patched on pick ${s.picks.length}`}</p>
         <div class="lbl" style="color:var(--t3)">${esc(p.bug_class)} · <a href="#guide/${guideOf(p.bug_class)}">field guide</a></div><p>${esc(p.explanation)}</p>
-        <div class="bar">${nx ? `<a class="btn primary" href="#p/${nx.id}">Next · ${nx.id} →</a>` : `<a class="btn primary" href="#patch">All challenges →</a>`}<button id="pshare">Copy result</button><a href="${p.proof}">See the tests for all four patches →</a></div></div>`;
-      $("#pshare").onclick = () => copy(`🩹 Faultline Patch It ${p.id} "${p.title}": ${first ? "right first time" : "patched on pick " + s.picks.length}\n${SITE()}#p/${p.id}`);
+        <div class="bar">${nx ? `<a class="btn primary" href="#p/${nx.id}">Next · ${nx.id} →</a>` : `<a class="btn primary" href="#patch">All challenges →</a>`}<button id="pshare">Copy result</button><a href="${p.proof}">See the tests for all four patches →</a></div>${nextLine("hotfix")}</div>`;
+      $("#pshare").onclick = () => copy(`🩹 Faultline Hotfix ${p.id} "${p.title}": ${first ? "right first time" : "patched on pick " + s.picks.length}\n${SITE()}#p/${p.id}`);
     }
   };
   $(".cands").addEventListener("click", async e => {
@@ -831,26 +854,73 @@ function renderPatch(id) {
   paint(false);
 }
 
+/* ---------------- Streak milestones, rest days, class mastery, next milestone ---------------- */
+// All derived from what is already stored in this browser; the only new key is bh:rest.
+const MILESTONES = [3, 7, 14, 30, 60, 100, 365], REST_MAX = 2, REST_EVERY = 7;
+const restState = () => { const r = store.get("rest", null); return r && Array.isArray(r.used) ? r : { held: 0, earned: 0, used: [] }; };
+let restNote = "";
+const MASTERY = ["Not started", "Seen", "Practised", "Fluent", "Mastered"];
+function mastery() {
+  const by = new Map(), today = todayUTC();
+  const add = (cls, it) => { if (!cls) return; if (!by.has(cls)) by.set(cls, []); by.get(cls).push(it); };
+  for (const p of DATA.puzzles) {
+    const st = store.get("p" + p.id, null);
+    if (p.date === today && !(st && (st.won || st.over))) continue; // never reveal the class of today's unsolved daily
+    add(guideOf(p.bug_class), { solved: !!(st && st.won), clean: !!(st && st.won && st.guesses.length === 1), open: true, href: "#" + p.id, label: `Daily #${p.id}` });
+  }
+  for (const l of CAMP.levels) { const s = lv(l.id); add(guideOf(l.bug_class), { solved: s.cleared, clean: starsOf(s) === 3, open: unlocked(l.tier), href: "#c/" + l.id, label: `Ladder ${l.id}` }); }
+  for (const p of PATCH) { const s = pst(p.id); add(guideOf(p.bug_class), { solved: !!s.solved, clean: !!s.solved && s.picks.length === 1, open: true, href: "#p/" + p.id, label: `Hotfix ${p.id}` }); }
+  return GUIDE.filter(g => by.has(g.id)).map(g => {
+    const it = by.get(g.id), n = it.length, sv = it.filter(x => x.solved).length, cl = it.filter(x => x.clean).length;
+    const level = !sv ? 0 : sv === n ? (cl === n ? 4 : 3) : sv * 2 >= n ? 2 : 1;
+    return { id: g.id, name: g.name, n, sv, level, next: it.find(x => !x.solved && x.open) || it.find(x => x.solved && !x.clean && x.open) };
+  }).sort((a, b) => a.level - b.level || a.sv / a.n - b.sv / b.n || a.name.localeCompare(b.name));
+}
+function masteryGrid() {
+  const m = mastery(), good = m.filter(x => x.level >= 3).length;
+  if (!m.length) return "";
+  return `<h2 style="margin:28px 0 0">Bug-class mastery <span class="sub mono">${good}/${m.length} fluent or better</span></h2>
+    <p class="sub" style="margin:6px 0 0">From your Daily Hunt, The Ladder and Hotfix results in this browser, weakest first. Seen: one solved · Practised: half · Fluent: all · Mastered: all on the first try (3 ★ on The Ladder).</p>
+    <div class="mgrid">${m.map(x => `<div class="mt" style="--mc:var(${["--mut", "--t2", "--cy", "--vi", "--ok"][x.level]})"><div class="mhead"><b>${esc(x.name)}</b><span class="mlv">${MASTERY[x.level]}</span></div>
+      <i class="mbar"><i style="width:${Math.round(x.sv / x.n * 100)}%"></i></i><span class="sub mono">${x.sv}/${x.n} solved</span>
+      <span class="mlinks">${x.next ? `<a href="${x.next.href}">${x.next.label} →</a>` : ""}<a href="#guide/${x.id}">Field Guide</a></span></div>`).join("")}</div>`;
+}
+function nextLine(ctx) {
+  const today = DATA.puzzles.find(p => p.date === todayUTC()), st = today ? store.get("p" + today.id, null) : null, s = store.get("stats", { streak: 0 });
+  let html = "";
+  if (today && ctx !== "daily" && !(st && (st.won || st.over))) html = `Today's <a href="#daily">Daily Hunt #${today.id}</a> is still open.`;
+  else if (ctx === "daily" && s.streak > 0) {
+    const m = MILESTONES.find(x => x > s.streak), toRest = REST_EVERY - (s.streak % REST_EVERY);
+    if (m) html = `${m - s.streak} more daily win${m - s.streak === 1 ? "" : "s"} to a ${m}-day streak${restState().held < REST_MAX && toRest <= m - s.streak ? ` (a rest day after ${toRest})` : ""}. The next puzzle opens at 00:00 UTC.`;
+  }
+  if (!html && ctx !== "ladder") { const n = nextLevel(); if (n) html = `Next on The Ladder: <a href="#c/${n.id}">${n.id} · ${esc(n.title)}</a>.`; }
+  if (!html) { const w = mastery().find(x => x.next && x.level < 3); if (w) html = `Weakest class: <a href="#guide/${w.id}">${esc(w.name)}</a> (${MASTERY[w.level].toLowerCase()}). Practise with <a href="${w.next.href}">${w.next.label}</a>.`; }
+  if (!html) { const t = triState(); html = ctx === "triage" ? "Every class you have met is fluent or better. Try sudden death." : t.best ? `Beat your Triage best of <a href="#triage">${t.best}</a>.` : `Try <a href="#triage">Triage</a>: ten mixed calls against the clock.`; }
+  return `<p class="nextm"><span class="lbl">Next</span><span>${html}</span></p>`;
+}
+
 /* ---------------- Triage (solo rapid-fire, four question types) ---------------- */
 // Spoiler rules: daily puzzles only from days that have passed (never today's, never tomorrow's, which the build
 // already carries); campaign levels only once you have cleared or revealed them; Patch It challenges only once
 // solved; bug classes only from the Field Guide, which lists released classes only.
 const TRIAGE = DATA.triage || [];
-const TRI_ROUNDS = 10, TRI_SECS = { spot: 25, class: 15, fix: 30, predict: 20 };
+const TRI_ROUNDS = 10, TRI_SECS = { spot: 45, class: 30, fix: 60, predict: 45 }, TRI_LONG = 15, TRI_BUMP = 20;
+// Longer contracts get more time: +1 s for every line past TRI_LONG, at most +TRI_BUMP s.
+const triSecs = q => TRI_SECS[q.type] + Math.min(TRI_BUMP, Math.max(0, ((q.type === "predict" ? q.code : q.item).code.trimEnd().split("\n").length) - TRI_LONG));
 const TRI_TYPES = { spot: "Spot the line", class: "Name the class", fix: "Pick the fix", predict: "Predict the outcome" };
-const TRI_EMPTY = () => ({ best: 0, runs: 0, bestCombo: 0, types: { spot: [0, 0], class: [0, 0], fix: [0, 0], predict: [0, 0] } });
-const triState = () => { const t = store.get("tri", null); return t && t.types ? t : TRI_EMPTY(); };
+const TRI_EMPTY = () => ({ best: 0, runs: 0, bestCombo: 0, untimedBest: 0, untimedRuns: 0, types: { spot: [0, 0], class: [0, 0], fix: [0, 0], predict: [0, 0] } });
+const triState = () => { const t = store.get("tri", null); return t && t.types ? { untimedBest: 0, untimedRuns: 0, ...t } : TRI_EMPTY(); };
 const triPast = () => DATA.puzzles.filter(p => p.date < todayUTC());
 const triLevel = d => d === "hard" ? 3 : d === "medium" ? 2 : 1;
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 function triPool() {
   const src = [];
   for (const p of triPast()) src.push({ key: "d" + p.id, label: `Daily #${p.id} · ${p.title}`, item: p, lvl: triLevel(p.difficulty), cls: guideOf(p.bug_class), proof: p.proof });
-  for (const l of CAMP.levels) { const s = lv(l.id); if (s.cleared || s.revealed) src.push({ key: "c" + l.id, label: `Campaign ${l.id} · ${l.title}`, item: l, lvl: triLevel(l.difficulty), cls: guideOf(l.bug_class), proof: l.proof }); }
+  for (const l of CAMP.levels) { const s = lv(l.id); if (s.cleared || s.revealed) src.push({ key: "c" + l.id, label: `Ladder ${l.id} · ${l.title}`, item: l, lvl: triLevel(l.difficulty), cls: guideOf(l.bug_class), proof: l.proof }); }
   for (const b of BLITZ) if (/^V/.test(b.id)) src.push({ key: "b" + b.id, label: `Blitz ${b.id} · ${b.title}`, item: b, lvl: 2, cls: guideOf(b.tag), proof: b.proof });
   const q = [];
   for (const s of src) { q.push({ type: "spot", ...s }); if (s.cls && GUIDE.length >= 4) q.push({ type: "class", ...s }); }
-  for (const p of PATCH) if (pst(p.id).solved) q.push({ type: "fix", key: "p" + p.id, label: `Patch It ${p.id} · ${p.title}`, item: p, lvl: triLevel(p.difficulty), cls: guideOf(p.bug_class), proof: p.proof });
+  for (const p of PATCH) if (pst(p.id).solved) q.push({ type: "fix", key: "p" + p.id, label: `Hotfix ${p.id} · ${p.title}`, item: p, lvl: triLevel(p.difficulty), cls: guideOf(p.bug_class), proof: p.proof });
   const past = new Set(triPast().map(p => p.id));
   for (const t of TRIAGE) {
     const [kind, k] = t.source.split(":"), s = kind === "blitz" ? BLITZ.find(b => b.id === k) : kind === "daily" && past.has(+k) ? DATA.puzzles.find(p => p.id === +k) : null;
@@ -877,6 +947,10 @@ function triDeck() {
   }
   return deck;
 }
+function triToggles(last) {
+  const box = (id, label, on, cls = "") => `<label class="sd${cls}"><input type="checkbox" id="${id}"${on ? " checked" : ""}> ${label}</label>`;
+  return box("sudden", last ? "Sudden death" : "Sudden death (one life)", last && last.sudden) + box("untimed", "Untimed (no clock, no speed bonus)", last && last.untimed) + box("proj", "Projector mode", last && last.proj, " projopt");
+}
 function triageHome(last) {
   const t = triState(), pool = triPool(), n = ty => pool.filter(q => q.type === ty).length;
   const acc = ty => t.types[ty][1] ? Math.round(100 * t.types[ty][0] / t.types[ty][1]) + "%" : "–";
@@ -885,29 +959,29 @@ function triageHome(last) {
     <div class="lbl" style="margin:12px 0 8px;color:var(--vi)">Triage · four-way rapid fire</div>
     <h1 class="big">Ten calls. Four kinds of question.</h1>
     <p class="lead" style="margin-top:14px">Spot the buggy line, name the bug class, pick the patch that really fixes it, or predict what the exploit leaves behind. Every answer is backed by a Foundry test. Audit Blitz asks one thing (broken or safe?); Triage mixes four.</p>
-    ${last ? `<div class="panel slide" style="border-color:var(--vi)"><p class="result">${last.newBest ? "New best score 🏆" : last.lives > 0 ? "Run complete" : "Out of lives"} <span class="mono" style="color:var(--vi)">${last.score}</span></p>
-      <div class="tally"><div class="stat"><b>${last.right}/${last.log.length}</b><span>correct</span></div><div class="stat"><b>×${last.bestMult.toFixed(2).replace(/\.?0+$/, "")}</b><span>best combo</span></div><div class="stat"><b>${last.lives}</b><span>lives left</span></div><div class="stat"><b>${t.best}</b><span>your best</span></div></div>
-      <div class="bar"><button class="primary lg" id="go">Play again <kbd>Enter</kbd></button><button id="tcard">Download score card</button><button id="tcopy">Copy result</button><label class="sd"><input type="checkbox" id="sudden"${last.sudden ? " checked" : ""}> Sudden death</label></div>
+    ${last ? `<div class="panel slide" style="border-color:var(--vi)"><p class="result">${last.newBest ? (last.untimed ? "New untimed best 🏆" : "New best score 🏆") : last.lives > 0 ? (last.untimed ? "Untimed run complete" : "Run complete") : "Out of lives"} <span class="mono" style="color:var(--vi)">${last.score}</span></p>
+      <div class="tally"><div class="stat"><b>${last.right}/${last.log.length}</b><span>correct</span></div><div class="stat"><b>×${last.bestMult.toFixed(2).replace(/\.?0+$/, "")}</b><span>best combo</span></div><div class="stat"><b>${last.lives}</b><span>lives left</span></div><div class="stat"><b>${last.untimed ? t.untimedBest : t.best}</b><span>${last.untimed ? "your untimed best" : "your best"}</span></div></div>
+      <div class="bar"><button class="primary lg" id="go">Play again <kbd>Enter</kbd></button><button id="tcard">Download score card</button><button id="tcopy">Copy result</button>${triToggles(last)}</div>${nextLine("triage")}
       <div class="lbl" style="margin-top:8px">Review</div><div class="review">${last.log.map(x => `<div><span>${x.ok ? "✅" : "❌"}</span><span><b>${esc(TRI_TYPES[x.type])}</b> · <span class="sub">${esc(x.label)}</span></span><span>${x.cls ? `<a href="#guide/${x.cls}">guide</a> · ` : ""}<a href="${x.proof}" rel="noopener">tests →</a></span></div>`).join("")}</div></div>`
-    : `<div class="bar" style="margin-top:6px"><button class="primary lg" id="go">Start a run <kbd>Enter</kbd></button><label class="sd"><input type="checkbox" id="sudden"> Sudden death (one life)</label></div>`}
-    <div class="tally"><div class="stat"><b>${t.best}</b><span>best score</span></div><div class="stat"><b>×${(t.bestCombo ? Math.min(2, 1 + (t.bestCombo - 1) * 0.25) : 1).toFixed(2).replace(/\.?0+$/, "")}</b><span>best combo · ${t.bestCombo} in a row</span></div><div class="stat"><b>${t.runs}</b><span>runs played</span></div></div>
+    : `<div class="bar" style="margin-top:6px"><button class="primary lg" id="go">Start a run <kbd>Enter</kbd></button>${triToggles(null)}</div>`}
+    <div class="tally"><div class="stat"><b>${t.best}</b><span>best score</span></div><div class="stat"><b>×${(t.bestCombo ? Math.min(2, 1 + (t.bestCombo - 1) * 0.25) : 1).toFixed(2).replace(/\.?0+$/, "")}</b><span>best combo · ${t.bestCombo} in a row</span></div><div class="stat"><b>${t.runs}</b><span>timed runs${t.untimedRuns ? ` · ${t.untimedRuns} untimed (best ${t.untimedBest})` : ""}</span></div></div>
     <div class="panel"><h2>The four question types</h2><div class="ttypes">
       <div><b>${TRI_TYPES.spot}</b><span>${TRI_SECS.spot} s · click the vulnerable line</span><span class="sub mono">${n("spot")} available · your accuracy ${acc("spot")}</span></div>
       <div><b>${TRI_TYPES.class}</b><span>${TRI_SECS.class} s · four Field Guide classes</span><span class="sub mono">${n("class")} available · your accuracy ${acc("class")}</span></div>
-      <div><b>${TRI_TYPES.fix}</b><span>${TRI_SECS.fix} s · four candidate patches</span><span class="sub mono">${n("fix") ? n("fix") + " available" : "unlocks as you solve Patch It challenges"} · your accuracy ${acc("fix")}</span></div>
+      <div><b>${TRI_TYPES.fix}</b><span>${TRI_SECS.fix} s · four candidate patches</span><span class="sub mono">${n("fix") ? n("fix") + " available" : "unlocks as you solve Hotfix challenges"} · your accuracy ${acc("fix")}</span></div>
       <div><b>${TRI_TYPES.predict}</b><span>${TRI_SECS.predict} s · the value a Foundry test asserts</span><span class="sub mono">${n("predict")} available · your accuracy ${acc("predict")}</span></div></div>
-      <p class="sub" style="margin:12px 0 0">Scoring: 100 per correct answer plus up to 100 for speed, multiplied by your combo (×1.25 per answer in a row, up to ×2). Three lives; a wrong answer or the clock running out costs one. Questions get harder as the run goes on. Today's daily puzzle never appears here, and campaign levels join the pool once you have cleared them. Keys: <kbd>1</kbd>–<kbd>4</kbd> answer, <kbd>Enter</kbd> next.</p></div></div>`;
-  const start = () => triageRun(!!($("#sudden") && $("#sudden").checked));
+      <p class="sub" style="margin:12px 0 0">Timers: ${TRI_SECS.class} s to name the class, ${TRI_SECS.spot} s to spot the line or predict the outcome, ${TRI_SECS.fix} s to pick the fix, plus 1 s for every line past ${TRI_LONG} (up to +${TRI_BUMP} s). Scoring: 100 per correct answer plus up to 100 for speed, multiplied by your combo (+0.25 per answer in a row, up to ×2). <b>Untimed</b> runs have no clock and no speed bonus, and keep their own best. Three lives; a wrong answer or the clock running out costs one. Questions get harder as the run goes on. Today's daily puzzle never appears here, and Ladder levels join the pool once you have cleared them. Keys: <kbd>1</kbd>–<kbd>4</kbd> answer, <kbd>Enter</kbd> next.</p></div></div>`;
+  const on = id => !!($(id) && $(id).checked), start = () => triageRun(on("#sudden"), on("#untimed"), on("#proj"));
   $("#go").onclick = start;
   const onKey = e => { if (e.key === "Enter" && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement === document.body) { e.preventDefault(); start(); } };
   addEventListener("keydown", onKey); cleanup.push(() => removeEventListener("keydown", onKey));
   if (last) {
-    $("#tcard").onclick = () => card({ kicker: "TRIAGE", big: last.score + " pts", title: `${last.right}/${last.log.length} correct · best combo ×${last.bestMult.toFixed(2).replace(/\.?0+$/, "")}`, marks: last.log.map(x => x.ok), line: "Spot it, name it, fix it, predict it.", tier: last.right === last.log.length ? 3 : 2, file: "faultline-triage.png" });
-    $("#tcopy").onclick = () => copy(`🩺 Faultline Triage: ${last.score} pts · ${last.right}/${last.log.length} correct\n${last.log.map(x => x.ok ? "🟩" : "🟥").join("")}\n${SITE()}#triage`);
+    $("#tcard").onclick = () => card({ kicker: last.untimed ? "TRIAGE · UNTIMED" : "TRIAGE", big: last.score + " pts", title: `${last.right}/${last.log.length} correct · best combo ×${last.bestMult.toFixed(2).replace(/\.?0+$/, "")}`, marks: last.log.map(x => x.ok), line: "Spot it, name it, fix it, predict it.", tier: last.right === last.log.length ? 3 : 2, file: "faultline-triage.png" });
+    $("#tcopy").onclick = () => copy(`🩺 Faultline Triage${last.untimed ? " (untimed)" : ""}: ${last.score} pts · ${last.right}/${last.log.length} correct\n${last.log.map(x => x.ok ? "🟩" : "🟥").join("")}\n${SITE()}#triage`);
     if (last.newBest) burst(innerWidth / 2, innerHeight * 0.35, "var(--vi)", 60);
   }
 }
-function triageRun(sudden) {
+function triageRun(sudden, untimed, proj) {
   const deck = triDeck(); if (!deck.length) return toast("No questions available yet");
   const run = { i: 0, lives: sudden ? 1 : 3, max: sudden ? 1 : 3, score: 0, streak: 0, bestStreak: 0, bestMult: 1, right: 0, log: [], answered: true, t0: 0, raf: 0, dead: false };
   const mult = s => Math.min(2, 1 + Math.max(0, s - 1) * 0.25);
@@ -919,11 +993,13 @@ function triageRun(sudden) {
   addEventListener("keydown", onKey);
   cleanup.push(() => { run.dead = true; cancelAnimationFrame(run.raf); removeEventListener("keydown", onKey); });
   function finish() {
-    const t = triState(), newBest = run.score > t.best && run.score > 0;
-    t.best = Math.max(t.best, run.score); t.runs += 1; t.bestCombo = Math.max(t.bestCombo, run.bestStreak);
+    const t = triState(), newBest = run.score > (untimed ? t.untimedBest : t.best) && run.score > 0;
+    if (untimed) { t.untimedBest = Math.max(t.untimedBest, run.score); t.untimedRuns += 1; }
+    else { t.best = Math.max(t.best, run.score); t.runs += 1; }
+    t.bestCombo = Math.max(t.bestCombo, run.bestStreak);
     for (const x of run.log) { const c = t.types[x.type]; c[1] += 1; if (x.ok) c[0] += 1; }
     store.set("tri", t); run.dead = true; cancelAnimationFrame(run.raf); removeEventListener("keydown", onKey);
-    triageHome({ score: run.score, right: run.right, lives: run.lives, bestMult: run.bestMult, newBest, log: run.log, sudden }); scrollTo(0, 0);
+    triageHome({ score: run.score, right: run.right, lives: run.lives, bestMult: run.bestMult, newBest, log: run.log, sudden, untimed, proj }); scrollTo(0, 0);
   }
   async function judge(q, choice) {
     if (q.type === "spot") return choice !== "time" && await check(q.item, choice);
@@ -933,7 +1009,7 @@ function triageRun(sudden) {
   }
   async function answer(choice, el) {
     if (run.answered) return; run.answered = true; cancelAnimationFrame(run.raf);
-    const q = deck[run.i], secs = TRI_SECS[q.type], left = Math.max(0, secs - (performance.now() - run.t0) / 1000), ok = await judge(q, choice);
+    const q = deck[run.i], secs = triSecs(q), left = untimed ? 0 : Math.max(0, secs - (performance.now() - run.t0) / 1000), ok = await judge(q, choice);
     $$("#opts button, #opts .cand button").forEach(b => b.disabled = true);
     let right = "";
     if (q.type === "spot") {
@@ -949,7 +1025,7 @@ function triageRun(sudden) {
       right = q.type === "class" ? `This is <b>${esc((GUIDE.find(g => g.id === q.cls) || {}).name || "")}</b>. ${esc((GUIDE.find(g => g.id === q.cls) || {}).what || "")}` : `${esc(q.item.why)}<br><span class="sub mono">Proven by: ${esc(q.item.assert)}</span>`;
     }
     let gain = 0;
-    if (ok) { run.streak += 1; run.right += 1; run.bestStreak = Math.max(run.bestStreak, run.streak); run.bestMult = Math.max(run.bestMult, mult(run.streak)); gain = Math.round((100 + Math.round(left / secs * 100)) * mult(run.streak)); run.score += gain; burst(...(el ? centerOf(el) : [innerWidth / 2, innerHeight * 0.55]), "var(--ok)", 22); }
+    if (ok) { run.streak += 1; run.right += 1; run.bestStreak = Math.max(run.bestStreak, run.streak); run.bestMult = Math.max(run.bestMult, mult(run.streak)); gain = Math.round((100 + (untimed ? 0 : Math.round(left / secs * 100))) * mult(run.streak)); run.score += gain; burst(...(el ? centerOf(el) : [innerWidth / 2, innerHeight * 0.55]), "var(--ok)", 22); }
     else { run.streak = 0; run.lives -= 1; }
     run.log.push({ ok, type: q.type, label: q.label, cls: q.cls, proof: q.proof });
     hud();
@@ -979,15 +1055,25 @@ function triageRun(sudden) {
           <footer><button data-i="${i}" data-k="${c.key}"><kbd>${i + 1}</kbd> Apply patch ${c.key}</button></footer></section>`).join("")}</div>`;
     } else body = `${codeBlock(q.code, true, "read only")}<p class="spec" style="margin-top:14px">${esc(q.item.stem)}</p>
         <div class="opts" id="opts">${q.item.options.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>`;
-    $("#app").innerHTML = `<div class="view" id="trun">
-      <div class="bhud"><div class="lives" id="lives" aria-label="Lives"></div><div class="tbar" aria-hidden="true"><i id="tb" style="background:var(--vi)"></i></div><span class="lbl" id="bmeta"></span><span class="score" id="score">0</span></div>
-      <div class="lbl" style="color:var(--vi);margin:4px 0 0">${esc(TRI_TYPES[q.type])} · ${TRI_SECS[q.type]} s</div>
+    const secs = triSecs(q);
+    $("#app").innerHTML = `<div class="view${proj ? " proj" : ""}" id="trun">
+      <div class="bhud tri"><div class="lives" id="lives" aria-label="Lives"></div><div class="tbar${untimed ? " off" : ""}" aria-hidden="true"><i id="tb" style="background:var(--vi)"></i></div><span class="tleft${untimed ? " off" : ""}" id="tleft" role="timer" aria-live="off" aria-label="Seconds left">${untimed ? "untimed" : secs + " s"}</span><span class="lbl" id="bmeta"></span><span class="score" id="score">0</span></div>
+      <div class="lbl" style="color:var(--vi);margin:4px 0 0">${esc(TRI_TYPES[q.type])} · ${untimed ? "untimed" : secs + " s"}</div>
       ${body}<div id="fbk" aria-live="polite"></div></div>`;
     hud(); run.answered = false; run.t0 = performance.now(); scrollTo(0, 0);
     if (q.type === "spot") $("#code").addEventListener("click", e => { const ln = e.target.closest(".ln"); if (ln) answer(+ln.dataset.n, ln); });
     else $("#opts").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; answer(q.type === "class" ? b.dataset.v : q.type === "fix" ? b.dataset.k : b.dataset.i, b); });
-    const tb = $("#tb"), secs = TRI_SECS[q.type];
-    (function tick() { if (run.dead || run.answered) return; const k = 1 - (performance.now() - run.t0) / (secs * 1000); if (tb.isConnected) tb.style.transform = `scaleX(${Math.max(0, k)})`; if (k <= 0) return answer("time"); run.raf = requestAnimationFrame(tick); })();
+    if (untimed) return;
+    const tb = $("#tb"), tl = $("#tleft"); let shown = secs;
+    (function tick() {
+      if (run.dead || run.answered) return;
+      const gone = (performance.now() - run.t0) / 1000, k = 1 - gone / secs, n = Math.max(0, Math.ceil(secs - gone));
+      if (n !== shown && tl.isConnected) { shown = n; tl.textContent = n + " s"; tl.classList.toggle("warn", n <= 10 && n > 5); tl.classList.toggle("crit", n <= 5); }
+      // Reduced motion: the bar steps once a second instead of sliding.
+      if (tb.isConnected) tb.style.transform = `scaleX(${Math.max(0, RM ? n / secs : k)})`;
+      if (k <= 0) return answer("time");
+      run.raf = requestAnimationFrame(tick);
+    })();
   }
   show();
 }
@@ -1014,7 +1100,7 @@ function guide(focus) {
       <details class="gcard" id="g-${g.id}" data-t="${esc((g.name + " " + g.family + " " + g.what + " " + [g.cid, ...g.swc, ...g.owasp].join(" ")).toLowerCase())}"${focus === g.id ? " open" : ""}><summary>${esc(g.name)}<small>${r.n} challenge${r.n > 1 ? "s" : ""}</small></summary>
       <div class="gbody"><p>${esc(g.what)}</p><p><span class="lbl">How to spot it</span>${esc(g.spot)}</p><p><span class="lbl">How to fix it</span>${esc(g.fix)}</p>
       <div class="gids"><span title="Stable class id">${g.cid}</span>${g.swc.map(x => `<span title="Closest SWC Registry entry">${x}</span>`).join("")}${g.owasp.map(x => `<span title="Closest OWASP Smart Contract Top 10 category">OWASP ${x}</span>`).join("")}<span title="Typical severity. Every real finding is rated on its own impact and likelihood.">typically ${g.sev}</span></div>
-      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${(COOK || []).filter(x => x.classes.includes(g.cid)).map(x => `<a href="#cookbook/${x.slug}" title="Foundry PoC recipe">PoC ${x.id}</a>`).join("")}${(() => { const k = CKITEMS.filter(x => x.class_ids.includes(g.cid)).length; return k ? `<a href="#checklists/${g.cid}" title="Checklist questions for this class">Checklists ×${k}</a>` : ""; })()}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear campaign levels to reveal">${r.hidden.c} campaign level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
+      <div><span class="lbl" style="display:block;margin-bottom:5px">Practice</span><div class="refs">${r.open.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}${r.bz ? `<a href="#blitz">Audit Blitz ×${r.bz}</a>` : ""}${(COOK || []).filter(x => x.classes.includes(g.cid)).map(x => `<a href="#cookbook/${x.slug}" title="Foundry PoC recipe">PoC ${x.id}</a>`).join("")}${(() => { const k = CKITEMS.filter(x => x.class_ids.includes(g.cid)).length; return k ? `<a href="#checklists/${g.cid}" title="Checklist questions for this class">Checklists ×${k}</a>` : ""; })()}${r.hidden.d ? `<span title="Play the Daily Hunt archive to reveal">${r.hidden.d} daily puzzle${r.hidden.d > 1 ? "s" : ""} to discover</span>` : ""}${r.hidden.c ? `<span title="Clear Ladder levels to reveal">${r.hidden.c} Ladder level${r.hidden.c > 1 ? "s" : ""} to discover</span>` : ""}</div></div></div></details>`).join("")}</section>`).join("")}</div>
     <p class="ask" id="gnone" hidden>No bug class matches that filter.</p>
     <div class="panel"><h2>Why some classes aren't here yet</h2><p class="sub" style="margin:0">The guide grows as daily puzzles are released. A class only appears once a puzzle using it is public, so tomorrow's answer is never in today's guide.</p></div></div>`;
   $("#gs").oninput = e => { const q = e.target.value.trim().toLowerCase(); let n = 0; $$(".gcard").forEach(c => { const on = !q || c.dataset.t.includes(q); c.hidden = !on; n += on; }); $$(".fam").forEach(f => f.hidden = !f.querySelector(".gcard:not([hidden])")); $("#gnone").hidden = n > 0; };
@@ -1039,7 +1125,7 @@ function badges() {
     ["Quick Draw", "Score 1,500 or more in Audit Blitz.", b.best >= 1500, "blitz", "--cy"],
     ["Clean Sweep", "Clear the whole Audit Blitz deck with lives left.", !!b.cleared, "blitz", "--t1"],
     ["Clean Cut", "Pick the right patch on your first try.", ps.first > 0, "patch", "--t3"],
-    ["Surgeon", "Solve every Patch It challenge on the first try.", ps.first === ps.total && ps.total > 0, "patch", "--t2"],
+    ["Surgeon", "Solve every Hotfix challenge on the first try.", ps.first === ps.total && ps.total > 0, "patch", "--t2"],
   ].map(([name, desc, on, icon, col]) => ({ name, desc, on, icon, col }));
 }
 function profile() {
@@ -1047,16 +1133,17 @@ function profile() {
   $("#app").innerHTML = `<div class="view">
     <div class="panel hero2" style="margin-top:0">${emblem(pr.tierIdx, false)}<div>
       <div class="lbl">Your profile · stored only in this browser</div><div class="rank">${esc(pr.rank)}</div>
-      ${rail()}<div class="sub mono">${pr.cleared}/${pr.total} campaign levels · ${got}/${bs.length} badges</div></div>
+      ${rail()}<div class="sub mono">${pr.cleared}/${pr.total} Ladder levels · ${got}/${bs.length} badges</div></div>
       <div class="side"><button class="primary" id="card">Download rank card</button><button id="copyrank">Copy my stats</button></div></div>
     <div class="tally">
-      <a class="stat" href="#daily" style="text-decoration:none;color:inherit"><b>🔥 ${s.streak}</b><span>daily streak · best ${s.best}</span></a>
+      <a class="stat" href="#daily" style="text-decoration:none;color:inherit"><b>🔥 ${s.streak}</b><span>daily streak · best ${s.best} · ${restState().held}/${REST_MAX} rest days</span></a>
       <a class="stat" href="#daily" style="text-decoration:none;color:inherit"><b>${s.solved}</b><span>daily puzzles solved</span></a>
       <a class="stat" href="#campaign" style="text-decoration:none;color:inherit"><b>${pr.stars}<small style="font-size:15px;color:var(--mut)">/${pr.maxStars}</small> ★</b><span>campaign stars</span></a>
       <a class="stat" href="#blitz" style="text-decoration:none;color:inherit"><b>${b.best}</b><span>blitz best · ${b.runs} run${b.runs === 1 ? "" : "s"}</span></a>
       <a class="stat" href="#triage" style="text-decoration:none;color:inherit"><b>${triState().best}</b><span>triage best · ${triState().runs} run${triState().runs === 1 ? "" : "s"}</span></a>
       <a class="stat" href="#patch" style="text-decoration:none;color:inherit"><b>${ps.acc == null ? "–" : ps.acc + "%"}</b><span>patch accuracy · ${ps.solved}/${ps.total}</span></a>
     </div>
+    ${masteryGrid()}
     <h2 style="margin:28px 0 0">Badges <span class="sub mono">${got}/${bs.length}</span></h2>
     <div class="badges">${bs.map(x => `<div class="badge ${x.on ? "" : "off"}" style="--bc:var(${x.col})">${ICON[x.icon]}<b>${x.on ? "" : "🔒 "}${x.name}</b><span>${x.desc}</span></div>`).join("")}</div>
     <div class="panel"><h2>Your data</h2><p class="sub" style="margin:0 0 12px">There are no accounts. Everything above lives in this browser's local storage and never leaves your device. Export it to a file to keep a backup or to move to another browser or device.</p>
@@ -1065,7 +1152,7 @@ function profile() {
       <div class="xfer" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><button id="reset">Reset all progress</button><span class="sub">Erases everything on this device except your theme.</span></div></div></div>`;
   profileData();
   $("#card").onclick = rankCard;
-  $("#copyrank").onclick = () => copy(`Faultline · ${pr.rank}\nCampaign ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Triage best ${triState().best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
+  $("#copyrank").onclick = () => copy(`Faultline · ${pr.rank}\nThe Ladder ${pr.cleared}/${pr.total} (${pr.stars}★) · Daily streak ${s.streak} (best ${s.best}) · Blitz best ${b.best} · Triage best ${triState().best} · Patch accuracy ${ps.acc == null ? "–" : ps.acc + "%"} · ${got}/${bs.length} badges\n${SITE()}`);
   let armed = false;
   $("#reset").onclick = e => { if (!armed) { armed = true; e.target.textContent = "Click again to erase everything"; e.target.style.borderColor = "var(--bad)"; return; } try { Object.keys(localStorage).filter(k => k.startsWith("bh:") && k !== "bh:theme").forEach(k => localStorage.removeItem(k)); } catch {} stats(); paintRank(); toast("Progress reset"); profile(); };
   mount3d();
@@ -1259,7 +1346,8 @@ const PROGRESS_RULES = [
   { kind: "daily", re: /^bh:p[1-9]\d{0,3}$/, clean: v => isObj(v) && intList(v.guesses, MAX_TRIES, 5000) && isBool(v.won) && isBool(v.over) && (!v.won || v.over) ? { guesses: v.guesses, won: v.won, over: v.over } : null },
   { kind: "level", re: /^bh:c:T[1-9]-\d{2}$/, clean: v => isObj(v) && intList(v.misses, 500, 5000) && isBool(v.cleared) && isBool(v.revealed) ? { misses: v.misses, cleared: v.cleared, revealed: v.revealed } : null },
   { kind: "blitz", re: /^bh:blitz$/, clean: v => isObj(v) && isInt(v.best, 0, 1e7) && isInt(v.runs, 0, 1e6) && isInt(v.bestStreak, 0, 1e4) && isBool(v.cleared) ? { best: v.best, runs: v.runs, bestStreak: v.bestStreak, cleared: v.cleared } : null },
-  { kind: "triage", re: /^bh:tri$/, clean: v => { const ty = isObj(v) && isObj(v.types) ? v.types : null, pair = a => Array.isArray(a) && a.length === 2 && isInt(a[0], 0, 1e7) && isInt(a[1], 0, 1e7) && a[0] <= a[1]; return isObj(v) && isInt(v.best, 0, 1e8) && isInt(v.runs, 0, 1e6) && isInt(v.bestCombo, 0, 1e4) && ty && ["spot", "class", "fix", "predict"].every(k => pair(ty[k])) && Object.keys(ty).length === 4 ? { best: v.best, runs: v.runs, bestCombo: v.bestCombo, types: { spot: ty.spot.slice(), class: ty.class.slice(), fix: ty.fix.slice(), predict: ty.predict.slice() } } : null; } },
+  { kind: "rest", re: /^bh:rest$/, clean: v => isObj(v) && isInt(v.held, 0, REST_MAX) && isInt(v.earned, 0, 1e5) && Array.isArray(v.used) && v.used.length <= 400 && v.used.every(d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d))) ? { held: v.held, earned: v.earned, used: [...new Set(v.used)].sort() } : null },
+  { kind: "triage", re: /^bh:tri$/, clean: v => { const ty = isObj(v) && isObj(v.types) ? v.types : null, pair = a => Array.isArray(a) && a.length === 2 && isInt(a[0], 0, 1e7) && isInt(a[1], 0, 1e7) && a[0] <= a[1]; const opt = (x, hi) => x === undefined || isInt(x, 0, hi); return isObj(v) && isInt(v.best, 0, 1e8) && isInt(v.runs, 0, 1e6) && isInt(v.bestCombo, 0, 1e4) && opt(v.untimedBest, 1e8) && opt(v.untimedRuns, 1e6) && ty && ["spot", "class", "fix", "predict"].every(k => pair(ty[k])) && Object.keys(ty).length === 4 ? { best: v.best, runs: v.runs, bestCombo: v.bestCombo, untimedBest: v.untimedBest || 0, untimedRuns: v.untimedRuns || 0, types: { spot: ty.spot.slice(), class: ty.class.slice(), fix: ty.fix.slice(), predict: ty.predict.slice() } } : null; } },
   { kind: "patch", re: /^bh:pt:P\d{2}$/, clean: v => isObj(v) && Array.isArray(v.picks) && v.picks.length <= 8 && v.picks.every(k => typeof k === "string" && /^[A-H]$/.test(k)) && new Set(v.picks).size === v.picks.length && isBool(v.solved) ? { picks: v.picks, solved: v.solved } : null },
   { kind: "checklist", re: /^bh:ck:[a-z][a-z0-9-]{1,23}$/, clean: v => Array.isArray(v) && v.length <= 1000 && v.every(x => typeof x === "string" && /^FL-CK-\d{4}$/.test(x)) && new Set(v).size === v.length ? v.slice().sort() : null },
   { kind: "theme", re: /^bh:theme$/, raw: true, clean: v => v === "dark" || v === "light" ? v : null }
@@ -1290,7 +1378,8 @@ function mergeValue(kind, mine, theirs) {
   if (kind === "daily") { const rank = v => v.won ? 2 : v.over ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.won ? theirs.guesses.length < mine.guesses.length : theirs.guesses.length > mine.guesses.length)) ? theirs : mine; }
   if (kind === "level") { const rank = v => v.cleared ? 2 : v.revealed ? 1 : 0; return rank(theirs) > rank(mine) || (rank(theirs) === rank(mine) && (theirs.cleared ? theirs.misses.length < mine.misses.length : theirs.misses.length > mine.misses.length)) ? theirs : mine; }
   if (kind === "blitz") return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestStreak: Math.max(mine.bestStreak, theirs.bestStreak), cleared: mine.cleared || theirs.cleared };
-  if (kind === "triage") { const t = {}; for (const k of ["spot", "class", "fix", "predict"]) { const a = mine.types[k], b = theirs.types[k]; t[k] = b[1] > a[1] ? b.slice() : a.slice(); } return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestCombo: Math.max(mine.bestCombo, theirs.bestCombo), types: t }; }
+  if (kind === "rest") return { held: Math.max(mine.held, theirs.held), earned: Math.max(mine.earned, theirs.earned), used: [...new Set([...mine.used, ...theirs.used])].sort().slice(-400) };
+  if (kind === "triage") { const t = {}; for (const k of ["spot", "class", "fix", "predict"]) { const a = mine.types[k], b = theirs.types[k]; t[k] = b[1] > a[1] ? b.slice() : a.slice(); } return { best: Math.max(mine.best, theirs.best), runs: Math.max(mine.runs, theirs.runs), bestCombo: Math.max(mine.bestCombo, theirs.bestCombo), untimedBest: Math.max(mine.untimedBest || 0, theirs.untimedBest || 0), untimedRuns: Math.max(mine.untimedRuns || 0, theirs.untimedRuns || 0), types: t }; }
   if (kind === "checklist") return [...new Set([...mine, ...theirs])].sort();
   if (kind === "patch") return theirs.solved && (!mine.solved || theirs.picks.length < mine.picks.length) ? theirs : (!theirs.solved && !mine.solved && theirs.picks.length > mine.picks.length ? theirs : mine);
   return mine;
@@ -1327,7 +1416,7 @@ function profileData() {
     const res = parseProgress(text); if (res.error) return fail(res.error);
     const a = tallyProgress(res.data), b = tallyProgress(readProgress()), row = (label, x, y) => `<tr><td>${label}</td><td class="num">${x}</td><td class="num">${y}</td></tr>`;
     show(`<h3>Import this file?</h3><p class="sub">${esc(f.name)}${res.exportedAt ? " · exported " + esc(res.exportedAt.toISOString().slice(0, 10)) : ""}${res.skipped ? ` · ${res.skipped} unrecognised entr${res.skipped > 1 ? "ies" : "y"} will be ignored` : ""}</p>
-      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Campaign levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Triage best", a.triage, b.triage)}${row("Best streak", a.streak, b.streak)}${row("Checklist items ticked", a.ticks, b.ticks)}</table>
+      <table><tr><th></th><th>In the file</th><th>On this device</th></tr>${row("Daily puzzles solved", a.daily, b.daily)}${row("Ladder levels cleared", a.levels, b.levels)}${row("Patches solved", a.patch, b.patch)}${row("Blitz best", a.blitz, b.blitz)}${row("Triage best", a.triage, b.triage)}${row("Best streak", a.streak, b.streak)}${row("Checklist items ticked", a.ticks, b.ticks)}</table>
       <p class="sub"><b style="color:var(--ink)">Merge</b> keeps the better result for every puzzle and level, so nothing is lost. <b style="color:var(--ink)">Replace</b> erases this device's progress and uses the file instead.</p>
       <div class="xfer"><button class="primary" id="impmerge">Merge</button><button id="impreplace">Replace</button><button id="impcancel">Cancel</button></div>`);
     const done = (ok, msg) => { if (!ok) return fail("Your browser refused to save the progress (storage may be full or blocked)."); if (res.data["bh:theme"] && document.documentElement.dataset.theme !== localStorage.getItem("bh:theme")) setTheme(localStorage.getItem("bh:theme")); stats(); paintRank(); toast(msg); profile(); };
@@ -1340,7 +1429,7 @@ function profileData() {
 }
 
 /* ---------------- About, methodology, FAQ ---------------- */
-const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "Campaign"], ["B", "Audit Blitz"], ["Q", "Triage"], ["P", "Patch It"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["L", "Audit checklists"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["1–4", "Answer (in Triage)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
+const KEYS = [["H", "Home"], ["D", "Daily Hunt"], ["C", "The Ladder"], ["B", "Audit Blitz"], ["Q", "Triage"], ["P", "Hotfix"], ["G", "Field Guide"], ["K", "Benchmark"], ["R", "PoC Cookbook"], ["L", "Audit checklists"], ["U", "Your profile"], ["A", "About"], ["T", "Dark / light mode"], ["S", "Call Safe (in Blitz)"], ["1–4", "Answer (in Triage)"], ["Enter", "Select the focused line · next snippet"], ["Tab", "Move between code lines"], ["?", "This list"], ["Esc", "Close a dialog"]];
 const keysHTML = () => `<dl class="keys">${KEYS.map(([k, d]) => `<dt><kbd>${k}</kbd></dt><dd style="margin:0">${d}</dd>`).join("")}</dl>`;
 function about(sub) {
   const clean = CAMP.levels.filter(l => l.slither_clean).length;
@@ -1358,7 +1447,7 @@ function about(sub) {
       <li><b>Beat the Scanner levels</b> (${clean} so far) must have zero Slither findings of any severity on the vulnerable contract. The scanner sees nothing; you have to.</li>
       <li><b>Audit Blitz "safe" snippets</b> ship with attack tests that must fail, and must be Slither-clean.</li>
       <li><b>Triage</b> "predict the outcome" answers are the values the source's Foundry test asserts, quoted verbatim and checked in CI.</li>
-      <li><b>Patch It</b> runs every candidate patch against the exploit and the normal-use tests. Exactly one may pass both; each wrong patch must demonstrably fail in the way the game says it does.</li>
+      <li><b>Hotfix</b> (Patch It) runs every candidate patch against the exploit and the normal-use tests. Exactly one may pass both; each wrong patch must demonstrably fail in the way the game says it does.</li>
     </ul>
     <p>After the machine checks, every challenge gets a second, independent review pass that sees only what players see, plus the tests. It checks the wording: is every defensible line accepted, does a hint give too much away, is each explanation accurate? Its findings are fixed before release. Every test is in the <a href="${REPO}">public repository</a> for you to run.</p>
     <p>How do automated tools do on the same bugs? The <a href="#benchmark">benchmark</a> runs them on every released challenge and publishes the raw results.</p>
@@ -1406,7 +1495,7 @@ function home() {
         <p class="lead rv d2">Short Solidity contracts. One real, exploitable bug in each. Click the line. Train the instinct static analyzers don't have.</p>
         <div class="cta rv d3">${latest ? `<a class="btn primary lg" href="#daily">${st.over ? "Review" : "Play"} today's hunt →</a>` : ""}<a class="btn lg" href="${next ? "#c/" + next.id : "#campaign"}">${pr.cleared ? "Continue" : "Start"} the campaign</a></div>
         ${latest ? `<a class="today rv d4" href="#daily"><span class="dot"></span><span><span class="lbl">${isToday ? "Today" : "Latest"} · #${latest.id} · ${latest.difficulty}${st.won ? " · solved ✅" : st.over ? " · missed ❌" : ""}</span><b>${esc(latest.title)}</b><span class="sub">${st.over ? `Next puzzle in ${untilNext()}` : "3 tries. About 2 minutes."}</span></span></a>` : ""}
-        <ul class="facts rv d4"><li><b>${ps.length}</b>daily puzzles</li><li><b>${CAMP.levels.length}</b>campaign levels</li><li><b>${BLITZ.length}</b>blitz snippets</li><li><b>${PATCH.length * 4}</b>patches judged</li></ul>
+        <ul class="facts rv d4"><li><b>${ps.length}</b>daily puzzles</li><li><b>${CAMP.levels.length}</b>Ladder levels</li><li><b>${BLITZ.length}</b>blitz snippets</li><li><b>${PATCH.length * 4}</b>patches judged</li></ul>
       </section>
       <section class="act">
         <div class="lbl rv" style="color:var(--t3)">Inside every level</div>
@@ -1433,10 +1522,10 @@ function home() {
     <div class="lbl rv">Five ways to train</div><h2 class="rv d1">Pick your mode.</h2>
     <div class="modes">
       <a class="mode rv d1" style="--mc:var(--t2)" href="#daily">${ICON.daily}<b>Daily Hunt</b><p>One new contract every day at 00:00 UTC. Three tries. Keep the streak alive.</p><span class="go">${st.over ? "DONE · NEXT IN " + untilNext().toUpperCase() : "PLAY TODAY →"}</span></a>
-      <a class="mode rv d2" style="--mc:var(--t1)" href="#campaign">${ICON.campaign}<b>Campaign</b><p>A ladder from the classics to logic bugs with zero scanner findings. Stars, ranks, unlocks.</p><span class="go">${pr.cleared}/${pr.total} CLEARED →</span></a>
+      <a class="mode rv d2" style="--mc:var(--t1)" href="#campaign">${ICON.campaign}<b>The Ladder</b><p>A ladder from the classics to logic bugs with zero scanner findings. Stars, ranks, unlocks.</p><span class="go">${pr.cleared}/${pr.total} CLEARED →</span></a>
       <a class="mode rv d3" style="--mc:var(--cy)" href="#blitz">${ICON.blitz}<b>Audit Blitz</b><p>Vulnerable or safe? ${BLITZ_SECS} seconds a snippet, three lives. Half of them only look guilty.</p><span class="go">${b.best ? "BEST " + b.best + " →" : "START A RUN →"}</span></a>
       <a class="mode rv d4" style="--mc:var(--vi)" href="#triage">${ICON.triage}<b>Triage</b><p>Ten mixed calls: spot the line, name the class, pick the fix, predict the exploit's outcome.</p><span class="go">${triState().best ? "BEST " + triState().best + " →" : "START A RUN →"}</span></a>
-      <a class="mode rv d4" style="--mc:var(--t3)" href="#patch">${ICON.patch}<b>Patch It</b><p>Four candidate fixes, one that actually stops the exploit without breaking users.</p><span class="go">${pt.solved}/${pt.total} PATCHED →</span></a>
+      <a class="mode rv d4" style="--mc:var(--t3)" href="#patch">${ICON.patch}<b>Hotfix</b><p>Four candidate fixes, one that actually stops the exploit without breaking users.</p><span class="go">${pt.solved}/${pt.total} PATCHED →</span></a>
     </div>
     <div class="trio">
       <a class="mode rv d1" style="--mc:var(--acct);min-height:150px" href="#guide">${ICON.guide}<b>Field Guide</b><p>Every bug class so far: what it is, how to spot it, how to fix it. No spoilers.</p></a>
@@ -1449,7 +1538,7 @@ function home() {
 }
 function notFound() {
   $("#app").innerHTML = `<div class="view"><span class="emb" style="--s:96px">${emblemSVG(0)}</span><div class="lbl" style="margin:14px 0 8px">404 · nothing at this address</div><h1 class="big">No bug here. No page either.</h1><p class="lead" style="margin-top:14px">That link doesn't match anything on Faultline. Try one of these:</p>
-    <div class="bar"><a class="btn primary lg" href="#">Home</a><a class="btn lg" href="#daily">Daily Hunt</a><a class="btn lg" href="#campaign">Campaign</a><a class="btn lg" href="#blitz">Audit Blitz</a><a class="btn lg" href="#triage">Triage</a><a class="btn lg" href="#patch">Patch It</a></div></div>`;
+    <div class="bar"><a class="btn primary lg" href="#">Home</a><a class="btn lg" href="#daily">Daily Hunt</a><a class="btn lg" href="#campaign">The Ladder</a><a class="btn lg" href="#blitz">Audit Blitz</a><a class="btn lg" href="#triage">Triage</a><a class="btn lg" href="#patch">Hotfix</a></div></div>`;
 }
 
 /* ---------------- Router and keyboard ---------------- */
@@ -1482,7 +1571,7 @@ function route() {
   else if (h === "profile") profile();
   else if (head === "about") about(arg);
   else notFound();
-  const names = { home: "", daily: "Daily Hunt · ", campaign: "Campaign · ", blitz: "Audit Blitz · ", triage: "Triage · ", patch: "Patch It · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", checklists: "Audit checklists · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
+  const names = { home: "", daily: "Daily Hunt · ", campaign: "The Ladder · ", blitz: "Audit Blitz · ", triage: "Triage · ", patch: "Hotfix · ", guide: "Field Guide · ", benchmark: "Benchmark · ", cookbook: "PoC Cookbook · ", checklists: "Audit checklists · ", profile: "Profile · ", about: "About · ", "404": "Not found · " };
   document.title = names[mode] + (mode === "home" ? "Faultline · Smart-contract security training" : "Faultline");
   window.scrollTo(0, 0);
 }
