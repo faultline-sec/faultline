@@ -1,0 +1,21 @@
+{
+  "id": 24,
+  "title": "Spring Cleaning",
+  "difficulty": "medium",
+  "file": "src/PassList.sol",
+  "fixed": "src/PassListFixed.sol",
+  "answer_lines": [
+    20,
+    22,
+    23
+  ],
+  "bug_class": "skipped element when removing inside a loop",
+  "hint": "What if more than one pass has expired?",
+  "explanation": "To remove entry i, purge() moves the last entry into slot i and shrinks the array. Then i++ runs, so the entry that just moved in is not checked in this run. With two expired passes, the second one survives that purge and its holder can still get in. Only advance i when nothing was removed, as the reference fix does.",
+  "fix_additions": [
+    {
+      "after_line": 24,
+      "reason": "i++ moves here, so it only runs when nothing was removed"
+    }
+  ]
+}

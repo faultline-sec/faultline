@@ -1,0 +1,14 @@
+{
+  "id": 26,
+  "title": "Under New Management",
+  "difficulty": "hard",
+  "file": "src/Clubs.sol",
+  "fixed": "src/ClubsFixed.sol",
+  "answer_lines": [
+    15,
+    40
+  ],
+  "bug_class": "delete does not clear nested mappings",
+  "hint": "Follow one club id through its whole life.",
+  "explanation": "delete resets owner and balance, but Solidity cannot clear a mapping inside a struct because it doesn't know which keys were used. The old club's isMember entries survive, so when someone reopens the id, former members can still spend the new club's balance. Never reuse an id whose struct contains a mapping: retire it, as the reference fix does, or key the members by a fresh id for every club."
+}

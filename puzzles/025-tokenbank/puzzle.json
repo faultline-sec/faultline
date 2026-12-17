@@ -1,0 +1,14 @@
+{
+  "id": 25,
+  "title": "Deposit Slip",
+  "difficulty": "medium",
+  "file": "src/TokenBank.sol",
+  "fixed": "src/TokenBankFixed.sol",
+  "answer_lines": [
+    20,
+    21
+  ],
+  "bug_class": "fee-on-transfer token accounting",
+  "hint": "Compare what the bank writes down with what it actually holds.",
+  "explanation": "deposit() credits the amount the user asked to send, but a fee-on-transfer token delivers less. The bank's records add up to more than it holds, so whoever withdraws first is paid out of other users' deposits, and the last ones can't withdraw in full. Credit the amount that actually arrived: read the bank's token balance before and after the transfer, as the reference fix does (or refuse such tokens)."
+}

@@ -1,0 +1,13 @@
+{
+  "id": 23,
+  "title": "Patience",
+  "difficulty": "easy",
+  "file": "src/Timelock.sol",
+  "fixed": "src/TimelockFixed.sol",
+  "answer_lines": [
+    17
+  ],
+  "bug_class": "wrong boolean operator (|| instead of &&)",
+  "hint": "Who can call withdraw(), and when?",
+  "explanation": "The rule is \"owner AND unlocked\", but the check says \"owner OR unlocked\". Before the unlock time the owner can withdraw early, and after it anyone can, and withdraw() pays the caller, so the first stranger takes everything. Read every combined condition back as a sentence; here it must be &&."
+}
