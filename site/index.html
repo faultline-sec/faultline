@@ -15,6 +15,8 @@
 <meta name="theme-color" content="#06080a" id="themecolor">
 <link rel="canonical" href="https://faultline-sec.github.io/faultline/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb547'/%3E%3Cstop offset='1' stop-color='%23ff5d9e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230c1114'/%3E%3Cg transform='translate(12 12) scale(2.375)' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M16 2 4 9v14l12 7-3-13 6-5Z' transform='translate(-1.7 -1.3)' fill='%23eef3f0' stroke='%23eef3f0'/%3E%3Cpath d='M16 2 28 9v14l-12 7-3-13 6-5Z' transform='translate(1.7 1.3)' fill='url(%23g)' stroke='url(%23g)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t="dark";try{t=localStorage.getItem("bh:theme")||"dark"}catch(e){}t=t==="light"?"light":"dark";document.documentElement.dataset.theme=t;if(t==="light")document.getElementById("themecolor").content="#f4f1ea"})()</script>
@@ -23,11 +25,11 @@
 @font-face{font-family:"Geist";src:url(assets/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(assets/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{color-scheme:dark;--bg:#06080a;--bg2:#0b1014;--panel:#0c1114;--panel2:#10171b;--line:#1a2328;--line2:#2a373d;--ink:#eef3f0;--ink2:#b9c5c1;--mut:#8b9995;--dim:#5b6a68;--acc:#ffb547;--acct:#ffb547;--onacc:#1b1203;--ok:#3ee6a0;--bad:#ff5d6c;--t0:#8b9995;--t1:#3ee6a0;--t2:#ffb547;--t3:#ff5d9e;--cy:#5ad1ff;--vi:#b69cff;
---code:#080b0d;--codebar:#0b1013;--hover:#121a1e;--num:#4a585e;--sc:#62757a;--sk:#c9a0ff;--ss:#b8e986;--st:#7fb4ff;--head:rgba(6,8,10,.8);--tile:rgba(12,17,20,.78);--btn:#10171b;--btnh:#151e23;
+--code:#080b0d;--codebar:#0b1013;--hover:#121a1e;--num:#6e7c80;--sc:#6f8287;--sk:#c9a0ff;--ss:#b8e986;--st:#7fb4ff;--head:rgba(6,8,10,.8);--tile:rgba(12,17,20,.78);--btn:#10171b;--btnh:#151e23;
 --grid:rgba(255,255,255,.022);--grid2:rgba(255,255,255,.05);--geo:rgba(255,255,255,.07);--glow1:rgba(255,181,71,.11);--glow2:rgba(90,209,255,.07);--glow3:rgba(255,93,158,.07);--shade:rgba(0,0,0,.55);--overlay:rgba(4,6,8,.86);
 --mk1:#ffb547;--mk2:#ff5d9e;--hh:64px;--disp:"Bricolage Grotesque","Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--ui:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace}
-[data-theme=light]{color-scheme:light;--mk1:#f29100;--mk2:#d92b6b;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#cf2c43;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;--vi:#6a46c9;
---code:#fffefb;--codebar:#f2eee4;--hover:#f3efe4;--num:#a59f90;--sc:#8a8e8b;--sk:#7a3fd1;--ss:#27763a;--st:#1b5cbd;--head:rgba(244,241,234,.84);--tile:rgba(255,255,255,.72);--btn:#ffffff;--btnh:#f6f2e8;
+[data-theme=light]{color-scheme:light;--mk1:#f29100;--mk2:#d92b6b;--bg:#f4f1ea;--bg2:#ebe6da;--panel:#fbfaf6;--panel2:#ffffff;--line:#e2dccf;--line2:#c8c1b1;--ink:#14181b;--ink2:#3b4449;--mut:#5c666a;--dim:#8a9195;--acc:#ffb547;--acct:#a65a00;--onacc:#1b1203;--ok:#0a8a58;--bad:#bf2438;--t0:#7b8582;--t1:#0a8a58;--t2:#b56b00;--t3:#cc2b66;--cy:#0a72a8;--vi:#6a46c9;
+--code:#fffefb;--codebar:#f2eee4;--hover:#f3efe4;--num:#77705f;--sc:#6d716e;--sk:#7a3fd1;--ss:#27763a;--st:#1b5cbd;--head:rgba(244,241,234,.84);--tile:rgba(255,255,255,.72);--btn:#ffffff;--btnh:#f6f2e8;
 --grid:rgba(20,24,27,.045);--grid2:rgba(20,24,27,.09);--geo:rgba(20,24,27,.13);--glow1:rgba(255,166,43,.20);--glow2:rgba(10,114,168,.09);--glow3:rgba(204,43,102,.08);--shade:rgba(60,50,30,.18);--overlay:rgba(244,241,234,.9)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -266,7 +268,7 @@ main:has(.view.proj){max-width:1260px}.view.proj .code{font-size:17px;line-heigh
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
 .badge{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--tile);display:grid;gap:4px;justify-items:start}
 .badge svg{width:30px;height:30px;color:var(--bc)}
-.badge.off{opacity:.45;filter:grayscale(1)}
+.badge.off{filter:grayscale(1);border-style:dashed}.badge.off svg{opacity:.4}
 .badge b{font-size:15px}.badge span{font-size:13px;color:var(--mut);line-height:1.4}
 .gsearch{width:100%;font:500 16px var(--ui);padding:12px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);margin:12px 0 4px}
 .fam{margin-top:26px}.fam>.lbl{color:var(--acct)}
@@ -416,7 +418,7 @@ function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add
 async function copy(text) { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { prompt("Copy this:", text); } }
 const SITE = () => location.origin + location.pathname;
 const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const codeBlock = (p, done, note) => { const lines = p.code.replace(/\n$/, "").split("\n"), name = (p.code.match(/^contract (\w+)/m) || [, "Contract"])[1];
+const codeBlock = (p, done, note) => { const lines = p.code.replace(/\n$/, "").split("\n"), name = (p.code.match(/^contract (\w+)/m) || [null, "Contract"])[1];
   return `<div class="codewrap" id="codewrap"><div class="codebar"><b>${esc(name)}.sol</b><span class="lbl"><span class="hs">${note || "click the vulnerable line"} · </span>${lines.length} lines</span></div><div class="code ${done ? "done" : ""}" id="code">${lines.map((l, i) => `<div class="ln" data-n="${i + 1}"${note === "read only" ? "" : ' tabindex="0" role="button"'} aria-label="Line ${i + 1}"><span class="n">${i + 1}</span><span>${hl(l) || " "}</span></div>`).join("")}</div></div>`; };
 const starsHTML = n => `<span class="stars" aria-label="${n} of 3 stars">${[0, 1, 2].map(i => `<b class="${i < n ? "" : "off"}">★</b>`).join("")}</span>`;
 
@@ -826,7 +828,7 @@ function renderPatch(id) {
     <div class="fb" style="--fc:var(--bad)"><b>The exploit.</b> ${esc(p.brief)}</div>
     <h2 style="margin:26px 0 0">Pick the patch that actually fixes it</h2><p class="sub" style="margin:2px 0 0">Your first pick counts towards your accuracy. Green lines are added, red lines are removed.</p>
     <div class="cands">${p.candidates.map(c => `<section class="cand" data-k="${c.key}"><header><b>${esc(c.label)}</b><i>${c.key}</i></header>
-      <div class="diff">${c.diff.map(([o, t]) => o === "@" ? '<div class="h"></div>' : `<div class="${o === "+" ? "a" : o === "-" ? "d" : ""}" data-o="${o === " " ? "" : o}"><span>${hl(t) || " "}</span></div>`).join("")}</div>
+      <div class="diff" tabindex="0" role="region" aria-label="Patch ${c.key}">${c.diff.map(([o, t]) => o === "@" ? '<div class="h"></div>' : `<div class="${o === "+" ? "a" : o === "-" ? "d" : ""}" data-o="${o === " " ? "" : o}"><span>${hl(t) || " "}</span></div>`).join("")}</div>
       <footer><button data-k="${c.key}">Apply patch ${c.key}</button></footer></section>`).join("")}</div>
     <div id="after"></div>
     <p class="ask" style="margin-top:18px"><a href="#patch">← All challenges</a></p></div>`;
@@ -1011,7 +1013,7 @@ function triageRun(sudden, untimed, proj) {
     if (run.answered) return; run.answered = true; cancelAnimationFrame(run.raf);
     const q = deck[run.i], secs = triSecs(q), left = untimed ? 0 : Math.max(0, secs - (performance.now() - run.t0) / 1000), ok = await judge(q, choice);
     $$("#opts button, #opts .cand button").forEach(b => b.disabled = true);
-    let right = "";
+    let right;
     if (q.type === "spot") {
       $("#code").classList.add("done");
       for (const ln of $$(".ln")) if (await check(q.item, +ln.dataset.n)) ln.classList.add(ok ? "hit" : "reveal");
@@ -1041,7 +1043,7 @@ function triageRun(sudden, untimed, proj) {
     $("#bmeta").textContent = `${run.i + 1}/${deck.length} · ${TRI_TYPES[deck[run.i].type]}${run.streak > 1 ? " · ×" + mult(run.streak).toFixed(2).replace(/\.?0+$/, "") : ""}`;
   }
   function show() {
-    const q = deck[run.i]; let body = "";
+    const q = deck[run.i]; let body;
     if (q.type === "spot") body = `<p class="spec">${q.item.spec ? esc(q.item.spec) + " " : ""}Click the line with the bug.</p>${codeBlock(q.item, false, "tap the vulnerable line")}`;
     else if (q.type === "class") {
       const opts = shuffle([q.cls, ...shuffle(GUIDE.map(g => g.id).filter(id => id !== q.cls)).slice(0, 3)]);
@@ -1051,7 +1053,7 @@ function triageRun(sudden, untimed, proj) {
       body = `<p class="spec">${esc(q.item.spec)}</p>${codeBlock(q.item, true, "read only")}<div class="fb" style="--fc:var(--bad)"><b>The exploit.</b> ${esc(q.item.brief)}</div>
         <p class="spec" style="margin-top:16px">Which patch stops it without breaking honest users or opening a new hole?</p>
         <div class="cands" id="opts">${q.item.candidates.map((c, i) => `<section class="cand" data-k="${c.key}"><header><b>${esc(c.label)}</b><i>${c.key}</i></header>
-          <div class="diff">${c.diff.map(([o, t]) => o === "@" ? '<div class="h"></div>' : `<div class="${o === "+" ? "a" : o === "-" ? "d" : ""}" data-o="${o === " " ? "" : o}"><span>${hl(t) || " "}</span></div>`).join("")}</div>
+          <div class="diff" tabindex="0" role="region" aria-label="Patch ${c.key}">${c.diff.map(([o, t]) => o === "@" ? '<div class="h"></div>' : `<div class="${o === "+" ? "a" : o === "-" ? "d" : ""}" data-o="${o === " " ? "" : o}"><span>${hl(t) || " "}</span></div>`).join("")}</div>
           <footer><button data-i="${i}" data-k="${c.key}"><kbd>${i + 1}</kbd> Apply patch ${c.key}</button></footer></section>`).join("")}</div>`;
     } else body = `${codeBlock(q.code, true, "read only")}<p class="spec" style="margin-top:14px">${esc(q.item.stem)}</p>
         <div class="opts" id="opts">${q.item.options.map((o, i) => `<button data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>`;
@@ -1219,10 +1221,10 @@ function benchmark() {
     <h2>Prior work</h2>
     <p>Larger studies have measured these tools on thousands of labelled contracts: <a href="https://arxiv.org/abs/1910.10601">Durieux et al., ICSE 2020</a>, the <a href="https://arxiv.org/abs/2007.04771">SmartBugs</a> framework, and <a href="https://doi.org/10.1145/3660772">Li et al., FSE 2024</a>. This benchmark is far smaller. What it adds is executable ground truth: an exploit test and a fixed twin for every case, and bug classes that labels rarely cover.</p>
     <h2>Run it yourself</h2>
-    <div class="copybox"><button data-copy="repro">Copy</button><pre id="repro">${esc(REPRO)}</pre></div>
+    <div class="copybox"><button data-copy="repro">Copy</button><pre id="repro" tabindex="0" aria-label="Commands to reproduce the benchmark">${esc(REPRO)}</pre></div>
     <p>Full method: <a href="${base}/README.md">benchmark/README.md</a>. Cases: <a href="${base}/manifest.json">manifest.json</a>. Raw outputs: <a href="${REPO}/tree/main/benchmark/results/v${B.version}/raw">raw/</a>.</p>
     <h2>Cite it</h2>
-    <div class="copybox"><button data-copy="cite">Copy</button><pre id="cite">${esc(cite)}</pre></div>
+    <div class="copybox"><button data-copy="cite">Copy</button><pre id="cite" tabindex="0" aria-label="Citation">${esc(cite)}</pre></div>
     <p>Archived on Zenodo. This version: <a href="https://doi.org/${BENCH_DOI}">doi:${BENCH_DOI}</a>. All versions, resolving to the latest: <a href="https://doi.org/${ALL_DOI}">doi:${ALL_DOI}</a>. Cite the version DOI when you report numbers. The repository also has a <a href="${REPO}/blob/main/CITATION.cff">CITATION.cff</a>.</p>
     </div></div>`;
   const filt = () => { const q = $("#bq").value.trim().toLowerCase(), miss = $("#bmiss").checked; let k = 0; $$(".btable tbody tr").forEach(r => { const on = (!q || r.dataset.t.includes(q)) && (!miss || r.dataset.any === "0"); r.hidden = !on; k += on; }); $("#bnone").hidden = k > 0; };
@@ -1254,8 +1256,8 @@ function cookbook(focus) {
         <p style="margin:10px 0 0"><span class="lbl">Reusable part</span> <code class="mono" style="font-size:13px">${esc(r.reusable)}</code></p>
         <h4>The fix it tests for</h4><p style="margin:0">${esc(r.defence)}</p>
         <h4>Code</h4><div class="cktabs" role="tablist" aria-label="Files">${r.code.map((c, i) => `<button type="button" role="tab" data-ck="${r.slug}" data-i="${i}" aria-selected="${i === 0}">${esc(c.path)}</button>`).join("")}</div>
-        <div class="copybox code-l"><button data-copyck="${r.slug}">Copy</button><pre id="ckc-${r.slug}">${esc(r.code[0].text)}</pre></div>
-        <h4>Run it</h4><div class="copybox"><button data-copyrun="${r.slug}">Copy</button><pre id="ckr-${r.slug}">${esc(runCmd(r))}</pre></div>
+        <div class="copybox code-l"><button data-copyck="${r.slug}">Copy</button><pre id="ckc-${r.slug}" tabindex="0" aria-label="Recipe code">${esc(r.code[0].text)}</pre></div>
+        <h4>Run it</h4><div class="copybox"><button data-copyrun="${r.slug}">Copy</button><pre id="ckr-${r.slug}" tabindex="0" aria-label="Command to run the recipe">${esc(runCmd(r))}</pre></div>
         ${r.expect_fail.length ? `<p class="sub" style="margin:6px 0 0">${r.expect_fail.map(esc).join(", ")} is meant to fail: that failure, with the call sequence the fuzzer found, is the bug. CI checks that it fails and that the fixed version passes.</p>` : ""}
         ${(() => { const k = CKITEMS.filter(x => x.cookbook_ids.includes(r.id)).length; return k ? `<p style="margin:12px 0 0">Used by <a href="#checklists/${r.id}">${k} checklist question${k > 1 ? "s" : ""}</a>.</p>` : ""; })()}
         <p style="margin:12px 0 0"><a href="${base}/${r.dir}">Open the recipe on GitHub →</a></p>

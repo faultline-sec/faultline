@@ -1,0 +1,21 @@
+{
+  "name": "faultline-site-checks",
+  "private": true,
+  "description": "Browser tests and lint for the Faultline site. Not published.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build:test": "python3 scripts/build_site.py 2026-12-14",
+    "lint": "node scripts/extract_js.mjs && eslint",
+    "test:e2e": "playwright test",
+    "test": "npm run lint && npm run build:test && playwright test",
+    "test:live": "playwright test -c playwright.live.config.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0"
+  }
+}

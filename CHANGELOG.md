@@ -2,6 +2,17 @@
 
 Faultline follows [semantic versioning](https://semver.org/). Dates are UTC. Corrections to published challenges are listed as errata.
 
+## 0.12.0 (2026-12-17)
+
+Launch readiness: no new modes, quality and safety only.
+
+- **Browser test suite** (Playwright, 51 tests) run in CI on every push: every route in dark and light at 1440, 1280, 1261 and 390 px with no console errors and no horizontal overflow, a single-row desktop header, daily and Triage spoiler gates around 00:00 UTC, streaks and rest days, the mastery grid, Triage timers and untimed scoring, progress import/export (valid files, older files, malformed entries, merge and replace), the security policy and an accessibility audit.
+- **Lint**: ESLint on the page's JavaScript (extracted from `site/index.html` with line numbers kept), the 3D scene source, tests and scripts.
+- **Security**: a strict Content-Security-Policy generated at build time (inline scripts allowed by SHA-256 hash only, nothing from other origins), an explicit referrer policy, `SECURITY.md`.
+- **Accessibility**: code comments, line numbers, locked badges and the light-mode error colour now meet WCAG AA contrast; scrollable code blocks and patch diffs are keyboard-focusable.
+- **Launch files**: `robots.txt`, `sitemap.xml`, a web app manifest with icons, an Apple touch icon, and a `404.html` that sends stray paths (for example `/faultline/triage`) to the right page.
+- **Monitoring**: a scheduled job checks the live site every 6 hours (pages and assets, today's puzzle in the published build, no page errors, both DOIs resolve).
+
 ## 0.11.0 (2026-12-14)
 
 - Triage pacing: 30 s to name the class, 45 s to spot the line or predict the outcome, 60 s to pick the fix, plus 1 s for every line past 15 (up to +20 s). A live seconds counter next to the timer bar turns amber at 10 s and red at 5 s; with reduced motion the bar steps once a second.

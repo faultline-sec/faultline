@@ -162,11 +162,78 @@ def main():
                        "salt": salt, "answer": hashlib.sha256(f"{salt}:{q['answer']}".encode()).hexdigest(), "why": q["why"],
                        "assert": q["proof"]["assert"], "proof": f"{REPO}/blob/main/{q['proof']['test']}"})
     data = json.dumps({"start": START.isoformat(), "puzzles": puzzles, "campaign": camp, "blitz": bz, "patch": pt, "guide": guide, "bench": bench, "cook": cook, "checklists": checklists, "triage": triage}, separators=(",", ":"))
-    (site / "index.html").write_text(html.replace("/*__DATA__*/null", data.replace("</", "<\\/")))
+    page = html.replace("/*__DATA__*/null", data.replace("</", "<\\/"))
+    (site / "index.html").write_text(with_csp(page))
     if (ROOT / "site" / "assets").is_dir():  # fonts, the 3D bundle (built from site/src/scene.js), og image
         shutil.copytree(ROOT / "site" / "assets", site / "assets")
     (site / ".nojekyll").write_text("")
+    write_launch_files(site, today)
     print(f"built {len(puzzles)} released puzzle(s) for {today} + {len(camp['levels'])} campaign level(s), {len(bz)} blitz snippet(s), {len(pt)} patch challenge(s), {len(guide)} guide entries, {len(triage)} triage question(s)")
+
+
+SITE_URL = "https://faultline-sec.github.io/faultline/"
+
+
+def with_csp(page):
+    """Add a Content-Security-Policy meta tag. GitHub Pages cannot send response headers, so the policy
+    lives in the page. Inline scripts are allowed by their SHA-256 hash only (no 'unsafe-inline' for
+    scripts); the 3D bundle is a same-origin module. Styles keep 'unsafe-inline' because the page uses
+    style attributes. frame-ancestors cannot be set from a meta tag."""
+    import base64
+    hashes = []
+    for m in re.finditer(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", page, re.S):
+        digest = base64.b64encode(hashlib.sha256(m.group(1).encode()).digest()).decode()
+        hashes.append(f"'sha256-{digest}'")
+    policy = "; ".join([
+        "default-src 'none'",
+        "script-src 'self' " + " ".join(hashes),
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "manifest-src 'self'",
+        "base-uri 'none'",
+        "form-action 'none'",
+        "object-src 'none'",
+    ])
+    meta = (f'<meta http-equiv="Content-Security-Policy" content="{policy}">\n'
+            '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
+    assert page.count('<meta charset="utf-8">\n') == 1, "CSP anchor missing"
+    return page.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + meta, 1)
+
+
+def write_launch_files(site, today):
+    """robots.txt, sitemap.xml, a web manifest and a 404 page that sends stray paths back to the app."""
+    (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
+    (site / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{SITE_URL}</loc><lastmod>{today.isoformat()}</lastmod><changefreq>daily</changefreq></url>\n"
+        "</urlset>\n")
+    (site / "manifest.webmanifest").write_text(json.dumps({
+        "name": "Faultline: smart-contract security training", "short_name": "Faultline",
+        "description": "Find the bug the scanner can't. Every challenge is proven by a Foundry exploit test.",
+        "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#0c1114", "theme_color": "#0c1114",
+        "icons": [{"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml"}],
+    }, indent=1) + "\n")
+    # GitHub Pages serves 404.html for unknown paths. The app routes by #hash, so send /faultline/<x> to /faultline/#<x>.
+    (site / "404.html").write_text(
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Faultline</title>'
+        '<meta name="robots" content="noindex">'
+        "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-" +
+        __import__("base64").b64encode(hashlib.sha256(NOT_FOUND_JS.encode()).digest()).decode() +
+        "'\">"
+        f'<meta http-equiv="refresh" content="2;url={SITE_URL}"></head>'
+        f'<body style="font-family:system-ui;background:#0c1114;color:#eef3f0;padding:40px">'
+        f'<p>Page not found. Taking you to <a style="color:#ffb547" href="{SITE_URL}">Faultline</a>.</p>'
+        f"<script>{NOT_FOUND_JS}</script></body></html>\n")
+
+
+NOT_FOUND_JS = ('(function(){var b="/faultline/",p=location.pathname;'
+                'if(p.indexOf(b)===0){var r=p.slice(b.length).replace(/^\\/+|\\/+$/g,"");'
+                'location.replace(b+(r?"#"+r:"")+location.search.replace(/^\\?$/,""));}})()')
 
 
 if __name__ == "__main__":

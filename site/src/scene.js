@@ -150,6 +150,7 @@ export function mountEmblems(canvases) {
   function frame(now) {
     if (dead) return; raf = requestAnimationFrame(frame);
     if (document.hidden || now - last < 33 || (RM && once)) return; last = now; once = true;
+    // eslint-disable-next-line no-unused-vars -- kept identical to the shipped bundle (assets/arcade3d.js)
     const t = RM ? 0.6 : (now - t0) / 1000;
     for (const x of list) {
       if (!x.c.isConnected) continue;

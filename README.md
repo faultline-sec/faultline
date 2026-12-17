@@ -59,6 +59,8 @@ Standards (ids, bug-class taxonomy, severity scale, test conventions): [docs/STA
 
 Architecture and roadmap: [docs/ARCADE.md](docs/ARCADE.md). Licence: [MIT](LICENSE). The site is static: one HTML file plus `site/assets/` (a lazy-loaded three.js bundle built from `site/src/scene.js`, and self-hosted fonts).
 
-Run locally: `pip install slither-analyzer && python3 scripts/verify.py`
+Run locally: `pip install slither-analyzer && python3 scripts/verify.py` (challenges: Foundry exploit tests, Slither, standards).
+
+Site checks: `npm ci && npx playwright install chromium && npm test` runs ESLint on the page's JavaScript and the browser suite (every route in dark and light at four widths, the Content-Security-Policy, the spoiler gates around 00:00 UTC, progress import/export validation and an accessibility audit). CI runs both on every push; a scheduled job checks the live site every 6 hours. Security: [SECURITY.md](SECURITY.md).
 
 Play: **https://faultline-sec.github.io/faultline/** (new puzzle daily at 00:00 UTC; `scripts/build_site.py` only publishes puzzles released so far).
